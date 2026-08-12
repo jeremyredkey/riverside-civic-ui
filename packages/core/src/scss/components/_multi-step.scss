@@ -1,0 +1,44 @@
+.riv-multi-step {
+  display: flex;
+  gap: var(--riv-space-2);
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+
+.riv-multi-step__item {
+  flex: 1;
+  text-align: center;
+  font-size: var(--riv-font-size-sm);
+  position: relative;
+  padding-block-start: var(--riv-space-5);
+}
+
+.riv-multi-step__item::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  width: 1.75rem;
+  height: 1.75rem;
+  line-height: 1.75rem;
+  border-radius: 50%;
+  background: var(--riv-color-border);
+  color: var(--riv-color-text);
+}
+
+.riv-multi-step__item.is-complete::before {
+  background: var(--riv-color-teal);
+  color: var(--riv-color-text-inverse);
+  content: '✓';
+}
+
+.riv-multi-step__item.is-current::before,
+.riv-multi-step__item[aria-current='step']::before {
+  background: var(--riv-color-gold);
+  color: var(--riv-color-navy);
+  font-weight: var(--riv-font-weight-bold);
+  content: counter(step);
+}

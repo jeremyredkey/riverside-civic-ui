@@ -1,0 +1,285 @@
+---
+/**
+ * Simple tutorial: add Riverside Civic UI components to any webpage.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocsTldr from '../../components/DocsTldr.astro';
+---
+
+<BaseLayout
+  title="Add components to any page"
+  description="A short tutorial showing how easy it is to add Riverside Civic UI components to any webpage."
+>
+  <article class="riv-tutorial">
+    <header class="riv-section riv-section--navy">
+      <div class="riv-container riv-container--narrow">
+        <p class="riv-kicker" style="color: var(--riv-color-gold);">Tutorial</p>
+        <h1 class="riv-h1" style="color: #fff; margin-block-start: 0;">Add components to any webpage</h1>
+        <p class="riv-lead" style="color: color-mix(in srgb, #fff 88%, transparent);">
+          Three steps. No React. No build step required.
+        </p>
+      </div>
+    </header>
+
+    <section class="riv-section" aria-labelledby="steps-title">
+      <div class="riv-container riv-container--narrow">
+        <DocsTldr
+          bullets={[
+            'Link CSS → paste <code>riv-*</code> HTML → optional JS for interaction.',
+            'Same recipe for Drupal, static HTML, or Astro.',
+            'Need more snippets? Use the <a href="/components/catalog/">catalog</a>.',
+          ]}
+          nextHref="#step1-title"
+          nextLabel="Start step 1"
+        />
+        <h2 id="steps-title" class="riv-h2">The whole recipe</h2>
+        <ol class="riv-prose">
+          <li>Link <code>riv.min.css</code> (or <code>riv-components.min.css</code> next to Bootstrap).</li>
+          <li>Paste a snippet that uses <code>riv-*</code> classes.</li>
+          <li>Optional: load <code>riv.min.js</code> for accordion, carousel, dialog, tabs, mobile nav.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="riv-section riv-section--subtle" aria-labelledby="step1-title">
+      <div class="riv-container">
+        <h2 id="step1-title" class="riv-h2">1. Load the CSS once</h2>
+        <p class="riv-measure">Put this in your page <code>&lt;head&gt;</code>. Point the href at your City CDN or local copy.</p>
+        <pre class="riv-tutorial__code"><code>&lt;link rel="stylesheet" href="/path/to/riv.min.css" /&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="riv-section" aria-labelledby="step2-title">
+      <div class="riv-container">
+        <h2 id="step2-title" class="riv-h2">2. Paste a component</h2>
+        <p class="riv-measure">Copy the left. Get the live result on the right—same markup on Drupal, static HTML, or Astro.</p>
+
+        <div class="riv-tutorial__pair">
+          <div>
+            <h3 class="riv-h4">Button</h3>
+            <pre class="riv-tutorial__code"><code>&lt;a class="riv-btn riv-btn--primary" href="/pay"&gt;
+  Pay utility bill
+&lt;/a&gt;</code></pre>
+          </div>
+          <div class="riv-tutorial__result" aria-label="Live result">
+            <a class="riv-btn riv-btn--primary" href="/templates/service/">Pay utility bill</a>
+          </div>
+        </div>
+
+        <div class="riv-tutorial__pair">
+          <div>
+            <h3 class="riv-h4">Alert</h3>
+            <pre class="riv-tutorial__code"><code>&lt;div class="riv-alert riv-alert--warning" role="status"&gt;
+  &lt;strong&gt;Public safety notice.&lt;/strong&gt;
+  Fireworks are illegal in Riverside.
+&lt;/div&gt;</code></pre>
+          </div>
+          <div class="riv-tutorial__result" aria-label="Live result">
+            <div class="riv-alert riv-alert--warning" role="status">
+              <strong>Public safety notice.</strong> Fireworks are illegal in Riverside.
+            </div>
+          </div>
+        </div>
+
+        <div class="riv-tutorial__pair">
+          <div>
+            <h3 class="riv-h4">Panel + actions</h3>
+            <pre class="riv-tutorial__code"><code>&lt;div class="riv-panel"&gt;
+  &lt;h3 class="riv-panel__title"&gt;Start a permit&lt;/h3&gt;
+  &lt;p&gt;Building and land-use applications.&lt;/p&gt;
+  &lt;div class="riv-actions"&gt;
+    &lt;a class="riv-btn riv-btn--secondary" href="/permits"&gt;
+      Begin application
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <div class="riv-tutorial__result" aria-label="Live result">
+            <div class="riv-panel">
+              <h3 class="riv-panel__title">Start a permit</h3>
+              <p>Building and land-use applications.</p>
+              <div class="riv-actions">
+                <a class="riv-btn riv-btn--secondary" href="/templates/permit-application/">Begin application</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="riv-tutorial__pair">
+          <div>
+            <h3 class="riv-h4">Three columns</h3>
+            <pre class="riv-tutorial__code"><code>&lt;div class="riv-cols riv-cols--3"&gt;
+  &lt;div class="riv-panel riv-panel--subtle"&gt;
+    &lt;h3 class="riv-panel__title"&gt;Pay&lt;/h3&gt;
+    &lt;p&gt;Utility bills and fees.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="riv-panel riv-panel--subtle"&gt;
+    &lt;h3 class="riv-panel__title"&gt;Report&lt;/h3&gt;
+    &lt;p&gt;Graffiti and street issues.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="riv-panel riv-panel--subtle"&gt;
+    &lt;h3 class="riv-panel__title"&gt;Apply&lt;/h3&gt;
+    &lt;p&gt;Permits and licenses.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <div class="riv-tutorial__result" aria-label="Live result">
+            <div class="riv-cols riv-cols--3">
+              <div class="riv-panel riv-panel--subtle">
+                <h3 class="riv-panel__title">Pay</h3>
+                <p>Utility bills and fees.</p>
+              </div>
+              <div class="riv-panel riv-panel--subtle">
+                <h3 class="riv-panel__title">Report</h3>
+                <p>Graffiti and street issues.</p>
+              </div>
+              <div class="riv-panel riv-panel--subtle">
+                <h3 class="riv-panel__title">Apply</h3>
+                <p>Permits and licenses.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="riv-section riv-section--subtle" aria-labelledby="step3-title">
+      <div class="riv-container">
+        <h2 id="step3-title" class="riv-h2">3. Add JS only when needed</h2>
+        <p class="riv-measure">
+          Static buttons and panels need no JavaScript. Interactive patterns use a <code>data-riv-*</code> attribute—load the script once and they initialize automatically.
+        </p>
+        <pre class="riv-tutorial__code"><code>&lt;script src="/path/to/riv.min.js"&gt;&lt;/script&gt;
+
+&lt;div data-riv-accordion class="riv-faq"&gt;
+  &lt;h3 class="riv-h5"&gt;
+    &lt;button
+      type="button"
+      class="riv-accordion__trigger"
+      data-riv-accordion-trigger
+      aria-expanded="false"
+      aria-controls="hours"
+    &gt;
+      What are City Hall hours?
+    &lt;/button&gt;
+  &lt;/h3&gt;
+  &lt;div id="hours" class="riv-accordion__panel" hidden&gt;
+    &lt;p&gt;Monday–Friday, 8 a.m. to 5 p.m.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+        <div class="riv-tutorial__result riv-tutorial__result--pad" aria-label="Live accordion result">
+          <div data-riv-accordion class="riv-faq">
+            <h3 class="riv-h5">
+              <button
+                type="button"
+                class="riv-accordion__trigger"
+                data-riv-accordion-trigger
+                aria-expanded="false"
+                aria-controls="tut-hours"
+              >
+                What are City Hall hours?
+              </button>
+            </h3>
+            <div id="tut-hours" class="riv-accordion__panel" hidden>
+              <p>Monday–Friday, 8 a.m. to 5 p.m.</p>
+            </div>
+            <h3 class="riv-h5">
+              <button
+                type="button"
+                class="riv-accordion__trigger"
+                data-riv-accordion-trigger
+                aria-expanded="false"
+                aria-controls="tut-311"
+              >
+                How do I report a street light outage?
+              </button>
+            </h3>
+            <div id="tut-311" class="riv-accordion__panel" hidden>
+              <p>Use 311 / Report a Problem, or call Public Works during business hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="riv-section" aria-labelledby="full-title">
+      <div class="riv-container riv-container--narrow">
+        <h2 id="full-title" class="riv-h2">Minimal full page</h2>
+        <pre class="riv-tutorial__code"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+    &lt;title&gt;Pay a bill · City of Riverside&lt;/title&gt;
+    &lt;link rel="stylesheet" href="/path/to/riv.min.css" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;a class="riv-skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+    &lt;main id="main" class="riv-container riv-section"&gt;
+      &lt;h1&gt;Pay your utility bill&lt;/h1&gt;
+      &lt;p class="riv-lead"&gt;Secure payment for Riverside Public Utilities.&lt;/p&gt;
+      &lt;a class="riv-btn riv-btn--primary" href="/pay"&gt;Continue to payment&lt;/a&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="riv-cta-band" aria-labelledby="next-title">
+      <div class="riv-container">
+        <h2 id="next-title" class="riv-h2" style="margin: 0 0 0.5rem; color: inherit;">Next steps</h2>
+        <p style="margin: 0 0 1rem;">Browse snippets, live templates, and the citywide policy.</p>
+        <div class="riv-actions" style="justify-content: center;">
+          <a class="riv-btn riv-btn--primary" href="/components/call/">Call components</a>
+          <a class="riv-btn riv-btn--outline" href="/templates/pages/homepage/" style="border-color:#002856;color:#002856;">Homepage template</a>
+          <a class="riv-btn riv-btn--outline" href="/showcase/" style="border-color:#002856;color:#002856;">Component showcase</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .riv-tutorial__pair {
+    display: grid;
+    gap: 1.25rem;
+    margin-block: 1.75rem 2.25rem;
+  }
+
+  @media (min-width: 56rem) {
+    .riv-tutorial__pair {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: start;
+    }
+  }
+
+  .riv-tutorial__code {
+    margin: 0.75rem 0 0;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    background: #001a38;
+    color: #f4f7fb;
+    border-radius: 0.35rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    border: 1px solid color-mix(in srgb, #fff 12%, transparent);
+  }
+
+  .riv-tutorial__code code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre;
+  }
+
+  .riv-tutorial__result {
+    padding: 1.25rem;
+    background: var(--riv-color-bg, #fff);
+    border: 1px solid var(--riv-color-border, #d5dde5);
+    border-radius: 0.35rem;
+    min-height: 100%;
+  }
+
+  .riv-tutorial__result--pad {
+    margin-block-start: 1.25rem;
+  }
+</style>

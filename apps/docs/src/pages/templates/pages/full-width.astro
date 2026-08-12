@@ -1,0 +1,75 @@
+---
+import TemplateLayout from '../../../layouts/TemplateLayout.astro';
+import { RivActions, RivButton, RivCols, RivPanel } from '../../../components/riv';
+---
+
+<TemplateLayout
+  title="Full-width layout"
+  description="Full-width page shell for campaigns and visual civic sections."
+>
+  <div class="riv-layout-shell riv-layout-shell--full">
+    <header class="riv-page-hero" aria-labelledby="fw-title">
+      <div class="riv-container riv-container--wide">
+        <p class="riv-kicker" style="color: var(--riv-color-gold);">Layout · Full-width</p>
+        <h1 id="fw-title" class="riv-page-hero__title">Edge-to-edge civic campaigns</h1>
+        <p class="riv-page-hero__lead">
+          Use full-width bands for recruitment, seasonal programs, and storytelling—then return to contained reading for detail.
+        </p>
+        <RivActions>
+          <RivButton href="/templates/recruitment/" variant="secondary">Recruitment example</RivButton>
+          <RivButton href="/templates/civic-story/" variant="outline">Story template</RivButton>
+        </RivActions>
+      </div>
+    </header>
+
+    <section class="riv-section riv-section--navy" aria-labelledby="band-title">
+      <div class="riv-container riv-container--wide">
+        <h2 id="band-title" class="riv-h2">One idea per band</h2>
+        <p class="riv-measure" style="color: color-mix(in srgb, #fff 88%, transparent);">
+          Full-width does not mean clutter. Keep a single headline, one supporting sentence, and one action.
+        </p>
+      </div>
+    </section>
+
+    <section class="riv-section" aria-labelledby="proof-title">
+      <div class="riv-container riv-container--wide">
+        <h2 id="proof-title" class="riv-h2">Proof without card spam</h2>
+        <RivCols cols={3}>
+          <figure class="riv-figure">
+            <img src="https://placehold.co/640x400/002856/FFFFFF?text=Program+photo" alt="" width="640" height="400" />
+            <figcaption>Show the program, place, or people—not decorative tiles.</figcaption>
+          </figure>
+          <figure class="riv-figure">
+            <img src="https://placehold.co/640x400/005870/FFFFFF?text=Service+photo" alt="" width="640" height="400" />
+            <figcaption>Pair imagery with a clear next step below the fold.</figcaption>
+          </figure>
+          <figure class="riv-figure">
+            <img src="https://placehold.co/640x400/007582/FFFFFF?text=Community+photo" alt="" width="640" height="400" />
+            <figcaption>Keep captions informative for accessibility context.</figcaption>
+          </figure>
+        </RivCols>
+      </div>
+    </section>
+
+    <section class="riv-cta-band">
+      <div class="riv-container">
+        <h2 class="riv-h2" style="margin:0 0 0.5rem; color: inherit;">Need a reading layout instead?</h2>
+        <p style="margin: 0 0 1rem;">Use the contained template for policies, FAQs, and long-form guidance.</p>
+        <a class="riv-btn riv-btn--primary" href="/templates/pages/contained/">Open contained template</a>
+      </div>
+    </section>
+
+    <section class="riv-section riv-section--subtle">
+      <div class="riv-container">
+        <RivPanel>
+          <h2 class="riv-panel__title">When to use full-width</h2>
+          <ul class="riv-measure">
+            <li>Campaign landings and seasonal programs</li>
+            <li>Visual storytelling that still respects WCAG</li>
+            <li>Alternating navy / light bands with one job each</li>
+          </ul>
+        </RivPanel>
+      </div>
+    </section>
+  </div>
+</TemplateLayout>

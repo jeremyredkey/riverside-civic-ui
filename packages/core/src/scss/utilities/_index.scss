@@ -1,0 +1,49 @@
+// Utilities — spacing, display, text. !important documented for a11y overrides only.
+
+.riv-u-hidden { display: none !important; } // a11y: force hide decorative dupes
+.riv-u-block { display: block; }
+.riv-u-flex { display: flex; }
+.riv-u-grid { display: grid; }
+.riv-u-inline-flex { display: inline-flex; }
+
+.riv-u-text-center { text-align: center; }
+.riv-u-text-start { text-align: start; }
+.riv-u-text-end { text-align: end; }
+
+.riv-u-mt-0 { margin-block-start: 0; }
+.riv-u-mb-0 { margin-block-end: 0; }
+.riv-u-my-4 { margin-block: var(--riv-space-4); }
+.riv-u-p-4 { padding: var(--riv-space-4); }
+
+.riv-u-gap-2 { gap: var(--riv-space-2); }
+.riv-u-gap-4 { gap: var(--riv-space-4); }
+
+.riv-u-text-muted { color: var(--riv-color-text-muted); }
+.riv-u-text-navy { color: var(--riv-color-navy); }
+.riv-u-text-heading { color: var(--riv-color-heading); }
+.riv-u-bg-subtle { background: var(--riv-color-bg-subtle); }
+.riv-u-bg-navy { background: var(--riv-color-navy); color: var(--riv-color-text-inverse); }
+
+.riv-u-w-full { width: 100%; }
+.riv-u-max-w-prose { max-width: 65ch; }
+.riv-u-mx-auto { margin-inline: auto; }
+
+.riv-u-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.riv-u-sr-only-focus:not(:focus):not(:focus-within) {
+  position: absolute !important; // a11y utility
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+}

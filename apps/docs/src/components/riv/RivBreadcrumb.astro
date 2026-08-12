@@ -1,0 +1,31 @@
+---
+/**
+ * RivBreadcrumb — page trail.
+ */
+export interface Crumb {
+  href?: string;
+  label: string;
+}
+
+interface Props {
+  items: Crumb[];
+  label?: string;
+}
+
+const { items, label = 'Breadcrumb' } = Astro.props;
+---
+
+<nav class="riv-breadcrumb" aria-label={label}>
+  <ol>
+    {
+      items.map((item, index) => {
+        const current = index === items.length - 1;
+        return (
+          <li aria-current={current ? 'page' : undefined}>
+            {current || !item.href ? item.label : <a href={item.href}>{item.label}</a>}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

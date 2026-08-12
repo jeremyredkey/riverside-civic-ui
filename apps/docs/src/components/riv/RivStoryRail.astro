@@ -1,0 +1,17 @@
+---
+interface Props {
+  chapters: { id: string; label: string; short: string }[];
+}
+
+const { chapters } = Astro.props;
+---
+
+<nav class="riv-story-rail" aria-label="Story chapters">
+  {
+    chapters.map((c) => (
+      <a href={`#${c.id}`} title={c.label} aria-label={c.label}>
+        {c.short}
+      </a>
+    ))
+  }
+</nav>

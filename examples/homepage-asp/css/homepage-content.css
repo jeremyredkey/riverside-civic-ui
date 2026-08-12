@@ -1,0 +1,429 @@
+/* Homepage content styles — copy with the ASP package.
+   Complements riversideca.gov riv-home CSS. Brand: Navy #002856, Gold #ECAA00. */
+
+:root {
+  --riv-hp-navy: #002856;
+  --riv-hp-gold: #ecaa00;
+  --riv-hp-gold-safe: #8a5a00;
+  --riv-hp-muted: #5a6570;
+  --riv-hp-light: #e4ebf2;
+}
+
+.riv-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Quick actions bar */
+.riv-home-quick {
+  background: var(--riv-hp-navy);
+  border-block-start: 3px solid var(--riv-hp-gold);
+}
+
+.riv-home-quick__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.riv-home-quick__cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 3.5rem;
+  padding: 0.85rem 1.1rem;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.riv-home-quick__list li:last-child .riv-home-quick__cell {
+  border-inline-end: 0;
+}
+
+.riv-home-quick__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.riv-home-quick__list a i {
+  width: 1.1rem;
+  text-align: center;
+  color: var(--riv-hp-gold);
+  flex-shrink: 0;
+}
+
+.riv-home-quick__list a:hover,
+.riv-home-quick__list a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  outline: 2px solid var(--riv-hp-gold);
+  outline-offset: 2px;
+}
+
+/* Service tabs */
+.riv-home-service-tabs {
+  margin-block-start: 1.5rem;
+}
+
+.riv-home-service-tabs .riv-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-block-end: 1px solid #dee2e6;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.riv-home-service-tabs .riv-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  background: none;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--riv-hp-muted);
+  min-height: 2.75rem;
+}
+
+.riv-home-service-tabs .riv-tabs__tab i {
+  color: var(--riv-hp-navy);
+}
+
+.riv-home-service-tabs .riv-tabs__tab[aria-selected='true'] {
+  color: var(--riv-hp-navy);
+  border-color: var(--riv-hp-gold);
+}
+
+.riv-home-service-tabs .riv-tabs__tab[aria-selected='true'] i {
+  color: var(--riv-hp-gold-safe);
+}
+
+.riv-home-service-tabs .riv-tabs__panel {
+  padding-block-start: 1rem;
+}
+
+.riv-home-service-tabs .riv-tabs__panel[hidden] {
+  display: none;
+}
+
+.riv-home-task__intro {
+  margin: 0 0 1rem;
+  color: var(--riv-hp-muted);
+  max-width: 48ch;
+}
+
+.riv-list-group {
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  list-style: none;
+  margin: 0;
+  max-width: 40rem;
+  overflow: hidden;
+  padding: 0;
+}
+
+.riv-list-group__item {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border-block-end: 1px solid #dee2e6;
+  color: #212529;
+  text-decoration: none;
+  background: #fff;
+}
+
+.riv-list-group__item:last-child {
+  border-block-end: 0;
+}
+
+.riv-list-group__item:hover,
+.riv-list-group__item:focus-visible {
+  background: #f8f9fa;
+  color: var(--riv-hp-navy);
+  outline: none;
+}
+
+/* Media carousel cards */
+.riv-home-media {
+  background: #f8f9fa;
+  padding-block: 2.5rem;
+}
+
+.riv-home-media__title {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--riv-hp-navy);
+  font-weight: 700;
+}
+
+.riv-home-media__lead {
+  margin-inline: auto;
+  text-align: center;
+  max-width: 40rem;
+}
+
+.riv-home-media__carousel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  margin-block-start: 1.5rem;
+}
+
+.riv-home-media__viewport {
+  overflow: hidden;
+}
+
+.riv-home-media__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(16rem, 1fr);
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0.15rem 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.riv-home-media__slide {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .riv-home-media__track {
+    grid-auto-columns: calc((100% - 2.5rem) / 3);
+  }
+}
+
+.riv-home-media__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--riv-hp-navy);
+  background: #fff;
+  color: var(--riv-hp-navy);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.riv-home-media__nav:hover,
+.riv-home-media__nav:focus-visible {
+  background: var(--riv-hp-navy);
+  color: #fff;
+  outline: 2px solid var(--riv-hp-gold);
+  outline-offset: 2px;
+}
+
+.riv-press-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid rgba(0, 40, 86, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 40, 86, 0.08);
+}
+
+.riv-press-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--riv-hp-navy);
+}
+
+.riv-press-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.riv-press-card__date {
+  position: absolute;
+  inset-block-start: 0.65rem;
+  inset-inline-start: 0.65rem;
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  min-height: 3.1rem;
+  padding: 0.25rem;
+  background: #fff;
+  color: var(--riv-hp-navy);
+  text-align: center;
+  line-height: 1.1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.riv-press-card__day {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.riv-press-card__month {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.riv-press-card__body {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem 1.15rem;
+}
+
+.riv-press-card__dept {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--riv-hp-navy);
+}
+
+.riv-press-card__dept i {
+  color: var(--riv-hp-gold-safe);
+}
+
+.riv-press-card__title {
+  margin: 0;
+  font-family: Lato, system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.riv-press-card__title a {
+  color: var(--riv-hp-navy);
+  text-decoration: none;
+}
+
+.riv-press-card__title a:hover,
+.riv-press-card__title a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.riv-home-media__cta {
+  display: flex;
+  justify-content: center;
+  margin-block: 1.5rem 0;
+}
+
+.riv-home-media__cta .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: min(100%, 18rem);
+  justify-content: center;
+  border: 1px solid var(--riv-hp-navy);
+  color: var(--riv-hp-navy);
+  background: #eef2f6;
+  font-weight: 600;
+}
+
+.riv-home-media__cta .btn:hover,
+.riv-home-media__cta .btn:focus-visible {
+  background: #fff;
+  color: var(--riv-hp-navy);
+}
+
+/* Connect — ADA-safe contrast on navy */
+.riv-home-connect {
+  background: linear-gradient(135deg, #002856 0%, #005870 100%);
+  color: #f2f6fa;
+  padding-block: 2.5rem;
+}
+
+.riv-home-connect h2,
+.riv-home-connect h3,
+.riv-home-connect a {
+  color: #fff;
+}
+
+.riv-home-connect__lead {
+  color: var(--riv-hp-light);
+  max-width: 48rem;
+}
+
+.riv-home-connect__item {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.riv-home-connect__item h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.riv-home-connect__item h3 i {
+  color: var(--riv-hp-gold);
+  width: 1.25rem;
+  text-align: center;
+}
+
+.riv-home-connect__item p {
+  margin: 0;
+  color: var(--riv-hp-light);
+}
+
+.riv-home-connect a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  font-weight: 600;
+}
+
+.riv-home-connect a:hover,
+.riv-home-connect a:focus-visible {
+  color: #ffd666;
+}
+
+.riv-section {
+  padding-block: 2.5rem;
+}
+
+.riv-section--subtle {
+  background: #f8f9fa;
+}
+
+.riv-alert-banner {
+  border-inline-start: 4px solid #ed6c02;
+  background: color-mix(in srgb, #ed6c02 16%, #fff);
+  border-radius: 0.25rem;
+  padding: 1rem;
+  margin-block: 1.5rem 0;
+}
+
+.riv-alert-banner a {
+  font-weight: 600;
+}

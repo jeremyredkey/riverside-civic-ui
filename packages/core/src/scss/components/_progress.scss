@@ -1,0 +1,35 @@
+.riv-progress {
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  border: 0;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  background: var(--riv-color-border);
+}
+
+.riv-progress::-webkit-progress-bar {
+  background: var(--riv-color-border);
+}
+
+.riv-progress::-webkit-progress-value {
+  background: var(--riv-color-teal);
+}
+
+.riv-progress::-moz-progress-bar {
+  background: var(--riv-color-teal);
+}
+
+// Div-based progress fallback for environments without native progress styling
+.riv-progress__track {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--riv-color-border);
+  overflow: hidden;
+}
+
+.riv-progress__bar {
+  height: 100%;
+  background: var(--riv-color-teal);
+}

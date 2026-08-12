@@ -1,0 +1,71 @@
+@use 'sass:map';
+@use '../settings/config' as *;
+
+// Brand palette
+$riv-colors: (
+  navy: (
+    50: #e6ebf0,
+    100: #ccd7e1,
+    200: #99afc3,
+    300: #6687a5,
+    400: #335f87,
+    500: $riv-brand-navy,
+    600: #002045,
+    700: #001834,
+    800: #001022,
+    900: #000811,
+  ),
+  gold: (
+    50: #fdf8e6,
+    100: #fbf1cc,
+    200: #f7e399,
+    300: #f3d566,
+    400: #efc733,
+    500: $riv-brand-gold,
+    600: #bd8800,
+    700: #8e6600,
+    800: #5e4400,
+    900: #2f2200,
+  ),
+  teal: (
+    50: #e6f3f4,
+    100: #cce7ea,
+    200: #99cfd5,
+    300: #66b7c0,
+    400: #339fab,
+    500: $riv-brand-teal,
+    600: #005e68,
+    700: #00464e,
+    800: #002f34,
+    900: #00171a,
+  ),
+  'dark-teal': (
+    500: $riv-brand-dark-teal,
+    600: #00465a,
+    700: #003443,
+  ),
+  neutral: (
+    0: #fff,
+    50: #f8f9fa,
+    100: #f1f3f5,
+    200: #e9ecef,
+    300: #dee2e6,
+    400: #ced4da,
+    500: #adb5bd,
+    600: #868e96,
+    700: #495057,
+    800: #343a40,
+    900: #212529,
+    1000: #000,
+  ),
+  feedback: (
+    success: #2e7d32,
+    warning: #ed6c02,
+    error: #c62828,
+    info: $riv-brand-teal,
+  ),
+) !default;
+
+@function riv-color($palette, $step: 500) {
+  @return map.get(map.get($riv-colors, $palette), $step);
+}

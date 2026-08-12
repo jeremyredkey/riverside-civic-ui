@@ -1,0 +1,12 @@
+:root {
+  --riv-density-compact-gap: var(--riv-space-2);
+  --riv-density-default-gap: var(--riv-space-3);
+  --riv-density-comfortable-gap: var(--riv-space-4);
+  --riv-density-compact-padding: var(--riv-space-2) var(--riv-space-3);
+  --riv-density-default-padding: var(--riv-space-3) var(--riv-space-4);
+  --riv-density-comfortable-padding: var(--riv-space-4) var(--riv-space-5);
+}
+
+.riv-density-compact { --riv-density-gap: var(--riv-density-compact-gap); --riv-density-padding: var(--riv-density-compact-padding); }
+.riv-density-default { --riv-density-gap: var(--riv-density-default-gap); --riv-density-padding: var(--riv-density-default-padding); }
+.riv-density-comfortable { --riv-density-gap: var(--riv-density-comfortable-gap); --riv-density-padding: var(--riv-density-comfortable-padding); }

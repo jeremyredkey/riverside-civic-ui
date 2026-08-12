@@ -1,0 +1,152 @@
+---
+/**
+ * Shared copy-paste cards for catalog, blocks, and starters.
+ */
+export interface CopyItem {
+  id: string;
+  title: string;
+  blurb: string;
+  needsJs?: boolean;
+  docsHref?: string;
+  html: string;
+  bootstrapNote?: string;
+}
+
+interface Props {
+  items: CopyItem[];
+  idPrefix?: string;
+  preview?: boolean;
+}
+
+const { items, idPrefix = 'code', preview = true } = Astro.props;
+---
+
+<div class="riv-copy-grid">
+  {
+    items.map((item) => {
+      const codeId = `${idPrefix}-${item.id}`;
+      return (
+        <article class="riv-copy-card">
+          <div class="riv-copy-card__head">
+            <h3 class="riv-copy-card__title">{item.title}</h3>
+            <p class="riv-copy-card__meta">
+              {item.blurb}
+              {item.needsJs ? ' · needs riv.min.js' : ''}
+              {item.bootstrapNote ? ` · ${item.bootstrapNote}` : ''}
+            </p>
+          </div>
+          {preview && <div class="riv-copy-card__preview" set:html={item.html} />}
+          <pre class="riv-copy-card__code">
+            <code id={codeId}>{item.html}</code>
+          </pre>
+          <div class="riv-copy-card__actions">
+            <button type="button" class="riv-btn riv-btn--secondary riv-btn--sm" data-riv-copy={codeId}>
+              Copy HTML
+            </button>
+            {item.docsHref && (
+              <a class="riv-btn riv-btn--outline riv-btn--sm" href={item.docsHref}>
+                Docs
+              </a>
+            )}
+          </div>
+        </article>
+      );
+    })
+  }
+</div>
+
+<script is:inline>
+  document.querySelectorAll('[data-riv-copy]').forEach(function (btn) {
+    if (btn.dataset.rivCopyBound) return;
+    btn.dataset.rivCopyBound = '1';
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-riv-copy');
+      var source = document.getElementById(id);
+      if (!source) return;
+      var text = source.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          var original = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function () {
+            btn.textContent = original;
+          }, 1500);
+        });
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  .riv-copy-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-block-start: 1.25rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .riv-copy-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .riv-copy-card {
+    border: 1px solid var(--riv-color-border, #d5dde5);
+    border-radius: 0.35rem;
+    background: var(--riv-color-bg, #fff);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .riv-copy-card__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.85rem 1rem;
+    border-block-end: 1px solid var(--riv-color-border, #d5dde5);
+    background: var(--riv-color-bg-subtle, #f4f6f8);
+  }
+
+  .riv-copy-card__title {
+    margin: 0;
+    font-size: var(--riv-font-size-lg, 1.125rem);
+  }
+
+  .riv-copy-card__meta {
+    margin: 0;
+    font-size: var(--riv-font-size-sm, 0.875rem);
+    color: var(--riv-color-text-muted, #5a6570);
+  }
+
+  .riv-copy-card__preview {
+    padding: 1rem;
+    min-height: 4.5rem;
+  }
+
+  .riv-copy-card__code {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    background: #001a38;
+    color: #f4f7fb;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    overflow-x: auto;
+    border-block-start: 1px solid color-mix(in srgb, #fff 12%, transparent);
+    max-height: 12rem;
+  }
+
+  .riv-copy-card__code code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre;
+  }
+
+  .riv-copy-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem 1rem;
+    margin-block-start: auto;
+  }
+</style>

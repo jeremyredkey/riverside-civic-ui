@@ -1,0 +1,32 @@
+node_modules/
+.pnpm-store/
+dist/
+.astro/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.cache/
+.vercel/
+.netlify/
+
+# Local tooling bootstrap
+.tools/node_modules/
+
+# Generated docs CDN mirror (rebuilt by pnpm cdn:sync / CI)
+apps/docs/public/cdn/riverside-civic-ui/
+
+# Editor
+.idea/
+*.swp
+.vscode/settings.json
+
+# Changeset pre-release
+.changeset/pre.json

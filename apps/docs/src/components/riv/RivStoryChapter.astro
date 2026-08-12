@@ -1,0 +1,44 @@
+---
+/**
+ * Full-viewport story chapter. Clear messaging, Riverside brand.
+ */
+interface Props {
+  id: string;
+  chapter: string;
+  kicker?: string;
+  title: string;
+  tone?: 'why' | 'how' | 'what' | 'light' | 'gold';
+  wide?: boolean;
+  reveal?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  chapter,
+  kicker,
+  title,
+  tone = 'why',
+  wide = false,
+  reveal = true,
+  class: className = '',
+} = Astro.props;
+
+const classes = ['riv-story-scene', `riv-story-scene--${tone}`, className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<section
+  id={id}
+  class={classes}
+  aria-labelledby={`${id}-title`}
+  data-riv-reveal={reveal ? '' : undefined}
+  data-riv-chapter={chapter}
+>
+  <div class:list={['riv-story-scene__inner', { 'riv-story-scene__inner--wide': wide }]}>
+    {kicker && <p class="riv-story-kicker">{kicker}</p>}
+    <h2 id={`${id}-title`} class="riv-story-title">{title}</h2>
+    <slot />
+  </div>
+</section>

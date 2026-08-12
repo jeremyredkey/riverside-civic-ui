@@ -1,0 +1,223 @@
+---
+/**
+ * Best-practice documentation site header:
+ * - Solid opaque surface (no glass)
+ * - Primary nav with accessible disclosure dropdowns
+ * - Mobile drawer progressive enhancement
+ */
+const path = Astro.url.pathname;
+
+function isCurrent(href: string): boolean {
+  if (href === '/') return path === '/' || path === '';
+  return path === href || path.startsWith(href);
+}
+---
+
+<header class="riv-site-header" data-riv-sticky-header>
+  <div class="riv-container riv-site-header__bar" data-riv-mobile-nav>
+    <a class="riv-site-brand" href="/">
+      <span class="riv-site-brand__org">City of Riverside</span>
+      <span class="riv-site-brand__product">Civic UI</span>
+    </a>
+
+    <nav class="riv-site-nav" aria-label="Primary">
+      <ul class="riv-site-nav__list">
+        <li>
+          <a
+            class:list={['riv-site-nav__link', { 'riv-site-nav__link--current': isCurrent('/getting-started/') || isCurrent('/tutorials/') }]}
+            href="/getting-started/"
+            aria-current={isCurrent('/getting-started/') ? 'page' : undefined}
+          >
+            Get started
+          </a>
+        </li>
+        <li>
+          <a
+            class:list={['riv-site-nav__link', { 'riv-site-nav__link--current': isCurrent('/showcase/') }]}
+            href="/showcase/"
+            aria-current={isCurrent('/showcase/') ? 'page' : undefined}
+          >
+            Showcase
+          </a>
+        </li>
+
+        <li class="riv-nav-item--has-menu" data-riv-dropdown>
+          <button
+            type="button"
+            class="riv-nav-item__trigger riv-site-nav__trigger"
+            data-riv-dropdown-trigger
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="menu-foundations"
+            id="btn-foundations"
+          >
+            Foundations
+          </button>
+          <ul
+            class="riv-nav-item__menu"
+            id="menu-foundations"
+            data-riv-dropdown-menu
+            hidden
+            role="list"
+            aria-labelledby="btn-foundations"
+          >
+            <li><a href="/foundations/color/">Color &amp; contrast</a></li>
+            <li><a href="/foundations/typography/">Typography</a></li>
+            <li><a href="/foundations/build-pages/">Build pages</a></li>
+            <li><a href="/foundations/grid/">Grid &amp; columns</a></li>
+            <li><a href="/foundations/layout/">Layout primitives</a></li>
+            <li><a href="/foundations/utilities/">Utilities</a></li>
+            <li><a href="/foundations/motion/">Motion</a></li>
+            <li><a href="/foundations/liquid-civic/">Liquid Civic</a></li>
+          </ul>
+        </li>
+
+        <li class="riv-nav-item--has-menu" data-riv-dropdown>
+          <button
+            type="button"
+            class="riv-nav-item__trigger riv-site-nav__trigger"
+            data-riv-dropdown-trigger
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="menu-components"
+            id="btn-components"
+          >
+            Components
+          </button>
+          <ul
+            class="riv-nav-item__menu"
+            id="menu-components"
+            data-riv-dropdown-menu
+            hidden
+            role="list"
+            aria-labelledby="btn-components"
+          >
+            <li><span class="riv-nav-item__menu-label" id="lbl-components">Browse</span></li>
+            <li><a href="/components/catalog/">Component catalog</a></li>
+            <li><a href="/components/blocks/">Block sections</a></li>
+            <li><a href="/templates/starters/">Project starters</a></li>
+            <li><a href="/getting-started/">Getting started</a></li>
+            <li><a href="/showcase/">Live showcase</a></li>
+            <li><a href="/components/">Status matrix</a></li>
+            <li><a href="/components/call/">Call components</a></li>
+            <li><a href="/components/buttons/">Buttons</a></li>
+            <li><a href="/components/forms/">Forms</a></li>
+            <li><a href="/components/navigation/">Navigation</a></li>
+            <li><a href="/components/accordion/">Accordion</a></li>
+            <li><a href="/components/dialog/">Dialog</a></li>
+            <li><a href="/components/alerts/">Alerts</a></li>
+          </ul>
+        </li>
+
+        <li class="riv-nav-item--has-menu" data-riv-dropdown>
+          <button
+            type="button"
+            class="riv-nav-item__trigger riv-site-nav__trigger"
+            data-riv-dropdown-trigger
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="menu-standards"
+            id="btn-standards"
+          >
+            Standards
+          </button>
+          <ul
+            class="riv-nav-item__menu"
+            id="menu-standards"
+            data-riv-dropdown-menu
+            hidden
+            role="list"
+            aria-labelledby="btn-standards"
+          >
+            <li><a href="/standards/citywide-design-policy/">Citywide design policy</a></li>
+            <li><a href="/standards/accessibility/">Accessibility</a></li>
+            <li><a href="/standards/design-review-checklist/">Design review checklist</a></li>
+            <li><a href="/standards/compliance-scorecard/">Compliance scorecard</a></li>
+            <li><a href="/standards/vendor-checklist/">Vendor checklist</a></li>
+            <li><a href="/standards/exceptions/">Exceptions</a></li>
+          </ul>
+        </li>
+
+        <li class="riv-nav-item--has-menu" data-riv-dropdown>
+          <button
+            type="button"
+            class="riv-nav-item__trigger riv-site-nav__trigger"
+            data-riv-dropdown-trigger
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="menu-resources"
+            id="btn-resources"
+          >
+            Resources
+          </button>
+          <ul
+            class="riv-nav-item__menu"
+            id="menu-resources"
+            data-riv-dropdown-menu
+            hidden
+            role="list"
+            aria-labelledby="btn-resources"
+          >
+            <li><a href="/templates/">Page templates</a></li>
+            <li><a href="/templates/pages/">Page type library</a></li>
+            <li><a href="/templates/starters/">Project starters</a></li>
+            <li><a href="/templates/civic-story/">Civic storytelling</a></li>
+            <li><a href="/installation/">Installation</a></li>
+            <li><a href="/sass/">Sass usage</a></li>
+            <li><a href="/integration/drupal/">Drupal</a></li>
+            <li><a href="/integration/bootstrap-3/">Bootstrap coexistence</a></li>
+            <li><a href="/download/">Download</a></li>
+            <li><a href="/contribute/">Contribute</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <button
+        type="button"
+        class="riv-mobile-nav__toggle riv-site-nav__toggle"
+        data-riv-mobile-nav-toggle
+        aria-expanded="false"
+        aria-controls="docs-mobile-drawer"
+      >
+        Menu
+      </button>
+    </nav>
+
+    <div
+      class="riv-mobile-nav__drawer"
+      id="docs-mobile-drawer"
+      data-riv-mobile-nav-drawer
+    >
+      <div class="riv-mobile-nav__overlay" data-riv-mobile-nav-overlay></div>
+      <div
+        class="riv-mobile-nav__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+      >
+        <p class="riv-h4">Riverside Civic UI</p>
+        <nav class="riv-side-nav" aria-label="Mobile">
+          <ul>
+            <li><a href="/getting-started/">Get started</a></li>
+            <li><a href="/components/catalog/">Component catalog</a></li>
+            <li><a href="/components/blocks/">Block sections</a></li>
+            <li><a href="/templates/starters/">Project starters</a></li>
+            <li><a href="/tutorials/add-components/">Add components tutorial</a></li>
+            <li><a href="/showcase/">Showcase</a></li>
+            <li><a href="/foundations/color/">Foundations</a></li>
+            <li><a href="/components/">Components</a></li>
+            <li><a href="/components/call/">Call components</a></li>
+            <li><a href="/standards/citywide-design-policy/">Citywide design policy</a></li>
+            <li><a href="/templates/">Templates</a></li>
+            <li><a href="/integration/bootstrap-3/">Bootstrap coexistence</a></li>
+            <li><a href="/integration/drupal/">Drupal</a></li>
+            <li><a href="/download/">Download</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="riv-btn riv-btn--secondary" data-riv-mobile-nav-toggle>
+          Close menu
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,61 @@
+---
+import TemplateLayout from '../../../layouts/TemplateLayout.astro';
+import { RivActions, RivButton, RivCallout } from '../../../components/riv';
+---
+
+<TemplateLayout
+  title="Contained layout"
+  description="Contained reading layout for policies, guides, and long-form City content."
+>
+  <div class="riv-layout-shell riv-layout-shell--contained">
+    <section class="riv-section">
+      <div class="riv-container">
+        <nav class="riv-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/templates/pages/homepage/">City of Riverside</a></li>
+            <li><a href="/templates/standard-content/">How do I…</a></li>
+            <li aria-current="page">Contained layout</li>
+          </ol>
+        </nav>
+
+        <p class="riv-kicker" style="margin-block-start: 1.25rem;">Layout · Contained</p>
+        <h1>Write for reading, not for decoration</h1>
+        <p class="riv-lead">
+          Contained pages keep a comfortable measure, predictable headings, and one primary task.
+        </p>
+
+        <RivCallout title="Use this shell for">
+          Policies, how-to guides, meeting minutes summaries, and any page where comprehension matters more than atmosphere.
+        </RivCallout>
+
+        <article class="riv-prose" style="margin-block-start: var(--riv-space-5);">
+          <h2>What residents need first</h2>
+          <p>
+            Start with the answer or the action. Supporting detail follows. Related links belong at the end so they do not compete with the task.
+          </p>
+
+          <h2>Heading discipline</h2>
+          <p>
+            One <code>h1</code> names the page task. Section <code>h2</code>s break the work into steps or topics. Avoid skipping levels.
+          </p>
+
+          <h2>Accessibility</h2>
+          <ul>
+            <li>Descriptive link text</li>
+            <li>Keyboard focus visible on every control</li>
+            <li>No information conveyed by color alone</li>
+            <li><code>prefers-reduced-motion</code> respected for any motion</li>
+          </ul>
+
+          <h2>Example next step</h2>
+          <p>After reading, offer one clear action—not a row of equal-weight buttons.</p>
+        </article>
+
+        <RivActions>
+          <RivButton href="/templates/standard-content/" variant="primary">Standard content guidance</RivButton>
+          <RivButton href="/templates/pages/full-width/" variant="secondary">Compare full-width</RivButton>
+        </RivActions>
+      </div>
+    </section>
+  </div>
+</TemplateLayout>

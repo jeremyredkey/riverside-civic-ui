@@ -1,0 +1,54 @@
+@use '../tools/mixins' as *;
+
+// Liquid Civic glass surfaces — always pair with opaque fallbacks via riv-glass-surface mixin
+.riv-glass {
+  @include riv-glass-surface;
+}
+
+.riv-glass--nav {
+  @include riv-glass-surface;
+  border-block-end: 1px solid var(--riv-color-border);
+}
+
+.riv-glass--overlay {
+  @include riv-glass-surface;
+  box-shadow: var(--riv-glass-shadow);
+}
+
+/* Liquid Civic on navy / dark story scenes */
+.riv-glass--on-dark {
+  --riv-glass-fallback-bg: color-mix(in srgb, var(--riv-color-navy) 92%, #000);
+  --riv-glass-bg: color-mix(in srgb, var(--riv-color-navy) 55%, transparent);
+  --riv-glass-border: color-mix(in srgb, #fff 22%, transparent);
+  --riv-glass-shadow: 0 8px 32px color-mix(in srgb, #000 35%, transparent);
+  color: #fff;
+}
+
+.riv-glass--on-dark a {
+  color: #fff;
+}
+
+.riv-glass--selected {
+  @include riv-glass-surface;
+  border: 1px solid var(--riv-color-teal);
+}
+
+// Feature transitional layer between major sections
+.riv-glass-band {
+  @include riv-glass-surface;
+  padding-block: var(--riv-space-5);
+}
+
+@media (forced-colors: active) {
+  .riv-glass,
+  .riv-glass--nav,
+  .riv-glass--overlay,
+  .riv-glass--selected,
+  .riv-glass--on-dark,
+  .riv-glass-band {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid ButtonBorder;
+    backdrop-filter: none;
+  }
+}

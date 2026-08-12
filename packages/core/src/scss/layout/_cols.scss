@@ -1,0 +1,124 @@
+@use '../tools/mixins' as *;
+
+/**
+ * Compact column system — prefer this over stacking riv-col-* utilities.
+ *
+ * Remember:
+ *   riv-cols          → auto 1 / 2 / 3 columns by breakpoint
+ *   riv-cols--2|3|4   → fixed column count from md up
+ *   riv-span-2|3      → child spans 2 or 3 tracks (inside riv-cols)
+ *   riv-half / riv-third / riv-two-thirds → intentional share of a row
+ */
+
+.riv-cols {
+  display: grid;
+  gap: var(--riv-gutter);
+  grid-template-columns: minmax(0, 1fr);
+
+  @include riv-media-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include riv-media-up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.riv-cols--1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.riv-cols--2 {
+  grid-template-columns: minmax(0, 1fr);
+
+  @include riv-media-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.riv-cols--3 {
+  grid-template-columns: minmax(0, 1fr);
+
+  @include riv-media-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include riv-media-up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.riv-cols--4 {
+  grid-template-columns: minmax(0, 1fr);
+
+  @include riv-media-up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include riv-media-up(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.riv-cols--tight {
+  gap: var(--riv-space-3);
+}
+
+.riv-cols--loose {
+  gap: var(--riv-space-5);
+}
+
+/* Span helpers — only apply when parent has 2+ tracks */
+.riv-span-2 {
+  @include riv-media-up(md) {
+    grid-column: span 2;
+  }
+}
+
+.riv-span-3 {
+  @include riv-media-up(lg) {
+    grid-column: span 3;
+  }
+}
+
+.riv-span-full {
+  grid-column: 1 / -1;
+}
+
+/* Named shares for simple two/three-part rows without counting 12 columns */
+.riv-half {
+  @include riv-media-up(md) {
+    grid-column: span 1;
+  }
+}
+
+.riv-cols--2 > .riv-half,
+.riv-cols > .riv-half {
+  @include riv-media-up(md) {
+    grid-column: span 1;
+  }
+}
+
+.riv-third {
+  @include riv-media-up(lg) {
+    grid-column: span 1;
+  }
+}
+
+.riv-two-thirds {
+  @include riv-media-up(lg) {
+    grid-column: span 2;
+  }
+}
+
+/* Equal flex row when you want CSS Grid-free equal children */
+.riv-equal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--riv-gutter);
+}
+
+.riv-equal > * {
+  flex: 1 1 14rem;
+  min-width: 0;
+}

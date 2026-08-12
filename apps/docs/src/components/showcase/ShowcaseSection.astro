@@ -1,0 +1,28 @@
+---
+/**
+ * Showcase section wrapper — one job per section, sticky-nav friendly.
+ */
+interface Props {
+  id: string;
+  title: string;
+  description?: string;
+  status?: 'stable' | 'restricted' | 'not-shipping';
+}
+
+const { id, title, description, status = 'stable' } = Astro.props;
+---
+
+<section class="riv-showcase-section" id={id} aria-labelledby={`${id}-heading`}>
+  <header class="riv-showcase-section__header">
+    <div class="riv-showcase-section__title-row">
+      <h2 id={`${id}-heading`} class="riv-h2">{title}</h2>
+      <span class={`riv-badge riv-badge--${status === 'stable' ? 'success' : status === 'restricted' ? 'warning' : 'error'}`}>
+        {status}
+      </span>
+    </div>
+    {description && <p class="riv-showcase-section__desc">{description}</p>}
+  </header>
+  <div class="riv-showcase-section__body">
+    <slot />
+  </div>
+</section>

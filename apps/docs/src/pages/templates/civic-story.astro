@@ -1,0 +1,314 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import {
+  RivActions,
+  RivButton,
+  RivCallout,
+  RivCols,
+  RivPanel,
+  RivStoryChapter,
+  RivStoryChrome,
+  RivStoryFrame,
+  RivStoryRail,
+} from '../../components/riv';
+
+/**
+ * Swap hero / showcase media.
+ * Placeholder: Vimeo https://vimeo.com/235215203 (replace with City campaign media).
+ */
+const heroMedia = {
+  title: 'City of Riverside campaign video',
+  poster: 'https://i.vimeocdn.com/video/656988822-4dfdc935f3686c20ed284d388dfa2056c243349affef32fd44f991af5a01b763-d_1280',
+  vimeoId: '235215203',
+  vimeoUrl: 'https://vimeo.com/235215203',
+  /**
+   * Muted looping hero embed.
+   * Note: this clip rejects Vimeo `background=1` (PrivacyError), so we use
+   * controls=0 + Player API autoplay instead.
+   */
+  bgSrc:
+    'https://player.vimeo.com/video/235215203?autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&controls=0&title=0&byline=0&portrait=0&api=1',
+  /** Contained player with controls */
+  playerSrc: 'https://player.vimeo.com/video/235215203?title=0&byline=0&portrait=0',
+};
+
+const images = {
+  community: 'https://placehold.co/640x360/002856/FFFFFF?text=Community+photo',
+  frame: 'https://placehold.co/480x320/005870/FFFFFF?text=Service+photo',
+  pay: 'https://placehold.co/400x240/002856/ECAA00?text=Pay+utilities',
+  permit: 'https://placehold.co/400x240/007582/FFFFFF?text=Permits',
+  emergency: 'https://placehold.co/400x240/002856/FFFFFF?text=Emergency+info',
+};
+
+const chapters = [
+  { id: 'open', label: 'Open', short: '01' },
+  { id: 'why', label: 'Purpose', short: '02' },
+  { id: 'how', label: 'Method', short: '03' },
+  { id: 'watch', label: 'Watch', short: '04' },
+  { id: 'what', label: 'Actions', short: '05' },
+  { id: 'close', label: 'Next', short: '06' },
+];
+---
+
+<StoryLayout
+  title="Civic storytelling"
+  description="Clear, chaptered civic storytelling for City of Riverside digital campaigns."
+>
+  <article class="riv-story">
+    <RivStoryChrome brandHref="/" brandLabel="City of Riverside" />
+    <RivStoryRail chapters={chapters} />
+
+    <!-- OPEN — full-bleed muted Vimeo placeholder behind overlay -->
+    <section
+      id="open"
+      class="riv-story-scene riv-story-scene--video"
+      aria-labelledby="open-title"
+      style={`--riv-story-poster: url('${heroMedia.poster}')`}
+    >
+      <div class="riv-story-video riv-story-video--bg">
+        <iframe
+          class="riv-story-video__iframe riv-story-video__iframe--bg"
+          data-riv-story-hero-video
+          data-riv-vimeo-autoplay
+          src={heroMedia.bgSrc}
+          title=""
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="eager"
+          tabindex="-1"
+          aria-hidden="true"
+        ></iframe>
+        <img
+          class="riv-story-video__fallback"
+          src={heroMedia.poster}
+          alt=""
+          width="1280"
+          height="720"
+          decoding="async"
+          hidden
+        />
+        <div class="riv-story-video__scrim" aria-hidden="true"></div>
+      </div>
+      <div class="riv-story-scene__inner riv-story-scene__inner--video">
+        <p class="riv-story-kicker">Civic storytelling</p>
+        <h1 id="open-title" class="riv-story-title riv-story-title--brand">Riverside</h1>
+        <p class="riv-story-lead">
+          One City. One clear digital experience. Lead with purpose, explain the method, then offer a clear next step.
+        </p>
+        <a class="riv-story-scroll-hint" href="#why">Continue</a>
+      </div>
+    </section>
+
+    <!-- PURPOSE -->
+    <RivStoryChapter
+      id="why"
+      chapter="02"
+      kicker="01 · Purpose"
+      title="People should trust one City—not a different interface in every department."
+      tone="why"
+    >
+      <p class="riv-story-lead">
+        When a resident pays a utility bill or finds cooling-center hours, they are asking whether government is clear
+        and usable. Consistency builds public trust. Fragmentation erodes it.
+      </p>
+      <figure class="riv-figure riv-story-photo">
+        <img
+          src={images.community}
+          alt="Placeholder community photograph for Riverside storytelling"
+          width="640"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Replace with City photography — placehold.co used for layout testing.</figcaption>
+      </figure>
+    </RivStoryChapter>
+
+    <!-- METHOD -->
+    <RivStoryChapter
+      id="how"
+      chapter="03"
+      kicker="02 · Method"
+      title="Tell one idea at a time. Prove it with accessible patterns."
+      tone="how"
+      wide
+    >
+      <p class="riv-story-lead">
+        Full-bleed chapters, restrained atmosphere, and progressive focus—with civic guardrails: no scroll-jacking,
+        solid chrome, and WCAG-first interaction.
+      </p>
+      <div style="margin-block-start:2.5rem;">
+        <RivStoryFrame meta="Method" title="Keep everything on brand—and accessible" split>
+          <p>
+            Shared buttons, forms, alerts, and focus rings mean learning one City page helps with the next. Motion is
+            optional; content never depends on it.
+          </p>
+          <RivActions>
+            <RivButton href="/foundations/build-pages/" variant="primary">Build pages</RivButton>
+            <RivButton href="/showcase/" variant="outline" class="riv-btn--on-dark">Open showcase</RivButton>
+          </RivActions>
+          <div slot="media">
+            <img
+              class="riv-story-frame__img"
+              src={images.frame}
+              alt="Placeholder service photograph"
+              width="480"
+              height="320"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </RivStoryFrame>
+      </div>
+    </RivStoryChapter>
+
+    <!-- WATCH — showcase the same 16:9 placeholder with controls -->
+    <RivStoryChapter
+      id="watch"
+      chapter="04"
+      kicker="03 · Watch"
+      title="Campaign video showcase."
+      tone="how"
+      wide
+    >
+      <p class="riv-story-lead">
+        A dedicated player for the campaign film. Placeholder:
+        <a class="riv-text-link" href={heroMedia.vimeoUrl} rel="noopener noreferrer">Vimeo {heroMedia.vimeoId}</a>.
+        Replace with City media when ready.
+      </p>
+      <div class="riv-story-showcase">
+        <div class="riv-story-video__player">
+          <iframe
+            class="riv-story-video__iframe"
+            src={heroMedia.playerSrc}
+            title={heroMedia.title}
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </RivStoryChapter>
+
+    <!-- ACTIONS -->
+    <RivStoryChapter
+      id="what"
+      chapter="05"
+      kicker="04 · Actions"
+      title="What residents can do next."
+      tone="light"
+      wide
+    >
+      <p class="riv-story-lead" style="color:var(--riv-color-text-muted);">
+        After purpose and method, offer concrete City actions built from reusable components.
+      </p>
+      <div style="margin-block-start:2rem;">
+        <RivCols cols={3}>
+          <RivPanel title="Pay a utility bill">
+            <img
+              class="riv-story-thumb"
+              src={images.pay}
+              alt="Placeholder image for utility billing"
+              width="400"
+              height="240"
+              loading="lazy"
+              decoding="async"
+            />
+            <p>Accessible forms, error summaries, and confirmation states.</p>
+            <RivButton href="/templates/service/" variant="outline">Service template</RivButton>
+          </RivPanel>
+          <RivPanel title="Start a permit">
+            <img
+              class="riv-story-thumb"
+              src={images.permit}
+              alt="Placeholder image for permits"
+              width="400"
+              height="240"
+              loading="lazy"
+              decoding="async"
+            />
+            <p>Multi-step progress, persistent labels, clear review paths.</p>
+            <RivButton href="/templates/permit-application/" variant="outline">Permit template</RivButton>
+          </RivPanel>
+          <RivPanel title="Find emergency info">
+            <img
+              class="riv-story-thumb"
+              src={images.emergency}
+              alt="Placeholder image for emergency information"
+              width="400"
+              height="240"
+              loading="lazy"
+              decoding="async"
+            />
+            <p>High-visibility alerts that remain keyboard operable.</p>
+            <RivButton href="/templates/emergency/" variant="outline">Emergency template</RivButton>
+          </RivPanel>
+        </RivCols>
+      </div>
+      <div style="margin-block-start:2rem;">
+        <RivCallout variant="teal" title="Call components, don’t reinvent them">
+          Import Astro helpers from <code>components/riv</code>, or paste HTML snippets from the package. Same
+          <code>riv-*</code> classes everywhere—docs, Drupal, and apps.
+        </RivCallout>
+      </div>
+    </RivStoryChapter>
+
+    <!-- CLOSE -->
+    <section id="close" class="riv-story-scene riv-story-scene--gold riv-story-close" aria-labelledby="close-title" data-riv-reveal>
+      <div class="riv-story-scene__inner">
+        <p class="riv-story-kicker">Next</p>
+        <h2 id="close-title" class="riv-story-title">Build the next Riverside page on shared foundations</h2>
+        <p class="riv-story-lead">
+          Reuse approved components so every department page feels like one City.
+        </p>
+        <RivActions>
+          <RivButton href="/components/call/" variant="secondary">Component call guide</RivButton>
+          <RivButton href="/standards/citywide-design-policy/" variant="outline">Design policy</RivButton>
+        </RivActions>
+      </div>
+    </section>
+
+    <section id="sources" class="riv-story-sources" aria-labelledby="sources-heading">
+      <div class="riv-container">
+        <h2 id="sources-heading" class="riv-h2">Accessibility &amp; policy</h2>
+        <p class="riv-measure">
+          Visual identity remains Riverside Navy, Gold, and Teal. Motion respects
+          <code>prefers-reduced-motion</code>. No scroll-jacking. Primary chrome stays opaque.
+        </p>
+        <ul class="riv-listing">
+          <li class="riv-listing__item">
+            <a href="https://www.ada.gov/resources/2024-03-08-web-rule/">DOJ ADA Title II web rule (WCAG 2.1 AA)</a>
+          </li>
+          <li class="riv-listing__item">
+            <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>
+          </li>
+          <li class="riv-listing__item">
+            <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=11546.7">CA Gov. Code §11546.7 (AB 434)</a>
+          </li>
+          <li class="riv-listing__item">
+            <a href="/standards/citywide-design-policy/">Citywide Digital Design and Experience Policy</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </article>
+
+  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
+  <script is:inline src="/js/riv-vimeo-autoplay.js"></script>
+  <script is:inline>
+    (function () {
+      var frame = document.querySelector('[data-riv-story-hero-video]');
+      if (!frame) return;
+      var poster = document.querySelector('.riv-story-video__fallback');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) {
+        frame.setAttribute('hidden', '');
+        frame.removeAttribute('src');
+        if (poster) poster.removeAttribute('hidden');
+        return;
+      }
+      if (window.rivForceVimeoAutoplay) window.rivForceVimeoAutoplay(frame);
+    })();
+  </script>
+</StoryLayout>

@@ -1,0 +1,12 @@
+{
+  "name": "@riverside/civic-ui-tests-integration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

@@ -1,0 +1,119 @@
+---
+/**
+ * Accessible citywide campaign carousel (WAI-ARIA APG).
+ */
+import type { CarouselSlide } from './carousel-types';
+
+export type { CarouselSlide };
+
+interface Props {
+  label?: string;
+  slides: CarouselSlide[];
+  autoplay?: boolean;
+  interval?: number;
+}
+
+const {
+  label = 'Citywide campaigns',
+  slides,
+  autoplay = true,
+  interval = 7000,
+} = Astro.props;
+
+const carouselId = `riv-carousel-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<section
+  class="riv-carousel"
+  data-riv-carousel
+  data-riv-carousel-autoplay={autoplay ? 'true' : 'false'}
+  data-riv-carousel-interval={String(interval)}
+  aria-roledescription="carousel"
+  aria-label={label}
+>
+  <div class="riv-visually-hidden" aria-live="polite" aria-atomic="true" data-riv-carousel-live></div>
+
+  <div class="riv-carousel__viewport">
+    {
+      slides.map((slide, index) => (
+        <div
+          class:list={['riv-carousel__slide', { 'is-active': index === 0 }]}
+          id={`${carouselId}-slide-${slide.id}`}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}
+          data-riv-carousel-slide
+          data-riv-carousel-label={`Slide ${index + 1} of ${slides.length}: ${slide.title}`}
+          hidden={index !== 0}
+        >
+          <img
+            class="riv-carousel__media"
+            src={slide.image}
+            alt={slide.imageAlt}
+            width="1280"
+            height="720"
+            loading="eager"
+            decoding="async"
+            fetchpriority={index === 0 ? 'high' : 'low'}
+            referrerpolicy="no-referrer"
+          />
+          <div class="riv-carousel__scrim" aria-hidden="true"></div>
+          <div class="riv-carousel__content">
+            <p class="riv-carousel__kicker">{slide.kicker}</p>
+            {slide.brand && <p class="riv-carousel__brand">{slide.brand}</p>}
+            <h2 class="riv-carousel__title" id={`${carouselId}-title-${slide.id}`}>
+              {slide.title}
+            </h2>
+            <p class="riv-carousel__lead">{slide.lead}</p>
+            <div class="riv-carousel__actions">
+              <a class="riv-btn riv-btn--secondary" href={slide.primaryHref}>
+                {slide.primaryLabel}
+              </a>
+              {slide.secondaryHref && slide.secondaryLabel && (
+                <a class="riv-btn riv-btn--outline riv-btn--on-dark" href={slide.secondaryHref}>
+                  {slide.secondaryLabel}
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="riv-carousel__controls" data-riv-carousel-controls>
+    <div class="riv-carousel__control-group">
+      <button type="button" class="riv-carousel__btn" data-riv-carousel-play aria-pressed="true">
+        Pause
+      </button>
+      <button type="button" class="riv-carousel__btn" data-riv-carousel-prev aria-label="Previous slide">
+        Previous
+      </button>
+      <button type="button" class="riv-carousel__btn" data-riv-carousel-next aria-label="Next slide">
+        Next
+      </button>
+    </div>
+
+    <div class="riv-carousel__control-group">
+      <span class="riv-carousel__status" aria-hidden="true">Campaigns</span>
+      <ul class="riv-carousel__tabs">
+        {
+          slides.map((slide, index) => (
+            <li>
+              <button
+                type="button"
+                class="riv-carousel__tab"
+                id={`${carouselId}-tab-${slide.id}`}
+                data-riv-carousel-tab
+                aria-label={`Show slide ${index + 1}: ${slide.title}`}
+                aria-controls={`${carouselId}-slide-${slide.id}`}
+                aria-current={index === 0 ? 'true' : undefined}
+                tabindex={index === 0 ? 0 : -1}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

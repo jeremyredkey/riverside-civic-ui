@@ -1,0 +1,22 @@
+{
+  "name": "@riverside/civic-ui-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node ../../scripts/sync-cdn.mjs",
+    "dev": "astro dev",
+    "prebuild": "node ../../scripts/sync-cdn.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint src",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@riverside/civic-ui": "workspace:*",
+    "astro": "^5.1.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.2"
+  }
+}

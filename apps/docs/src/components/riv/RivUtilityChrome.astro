@@ -1,0 +1,85 @@
+---
+/**
+ * City utility chrome — stacked layout from riversideca.gov:
+ * links row on top, search underneath, GTranslate on the right.
+ */
+interface UtilityLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  links?: UtilityLink[];
+  searchAction?: string;
+  searchPlaceholder?: string;
+  /** Load GTranslate CDN script (once per page). */
+  loadScript?: boolean;
+}
+
+const {
+  links = [
+    { href: 'https://www.engageriverside.com/', label: 'Engage Riverside' },
+    { href: 'https://www.shopriverside.com/', label: 'Shop Riverside' },
+    { href: '/templates/pages/department/', label: 'Public Utilities' },
+    { href: '/templates/event/', label: 'Community calendar' },
+    { href: '/templates/meeting-agenda/', label: 'Government meetings' },
+    { href: '/templates/emergency/', label: 'Riverside Alerts' },
+  ],
+  searchAction = '/templates/pages/homepage/',
+  searchPlaceholder = 'Search RiversideCA.gov',
+  loadScript = true,
+} = Astro.props;
+---
+
+<div class="riv-utility-bar">
+  <div class="riv-container riv-utility-bar__inner">
+    <nav class="riv-utility-nav" aria-label="City destinations">
+      <ul>
+        {
+          links.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="riv-utility-bar__tools">
+      <form class="riv-search-field riv-utility-bar__search" role="search" action={searchAction} method="get">
+        <label class="riv-visually-hidden" for="riv-city-search">Search RiversideCA.gov</label>
+        <input
+          class="riv-search"
+          id="riv-city-search"
+          name="q"
+          type="search"
+          placeholder={searchPlaceholder}
+          autocomplete="off"
+        />
+        <button class="riv-btn riv-btn--sm" type="submit">Search</button>
+      </form>
+
+      <div class="riv-gtranslate" aria-label="Translate this page">
+        <div class="gtranslate_wrapper"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{
+  loadScript && (
+    <script is:inline>
+      window.gtranslateSettings = {
+        default_language: 'en',
+        native_language_names: true,
+        detect_browser_language: false,
+        languages: ['en', 'es', 'zh-CN', 'vi', 'ko', 'tl'],
+        wrapper_selector: '.gtranslate_wrapper',
+        flag_style: '2d',
+        horizontal_position: 'inline',
+        vertical_position: 'inline',
+      };
+    </script>
+    <script is:inline src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+  )
+}

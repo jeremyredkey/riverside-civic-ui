@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocsTldr from '../components/DocsTldr.astro';
+---
+
+<BaseLayout
+  title="Riverside Civic UI"
+  description="Next-generation civic design system for City of Riverside websites and digital services."
+>
+  <section class="riv-hero riv-section--full-bleed" aria-labelledby="home-hero-title">
+    <div class="riv-container">
+      <p class="riv-eyebrow">City of Riverside</p>
+      <h1 id="home-hero-title" class="riv-hero__title">Riverside Civic UI</h1>
+      <p class="riv-lead">
+        One shared design system for City websites—copy approved HTML, stay on brand, meet accessibility.
+      </p>
+      <div class="riv-hero__actions">
+        <a class="riv-btn riv-btn--primary" href="/getting-started/">Get started in 3 steps</a>
+        <a class="riv-btn riv-btn--outline" href="/components/catalog/">Component catalog</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="riv-section" style="padding-block: 1.25rem 0;" aria-label="Quick start">
+    <div class="riv-container">
+      <DocsTldr
+        bullets={[
+          'Load one CSS file → paste catalog HTML → done.',
+          'Already on Bootstrap? Use <code>riv-components.min.css</code> after Bootstrap.',
+          'Docs pages open with a <strong>TL;DR</strong> — skim that first, then only the section you need.',
+        ]}
+        nextHref="/getting-started/"
+        nextLabel="Open Getting started"
+      />
+    </div>
+  </section>
+
+  <nav class="riv-sticky-section-nav riv-home-toc" aria-label="On this page">
+    <div class="riv-container riv-cluster">
+      <a href="#paths">Paths</a>
+      <a href="#services">Services</a>
+      <a href="#liquid">Liquid Civic</a>
+      <a href="#policy">Policy</a>
+      <a href="#start">Start building</a>
+    </div>
+  </nav>
+
+  <section id="paths" class="riv-section" aria-labelledby="paths-heading">
+    <div class="riv-container">
+      <h2 id="paths-heading" class="riv-h2">Pick a path</h2>
+      <p class="riv-measure">Three libraries. Same paste workflow.</p>
+      <div class="riv-cols riv-cols--3" style="margin-block-start: 1.25rem;">
+        <div class="riv-panel">
+          <h3 class="riv-panel__title">Components</h3>
+          <p>Buttons, alerts, forms, tables — copy one at a time.</p>
+          <a class="riv-text-link" href="/components/catalog/">Open catalog</a>
+        </div>
+        <div class="riv-panel">
+          <h3 class="riv-panel__title">Blocks</h3>
+          <p>Whole page sections ready to paste.</p>
+          <a class="riv-text-link" href="/components/blocks/">Open blocks</a>
+        </div>
+        <div class="riv-panel">
+          <h3 class="riv-panel__title">Page starters</h3>
+          <p>Full HTML shells, including Bootstrap.</p>
+          <a class="riv-text-link" href="/templates/starters/">Open starters</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="riv-section riv-content-band" aria-labelledby="services-heading">
+    <div class="riv-container">
+      <h2 id="services-heading" class="riv-h2">Resident services, clearly composed</h2>
+      <p class="riv-measure">
+        Use approved sections—not random card grids—so residents find utilities, permits, and safety info fast.
+      </p>
+      <div class="riv-editorial-split">
+        <div>
+          <h3 class="riv-h3">Pay a utility bill</h3>
+          <p>Accessible forms, error summaries, confirmation states.</p>
+          <a class="riv-text-link" href="/templates/service/">Service template</a>
+        </div>
+        <div>
+          <h3 class="riv-h3">Apply for a permit</h3>
+          <p>Shared fields, multi-step progress, clear status messaging.</p>
+          <a class="riv-text-link" href="/templates/permit-application/">Permit template</a>
+        </div>
+      </div>
+      <ul class="riv-listing" aria-label="Additional service patterns">
+        <li class="riv-listing__item">
+          <a href="/templates/department-home/">Department homepage</a>
+          <p class="riv-listing__meta">Programs, hours, registration</p>
+        </li>
+        <li class="riv-listing__item">
+          <a href="/templates/public-notice/">Public notice</a>
+          <p class="riv-listing__meta">Hearings and downloads</p>
+        </li>
+        <li class="riv-listing__item">
+          <a href="/templates/emergency/">Emergency information</a>
+          <p class="riv-listing__meta">High-visibility alerts, still keyboard-friendly</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="liquid" class="riv-section riv-section--muted" aria-labelledby="liquid-heading">
+    <div class="riv-container riv-editorial-split">
+      <div>
+        <h2 id="liquid-heading" class="riv-h2">Liquid Civic</h2>
+        <p class="riv-measure">
+          Light glass for sticky bars and dialogs—always with opaque fallbacks and reduced-motion support.
+        </p>
+        <a class="riv-text-link" href="/foundations/liquid-civic/">Liquid Civic guidelines</a>
+      </div>
+      <aside class="riv-permit-info" aria-label="Motion notes">
+        <h3 class="riv-h3">Motion with restraint</h3>
+        <p>No scroll-jacking. Content stays usable when JS is off or motion is reduced.</p>
+        <a class="riv-text-link" href="/foundations/motion/">Motion guidelines</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="policy" class="riv-section" aria-labelledby="policy-heading">
+    <div class="riv-container">
+      <h2 id="policy-heading" class="riv-h2">Citywide policy</h2>
+      <p class="riv-measure">
+        One City experience. Departments share foundations; identity shows in content and photography—not forked CSS.
+      </p>
+      <div class="riv-stats-band" role="group" aria-label="Policy highlights">
+        <div>
+          <p class="riv-stats-band__value">WCAG 2.2 AA</p>
+          <p>Release-blocking accessibility</p>
+        </div>
+        <div>
+          <p class="riv-stats-band__value">riv-</p>
+          <p>Namespaced components</p>
+        </div>
+        <div>
+          <p class="riv-stats-band__value">Paste</p>
+          <p>Catalog → page</p>
+        </div>
+      </div>
+      <p>
+        <a class="riv-btn riv-btn--secondary" href="/standards/citywide-design-policy/">Read the policy</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="start" class="riv-cta-band" aria-labelledby="start-heading">
+    <div class="riv-container">
+      <h2 id="start-heading" class="riv-h2">Start with the shared system</h2>
+      <p>Paste approved markup. Keep improvements in the shared library so every department benefits.</p>
+      <div class="riv-hero__actions" style="justify-content: center;">
+        <a class="riv-btn riv-btn--secondary" href="/getting-started/">Getting started</a>
+        <a class="riv-btn riv-btn--outline" href="/download/">Download CSS and JS</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+.riv-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--riv-space-2);
+  font-size: var(--riv-font-size-sm);
+}
+
+.riv-loading__spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--riv-color-border);
+  border-block-start-color: var(--riv-color-teal);
+  border-radius: 50%;
+  animation: riv-spin var(--riv-duration-slow) linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes riv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .riv-loading__spinner {
+    animation: none;
+    border-block-start-color: var(--riv-color-teal);
+  }
+}

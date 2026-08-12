@@ -1,0 +1,248 @@
+// Forms — Riverside Public Works service request patterns
+.riv-field {
+  margin-block-end: var(--riv-space-4);
+}
+
+.riv-label {
+  display: block;
+  font-weight: var(--riv-font-weight-medium);
+  margin-block-end: var(--riv-space-1);
+}
+
+.riv-label--required::after {
+  content: ' *';
+  color: var(--riv-color-error);
+}
+
+.riv-label--optional::after {
+  content: ' (optional)';
+  font-weight: var(--riv-font-weight-normal);
+  color: var(--riv-color-text-muted);
+  font-size: var(--riv-font-size-sm);
+}
+
+.riv-hint {
+  font-size: var(--riv-font-size-sm);
+  color: var(--riv-color-text-muted);
+  margin-block-start: var(--riv-space-1);
+}
+
+.riv-error {
+  font-size: var(--riv-font-size-sm);
+  color: var(--riv-color-error);
+  margin-block-start: var(--riv-space-1);
+}
+
+.riv-input,
+.riv-textarea,
+.riv-select,
+.riv-search {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--riv-space-2) var(--riv-space-3);
+  border: 1px solid var(--riv-color-border);
+  border-radius: 0.25rem;
+  background: var(--riv-color-bg);
+  color: var(--riv-color-text);
+  font: inherit;
+}
+
+.riv-textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.riv-input:focus,
+.riv-textarea:focus,
+.riv-select:focus,
+.riv-search:focus {
+  border-color: var(--riv-color-teal);
+  outline: none;
+  box-shadow: var(--riv-focus-shadow);
+}
+
+.riv-input[aria-invalid='true'],
+.riv-textarea[aria-invalid='true'],
+.riv-select[aria-invalid='true'],
+.riv-search[aria-invalid='true'] {
+  border-color: var(--riv-color-error);
+}
+
+.riv-input:disabled,
+.riv-textarea:disabled,
+.riv-select:disabled,
+.riv-search:disabled,
+.riv-input[readonly],
+.riv-textarea[readonly] {
+  background: var(--riv-color-bg-subtle);
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+.riv-input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.riv-input-group__prefix,
+.riv-input-group__suffix {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--riv-space-3);
+  background: var(--riv-color-bg-subtle);
+  border: 1px solid var(--riv-color-border);
+  font-size: var(--riv-font-size-sm);
+  white-space: nowrap;
+}
+
+.riv-input-group__prefix {
+  border-inline-end: 0;
+  border-start-start-radius: 0.25rem;
+  border-end-start-radius: 0.25rem;
+}
+
+.riv-input-group__suffix {
+  border-inline-start: 0;
+  border-start-end-radius: 0.25rem;
+  border-end-end-radius: 0.25rem;
+}
+
+.riv-input-group .riv-input {
+  border-radius: 0;
+  flex: 1;
+}
+
+.riv-check,
+.riv-radio {
+  display: flex;
+  gap: var(--riv-space-2);
+  align-items: flex-start;
+  margin-block-end: var(--riv-space-2);
+  min-height: 2.75rem;
+}
+
+.riv-check input,
+.riv-radio input {
+  margin-block-start: 0.35rem;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  accent-color: var(--riv-color-teal);
+}
+
+.riv-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--riv-space-2);
+  min-height: 2.75rem;
+}
+
+.riv-switch input {
+  appearance: none;
+  width: 2.75rem;
+  height: 1.5rem;
+  background: var(--riv-color-border);
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+}
+
+.riv-switch input::before {
+  content: '';
+  position: absolute;
+  width: 1.125rem;
+  height: 1.125rem;
+  background: #fff;
+  border-radius: 50%;
+  inset-block-start: 0.1875rem;
+  inset-inline-start: 0.1875rem;
+  transition: transform var(--riv-duration-fast);
+}
+
+.riv-switch input:checked {
+  background: var(--riv-color-teal);
+}
+
+.riv-switch input:checked::before {
+  transform: translateX(1.25rem);
+}
+
+.riv-switch input:focus-visible {
+  outline: none;
+  box-shadow: var(--riv-focus-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .riv-switch input::before {
+    transition: none;
+  }
+}
+
+.riv-range {
+  width: 100%;
+  accent-color: var(--riv-color-teal);
+  min-height: 2.75rem;
+}
+
+.riv-file {
+  font-size: var(--riv-font-size-sm);
+}
+
+.riv-fieldset {
+  border: 1px solid var(--riv-color-border);
+  border-radius: 0.25rem;
+  padding: var(--riv-space-4);
+  margin-block-end: var(--riv-space-4);
+}
+
+.riv-fieldset legend {
+  font-weight: var(--riv-font-weight-medium);
+  padding-inline: var(--riv-space-2);
+}
+
+.riv-form-section {
+  margin-block-end: var(--riv-space-6);
+  padding-block-end: var(--riv-space-4);
+  border-block-end: 1px solid var(--riv-color-border);
+}
+
+.riv-form-section__title {
+  font-size: var(--riv-font-size-lg);
+  margin-block-end: var(--riv-space-3);
+}
+
+.riv-error-summary {
+  padding: var(--riv-space-4);
+  border: 2px solid var(--riv-color-error);
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--riv-color-error) 12%, var(--riv-color-bg));
+  margin-block-end: var(--riv-space-4);
+}
+
+.riv-error-summary__title {
+  margin: 0;
+  color: var(--riv-color-error);
+  font-size: var(--riv-font-size-md);
+}
+
+.riv-error-summary ul {
+  margin: var(--riv-space-2) 0 0;
+  padding-inline-start: var(--riv-space-5);
+}
+
+.riv-form--compact .riv-field {
+  margin-block-end: var(--riv-space-2);
+}
+
+.riv-form--comfortable .riv-field {
+  margin-block-end: var(--riv-space-5);
+}
+
+.riv-search-field {
+  display: flex;
+  gap: var(--riv-space-2);
+  align-items: stretch;
+}
+
+.riv-search-field .riv-search {
+  flex: 1;
+}

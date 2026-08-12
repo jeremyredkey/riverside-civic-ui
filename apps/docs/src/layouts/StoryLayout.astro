@@ -1,0 +1,46 @@
+---
+/**
+ * Immersive storytelling layout — minimal chrome, full-bleed chapters.
+ * Clear messaging structure with Riverside brand.
+ */
+import '@riverside/civic-ui/css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'City of Riverside civic storytelling' } = Astro.props;
+const pageTitle = `${title} · Riverside Civic UI`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light" class="riv-theme-light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="riv-docs riv-story-body">
+    <a class="riv-skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content">
+      <slot />
+    </main>
+    <script is:inline src="/js/riv.min.js"></script>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/docs.css';
+
+  .riv-story-body {
+    margin: 0;
+    background: var(--riv-color-navy, #002856);
+  }
+
+  .riv-story-body .riv-docs-main {
+    max-width: none;
+    padding: 0;
+  }
+</style>

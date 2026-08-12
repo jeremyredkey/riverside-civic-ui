@@ -1,0 +1,101 @@
+---
+/**
+ * Component catalog — copy HTML, paste into any webpage.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CopySnippetCards from '../../components/CopySnippetCards.astro';
+import DocsTldr from '../../components/DocsTldr.astro';
+import { catalog, categories } from '../../data/catalog';
+
+const byCategory = categories.map((category) => ({
+  category,
+  items: catalog.filter((item) => item.category === category),
+}));
+
+const count = catalog.length;
+---
+
+<BaseLayout
+  title="Component catalog"
+  description="Copy-paste Riverside Civic UI components for any webpage — Bootstrap-safe."
+>
+  <article class="riv-catalog">
+    <header class="riv-section riv-section--navy">
+      <div class="riv-container">
+        <p class="riv-kicker" style="color: var(--riv-color-gold);">Maintain once · reuse everywhere</p>
+        <h1 class="riv-h1" style="color: #fff; margin-block-start: 0;">Component catalog</h1>
+        <p class="riv-lead" style="color: color-mix(in srgb, #fff 88%, transparent); max-width: 42rem;">
+          {count} patterns. Preview → Copy HTML → paste. That’s it.
+        </p>
+        <div class="riv-actions">
+          <a class="riv-btn riv-btn--secondary" href="/getting-started/">Getting started</a>
+          <a class="riv-btn riv-btn--outline riv-btn--on-dark" href="/components/blocks/">Block sections</a>
+          <a class="riv-btn riv-btn--outline riv-btn--on-dark" href="/templates/starters/">Project starters</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="riv-section" style="padding-block: 1.25rem; border-block-end: 1px solid var(--riv-color-border);">
+      <div class="riv-container">
+        <DocsTldr
+          bullets={[
+            'Find a card → <strong>Copy HTML</strong> → paste into your page.',
+            'All classes are <code>riv-*</code> — safe next to Bootstrap.',
+            'Yellow “needs riv.min.js” notes mean add the script for that pattern only.',
+          ]}
+          nextHref="#cat-actions"
+          nextLabel="Jump to Actions"
+        />
+        <div class="riv-alert riv-alert--info" role="status" style="margin-block-start: 1rem;">
+          <strong>With Bootstrap:</strong> load <code>riv-components.min.css</code> after Bootstrap (not <code>riv.min.css</code>).
+          <a class="riv-text-link" href="/integration/bootstrap-3/">Coexistence guide</a>
+        </div>
+      </div>
+    </section>
+
+    <nav
+      class="riv-section"
+      aria-label="Catalog categories"
+      style="padding-block: 1rem; border-block-end: 1px solid var(--riv-color-border);"
+    >
+      <div class="riv-container riv-cluster" style="gap: 0.75rem 1.25rem;">
+        {
+          categories.map((category) => (
+            <a class="riv-text-link" href={`#cat-${category.toLowerCase()}`}>
+              {category}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+
+    {
+      byCategory.map(({ category, items }) => (
+        <section
+          class="riv-section"
+          id={`cat-${category.toLowerCase()}`}
+          aria-labelledby={`heading-${category}`}
+        >
+          <div class="riv-container">
+            <h2 id={`heading-${category}`} class="riv-h2">
+              {category}
+              <span style="font-size:0.75em;font-weight:normal;color:var(--riv-color-text-muted);"> ({items.length})</span>
+            </h2>
+            <CopySnippetCards
+              items={items}
+              idPrefix={`cat-${category.toLowerCase()}`}
+            />
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="riv-cta-band">
+      <div class="riv-container">
+        <h2 class="riv-h2" style="margin:0 0 0.5rem;color:inherit;">Compose a full section next</h2>
+        <p style="margin:0 0 1rem;">Paste ready-made page bands from the block library.</p>
+        <a class="riv-btn riv-btn--primary" href="/components/blocks/">Open block library</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

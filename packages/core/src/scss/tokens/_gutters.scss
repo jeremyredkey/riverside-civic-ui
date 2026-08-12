@@ -1,0 +1,5 @@
+@use '../settings/config' as *;
+
+:root {
+  --riv-gutter: #{$riv-grid-gutter};
+}

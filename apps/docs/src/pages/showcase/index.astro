@@ -1,0 +1,995 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShowcaseSection from '../../components/showcase/ShowcaseSection.astro';
+import DocsTldr from '../../components/DocsTldr.astro';
+
+const nav = [
+  { id: 'actions', label: 'Actions' },
+  { id: 'forms', label: 'Forms' },
+  { id: 'navigation', label: 'Navigation' },
+  { id: 'disclosure', label: 'Disclosure' },
+  { id: 'feedback', label: 'Feedback' },
+  { id: 'data', label: 'Data' },
+  { id: 'civic', label: 'Civic patterns' },
+  { id: 'layout', label: 'Layout' },
+  { id: 'liquid', label: 'Liquid Civic' },
+  { id: 'motion', label: 'Motion' },
+];
+---
+
+<BaseLayout
+  title="Component showcase"
+  description="Live Riverside Civic UI component showcase with realistic City of Riverside examples."
+>
+  <div class="riv-showcase">
+    <header class="riv-showcase-hero riv-hero">
+      <div class="riv-container">
+        <p class="riv-eyebrow">Developer playground</p>
+        <h1 class="riv-hero__title">Component showcase</h1>
+        <p class="riv-lead">
+          Live demos of shipping patterns. Use the sticky nav to jump—don’t scroll the whole page.
+        </p>
+        <p class="riv-showcase-hero__links">
+          <a class="riv-text-link" href="/components/catalog/">Copy from catalog</a>
+          <a class="riv-text-link" href="/components/">API docs</a>
+          <a class="riv-text-link" href="/getting-started/">Getting started</a>
+        </p>
+      </div>
+    </header>
+
+    <div class="riv-container" style="padding-block: 1rem 0;">
+      <DocsTldr
+        bullets={[
+          'This page is for <strong>seeing</strong> components live — copy markup from the catalog.',
+          'Use the sticky section links to jump (Actions, Forms, Navigation…).',
+          'Interactive demos may need JS; static patterns work with CSS only.',
+        ]}
+        nextHref="/components/catalog/"
+        nextLabel="Copy HTML instead"
+      />
+    </div>
+
+    <nav class="riv-sticky-section-nav riv-showcase-toc" aria-label="Showcase sections">
+      <div class="riv-container riv-cluster">
+        {nav.map((item) => (
+          <a href={`#${item.id}`}>{item.label}</a>
+        ))}
+      </div>
+    </nav>
+
+    <div class="riv-container riv-showcase-body">
+      <ShowcaseSection
+        id="actions"
+        title="Actions and indicators"
+        description="Buttons, links, badges, tags, progress, and loading states."
+      >
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Buttons</h3>
+          <div class="riv-cluster">
+            <button type="button" class="riv-btn riv-btn--primary">Pay utility bill</button>
+            <button type="button" class="riv-btn riv-btn--secondary">Start permit application</button>
+            <button type="button" class="riv-btn riv-btn--outline">View meeting agenda</button>
+            <button type="button" class="riv-btn riv-btn--quiet">Learn more about recycling</button>
+            <button type="button" class="riv-btn riv-btn--danger">Cancel request</button>
+            <button type="button" class="riv-btn riv-btn--primary" disabled>Submitting…</button>
+          </div>
+          <div class="riv-cluster" style="margin-block-start:1rem;">
+            <button type="button" class="riv-btn riv-btn--sm riv-btn--secondary">Small</button>
+            <button type="button" class="riv-btn riv-btn--lg riv-btn--primary">Large CTA</button>
+            <button type="button" class="riv-btn riv-btn--icon riv-btn--outline" aria-label="Close notification">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Button group</h3>
+          <div class="riv-btn-group" role="group" aria-label="Report format">
+            <button type="button" class="riv-btn riv-btn--outline">PDF</button>
+            <button type="button" class="riv-btn riv-btn--outline">Excel</button>
+            <button type="button" class="riv-btn riv-btn--secondary">Print</button>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Text link</h3>
+          <p>
+            Review the
+            <a class="riv-text-link" href="/templates/service/">water service landing page</a>
+            for billing and outage guidance.
+          </p>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Badges and tags</h3>
+          <div class="riv-cluster">
+            <span class="riv-badge">Open</span>
+            <span class="riv-badge riv-badge--success">Approved</span>
+            <span class="riv-badge riv-badge--warning">Pending review</span>
+            <span class="riv-badge riv-badge--error">Closed</span>
+          </div>
+          <div class="riv-cluster" style="margin-block-start:1rem;" data-riv-tags>
+            <span class="riv-tag">
+              Ward 1
+              <button type="button" class="riv-tag__dismiss" data-riv-tag-dismiss aria-label="Remove Ward 1 filter">×</button>
+            </span>
+            <span class="riv-tag">
+              Parks
+              <button type="button" class="riv-tag__dismiss" data-riv-tag-dismiss aria-label="Remove Parks filter">×</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Progress and multi-step</h3>
+          <div
+            class="riv-progress__track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="65"
+            aria-label="Permit application progress"
+          >
+            <div class="riv-progress__bar" style="width:65%"></div>
+          </div>
+          <ol class="riv-multi-step" aria-label="Application steps">
+            <li class="riv-multi-step__item is-complete">Contact</li>
+            <li class="riv-multi-step__item is-current" aria-current="step">Project details</li>
+            <li class="riv-multi-step__item">Documents</li>
+            <li class="riv-multi-step__item">Review</li>
+          </ol>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Loading and skeleton</h3>
+          <p class="riv-loading" role="status">
+            <span class="riv-loading__spinner" aria-hidden="true"></span>
+            Checking service request status…
+          </p>
+          <div class="riv-skeleton" aria-busy="true" aria-live="polite">
+            <p class="riv-visually-hidden">Loading meeting list</p>
+            <div class="riv-skeleton__line"></div>
+            <div class="riv-skeleton__line" style="width:70%"></div>
+            <div class="riv-skeleton__line" style="width:85%"></div>
+          </div>
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        id="forms"
+        title="Forms"
+        description="Accessible fields, hints, validation, and density options."
+      >
+        <div class="riv-error-summary" role="alert" tabindex="-1">
+          <h3 class="riv-error-summary__title">There are 2 problems with this service request</h3>
+          <ul>
+            <li><a href="#showcase-address">Enter the service address</a></li>
+            <li><a href="#showcase-issue">Describe the issue</a></li>
+          </ul>
+        </div>
+
+        <form class="riv-form riv-form--comfortable" onsubmit="return false;">
+          <div class="riv-form-section">
+            <h3 class="riv-form-section__title">Service request</h3>
+            <div class="riv-field">
+              <label class="riv-label riv-label--required" for="showcase-address">Service address</label>
+              <input
+                class="riv-input"
+                id="showcase-address"
+                name="address"
+                type="text"
+                aria-invalid="true"
+                aria-describedby="showcase-address-hint showcase-address-error"
+                autocomplete="street-address"
+              />
+              <p class="riv-hint" id="showcase-address-hint">Must be within City of Riverside limits.</p>
+              <p class="riv-error" id="showcase-address-error">Enter a street address.</p>
+            </div>
+
+            <div class="riv-field">
+              <label class="riv-label riv-label--required" for="showcase-issue">Describe the issue</label>
+              <textarea
+                class="riv-textarea"
+                id="showcase-issue"
+                name="issue"
+                aria-invalid="true"
+                aria-describedby="showcase-issue-error"
+              ></textarea>
+              <p class="riv-error" id="showcase-issue-error">Provide a short description of the problem.</p>
+            </div>
+
+            <div class="riv-field">
+              <label class="riv-label" for="showcase-dept">Department</label>
+              <select class="riv-select" id="showcase-dept" name="dept">
+                <option>Public Works</option>
+                <option>Parks, Recreation and Community Services</option>
+                <option>Riverside Public Utilities</option>
+                <option>Community and Economic Development</option>
+              </select>
+            </div>
+
+            <div class="riv-field">
+              <label class="riv-label" for="showcase-search">Search City services</label>
+              <div class="riv-search-field">
+                <input class="riv-search" id="showcase-search" type="search" name="q" />
+                <button type="button" class="riv-btn riv-btn--secondary">Search</button>
+              </div>
+            </div>
+
+            <div class="riv-field">
+              <label class="riv-label" for="showcase-amount">Payment amount</label>
+              <div class="riv-input-group">
+                <span class="riv-input-group__prefix">$</span>
+                <input class="riv-input" id="showcase-amount" type="text" inputmode="decimal" />
+                <span class="riv-input-group__suffix">USD</span>
+              </div>
+            </div>
+
+            <fieldset class="riv-fieldset">
+              <legend>Preferred contact method</legend>
+              <label class="riv-radio">
+                <input type="radio" name="contact" value="email" checked />
+                <span>Email</span>
+              </label>
+              <label class="riv-radio">
+                <input type="radio" name="contact" value="phone" />
+                <span>Phone</span>
+              </label>
+            </fieldset>
+
+            <label class="riv-check">
+              <input type="checkbox" name="updates" />
+              <span>Send me status updates about this request</span>
+            </label>
+
+            <label class="riv-switch">
+              <input type="checkbox" role="switch" aria-checked="false" />
+              <span>Text me when the crew is en route</span>
+            </label>
+
+            <div class="riv-field">
+              <label class="riv-label" for="showcase-range">Priority (1–5)</label>
+              <input class="riv-range" id="showcase-range" type="range" min="1" max="5" value="3" />
+            </div>
+
+            <div class="riv-field">
+              <label class="riv-label riv-label--optional" for="showcase-file">Attach a photo</label>
+              <input class="riv-file" id="showcase-file" type="file" accept="image/*" />
+            </div>
+          </div>
+
+          <button type="submit" class="riv-btn riv-btn--primary">Submit service request</button>
+        </form>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        id="navigation"
+        title="Navigation"
+        description="Skip link is in the page header. Below: city patterns for discovery and wayfinding."
+      >
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Utility and primary navigation (solid, no glass)</h3>
+          <div class="riv-header" style="padding:1rem;">
+            <div class="riv-header__inner">
+              <a class="riv-header__logo" href="#">City of Riverside</a>
+              <nav class="riv-utility-nav" aria-label="Utility">
+                <ul>
+                  <li><a href="#">Translate</a></li>
+                  <li><a href="#">Contact</a></li>
+                  <li><a href="#">Employee</a></li>
+                </ul>
+              </nav>
+            </div>
+            <nav class="riv-primary-nav" aria-label="Primary example">
+              <ul class="riv-primary-nav__list">
+                <li><a href="#" aria-current="page">Services</a></li>
+                <li class="riv-nav-item--has-menu" data-riv-dropdown>
+                  <button
+                    type="button"
+                    class="riv-nav-item__trigger"
+                    data-riv-dropdown-trigger
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    aria-controls="demo-dept-menu"
+                    id="demo-dept-btn"
+                  >
+                    Departments
+                  </button>
+                  <ul
+                    class="riv-nav-item__menu"
+                    id="demo-dept-menu"
+                    data-riv-dropdown-menu
+                    hidden
+                    aria-labelledby="demo-dept-btn"
+                  >
+                    <li><a href="#">Public Works</a></li>
+                    <li><a href="#">Fire</a></li>
+                    <li><a href="#">Police</a></li>
+                    <li><a href="#">Library</a></li>
+                  </ul>
+                </li>
+                <li><a href="#">News</a></li>
+                <li><a href="#">Government</a></li>
+              </ul>
+            </nav>
+          </div>
+          <p class="riv-small" style="margin-block-start:0.75rem;">
+            Site navigation uses opaque surfaces. Glass is reserved for optional Liquid Civic accents—not primary menus.
+          </p>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Standalone dropdown</h3>
+          <div class="riv-dropdown" data-riv-dropdown>
+            <button
+              type="button"
+              class="riv-btn riv-btn--outline"
+              data-riv-dropdown-trigger
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              Departments
+            </button>
+            <ul class="riv-dropdown__menu" data-riv-dropdown-menu hidden>
+              <li><a href="#">Public Works</a></li>
+              <li><a href="#">Fire</a></li>
+              <li><a href="#">Police</a></li>
+              <li><a href="#">Library</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Mega menu</h3>
+          <div class="riv-mega-menu" data-riv-mega-menu>
+            <button
+              type="button"
+              class="riv-btn riv-btn--secondary"
+              data-riv-mega-trigger
+              aria-expanded="false"
+              aria-controls="mega-services"
+            >
+              Explore services
+            </button>
+            <div id="mega-services" class="riv-mega-menu__panel" hidden>
+              <div class="riv-mega-menu__grid">
+                <div>
+                  <h4 class="riv-h5">Utilities</h4>
+                  <ul class="riv-listing">
+                    <li class="riv-listing__item"><a href="#">Pay water bill</a></li>
+                    <li class="riv-listing__item"><a href="#">Report outage</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="riv-h5">Permits</h4>
+                  <ul class="riv-listing">
+                    <li class="riv-listing__item"><a href="#">Building permit</a></li>
+                    <li class="riv-listing__item"><a href="#">Special event permit</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="riv-h5">Parks</h4>
+                  <ul class="riv-listing">
+                    <li class="riv-listing__item"><a href="#">Reserve a shelter</a></li>
+                    <li class="riv-listing__item"><a href="#">Youth programs</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Mobile navigation drawer</h3>
+          <div data-riv-mobile-nav>
+            <button
+              type="button"
+              class="riv-btn riv-btn--outline"
+              data-riv-mobile-nav-toggle
+              aria-expanded="false"
+              aria-controls="showcase-drawer"
+            >
+              Open mobile menu
+            </button>
+            <div class="riv-mobile-nav__drawer" id="showcase-drawer" data-riv-mobile-nav-drawer>
+              <div class="riv-mobile-nav__overlay" data-riv-mobile-nav-overlay></div>
+              <div class="riv-mobile-nav__panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+                <p class="riv-h4">City of Riverside</p>
+                <ul class="riv-side-nav">
+                  <li><a href="#">Services</a></li>
+                  <li><a href="#">Departments</a></li>
+                  <li><a href="#">News</a></li>
+                  <li><a href="#">Contact</a></li>
+                </ul>
+                <button type="button" class="riv-btn riv-btn--secondary" data-riv-mobile-nav-toggle>Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Breadcrumb, back link, pagination</h3>
+          <nav class="riv-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Services</a></li>
+              <li aria-current="page">Trash and recycling</li>
+            </ol>
+          </nav>
+          <p><a class="riv-back-link" href="#">← Back to all services</a></p>
+          <nav class="riv-pagination" aria-label="Pagination">
+            <ul>
+              <li><a href="#" aria-label="Previous page">Previous</a></li>
+              <li><a href="#" aria-current="page">1</a></li>
+              <li><a href="#">2</a></li>
+              <li><a href="#">3</a></li>
+              <li><a href="#" aria-label="Next page">Next</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Tabs</h3>
+          <div class="riv-tabs" data-riv-tabs>
+            <div class="riv-tabs__list" role="tablist" aria-label="Utility account" data-riv-tabs-list>
+              <button type="button" class="riv-tabs__tab" role="tab" id="tab-bill" aria-controls="panel-bill" aria-selected="true">
+                Billing
+              </button>
+              <button type="button" class="riv-tabs__tab" role="tab" id="tab-usage" aria-controls="panel-usage" aria-selected="false" tabindex="-1">
+                Usage
+              </button>
+              <button type="button" class="riv-tabs__tab" role="tab" id="tab-outage" aria-controls="panel-outage" aria-selected="false" tabindex="-1">
+                Outages
+              </button>
+            </div>
+            <div class="riv-tabs__panel" role="tabpanel" id="panel-bill" aria-labelledby="tab-bill">
+              <p>View and pay your Riverside Public Utilities bill.</p>
+            </div>
+            <div class="riv-tabs__panel" role="tabpanel" id="panel-usage" aria-labelledby="tab-usage" hidden>
+              <p>Review recent water usage for your account.</p>
+            </div>
+            <div class="riv-tabs__panel" role="tabpanel" id="panel-outage" aria-labelledby="tab-outage" hidden>
+              <p>Check current outages in your neighborhood.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Language selection</h3>
+          <label class="riv-language-select">
+            Language
+            <select class="riv-select" aria-label="Select language">
+              <option>English</option>
+              <option>Español</option>
+              <option>Tiếng Việt</option>
+              <option>한국어</option>
+            </select>
+          </label>
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        id="disclosure"
+        title="Disclosure"
+        description="Accordion, details, dialog, disclosure menu, and tooltips."
+      >
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Accordion / FAQ</h3>
+          <div class="riv-faq" data-riv-accordion>
+            <h4 class="riv-h5">
+              <button type="button" class="riv-accordion__trigger" data-riv-accordion-trigger aria-expanded="false" aria-controls="faq-1">
+                What are City Hall hours?
+              </button>
+            </h4>
+            <div id="faq-1" class="riv-accordion__panel" hidden>
+              <p>City Hall is open Monday through Friday, 8 a.m. to 5 p.m.</p>
+            </div>
+            <h4 class="riv-h5">
+              <button type="button" class="riv-accordion__trigger" data-riv-accordion-trigger aria-expanded="false" aria-controls="faq-2">
+                How do I report a street light outage?
+              </button>
+            </h4>
+            <div id="faq-2" class="riv-accordion__panel" hidden>
+              <p>Use Report a Problem or call Public Works during business hours.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Details / summary</h3>
+          <details class="riv-details">
+            <summary>Holiday trash schedule</summary>
+            <div class="riv-details__body">
+              <p>Collection shifts one day later during the week of Thanksgiving and Christmas.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Dialog</h3>
+          <button type="button" class="riv-btn riv-btn--primary" data-riv-dialog-trigger="showcase-dialog">
+            Open payment confirmation
+          </button>
+          <dialog id="showcase-dialog" class="riv-dialog" data-riv-dialog aria-labelledby="showcase-dialog-title">
+            <div class="riv-dialog__header">
+              <h3 id="showcase-dialog-title" class="riv-h3">Confirm utility payment</h3>
+            </div>
+            <div class="riv-dialog__body">
+              <p>Submit a $86.40 payment to Riverside Public Utilities account ending in 4821?</p>
+            </div>
+            <div class="riv-dialog__footer">
+              <button type="button" class="riv-btn riv-btn--outline" data-riv-dialog-close>Cancel</button>
+              <button type="button" class="riv-btn riv-btn--primary" data-riv-dialog-close>Confirm payment</button>
+            </div>
+          </dialog>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Disclosure menu</h3>
+          <div class="riv-disclosure-menu" data-riv-disclosure-menu>
+            <button
+              type="button"
+              class="riv-btn riv-btn--outline"
+              data-riv-disclosure-trigger
+              aria-expanded="false"
+              aria-haspopup="menu"
+            >
+              More actions
+            </button>
+            <ul class="riv-disclosure-menu__menu" role="menu" data-riv-disclosure-panel hidden>
+              <li role="none"><button type="button" role="menuitem">Download PDF</button></li>
+              <li role="none"><button type="button" role="menuitem">Share link</button></li>
+              <li role="none"><button type="button" role="menuitem">Print agenda</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Tooltip</h3>
+          <span data-riv-tooltip>
+            <button type="button" class="riv-btn riv-btn--quiet" aria-describedby="tip-apn">
+              What is an APN?
+            </button>
+            <span id="tip-apn" role="tooltip" data-riv-tooltip-content hidden>
+              Assessor’s Parcel Number — used to identify property for permits and taxes.
+            </span>
+          </span>
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        id="feedback"
+        title="Feedback and status"
+        description="Alerts, banners, toasts, empty and confirmation states."
+      >
+        <div class="riv-emergency-alert" role="alert">
+          Extreme heat warning in effect for Riverside through Friday. Cooling centers are open.
+        </div>
+        <div class="riv-sitewide-banner" role="status">
+          City offices closed Monday for a holiday. Online services remain available.
+        </div>
+        <div class="riv-alert riv-alert--info" role="status">
+          <strong>Library:</strong> Main Library opens at 10 a.m. on Saturdays.
+        </div>
+        <div class="riv-alert riv-alert--success" role="status">
+          Your service request #RIV-20418 was received.
+        </div>
+        <div class="riv-alert riv-alert--warning" role="status">
+          Street sweeping tomorrow on Magnolia Avenue — move vehicles by 8 a.m.
+        </div>
+        <div class="riv-alert riv-alert--error" role="alert">
+          We could not process this payment. Check your account number and try again.
+        </div>
+        <div class="riv-callout">
+          <h3 class="riv-h4">Need help with a permit?</h3>
+          <p>Visit the Permit Center at City Hall or call Planning during business hours.</p>
+        </div>
+        <p class="riv-service-status">
+          <span class="riv-service-status__dot" aria-hidden="true"></span>
+          Online bill pay is operating normally
+        </p>
+        <div class="riv-empty-state">
+          <h3 class="riv-h4">No meetings this week</h3>
+          <p>Check again next Monday for updated City Council agendas.</p>
+        </div>
+        <div class="riv-confirmation">
+          <h3 class="riv-h4">Request submitted</h3>
+          <p>Thank you. A Public Works specialist will follow up within two business days.</p>
+          <a class="riv-btn riv-btn--secondary" href="#">Return to services</a>
+        </div>
+        <div class="riv-cluster">
+          <button type="button" class="riv-btn riv-btn--secondary" id="showcase-toast-btn">Show toast</button>
+        </div>
+        <div class="riv-toast-region" data-riv-toast-region aria-live="polite"></div>
+      </ShowcaseSection>
+
+      <ShowcaseSection id="data" title="Data displays" description="Tables, definition lists, and document downloads.">
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Sortable table</h3>
+          <div class="riv-table-wrap">
+            <table class="riv-table" data-riv-sortable-table>
+              <thead>
+                <tr>
+                  <th scope="col" data-sortable>Service</th>
+                  <th scope="col" data-sortable>Department</th>
+                  <th scope="col" data-sortable>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Street light repair</td>
+                  <td>Public Works</td>
+                  <td>In progress</td>
+                </tr>
+                <tr>
+                  <td>Park shelter reservation</td>
+                  <td>Parks</td>
+                  <td>Confirmed</td>
+                </tr>
+                <tr>
+                  <td>Building permit intake</td>
+                  <td>Planning</td>
+                  <td>Pending</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Definition list</h3>
+          <dl class="riv-dl">
+            <dt>Office</dt>
+            <dd>City Clerk</dd>
+            <dt>Address</dt>
+            <dd>3900 Main Street, Riverside, CA 92522</dd>
+            <dt>Phone</dt>
+            <dd>(951) 826-5551</dd>
+          </dl>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Document list</h3>
+          <ul class="riv-document-list">
+            <li>
+              <a href="#">
+                <span>FY2026 Adopted Budget</span>
+                <span>PDF · 4.2 MB</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span>City Council agenda — August 12</span>
+                <span>PDF · 812 KB</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection id="civic" title="Civic content patterns" description="Editorial and service patterns for department sites.">
+        <div class="riv-department-masthead riv-showcase-inset">
+          <div class="riv-container">
+            <p class="riv-eyebrow">Department</p>
+            <h3 class="riv-h2" style="color:inherit;">Parks, Recreation and Community Services</h3>
+            <p>Programs, facilities, and open spaces for every Riverside neighborhood.</p>
+          </div>
+        </div>
+
+        <div class="riv-stats-band" role="group" aria-label="Service highlights">
+          <div>
+            <p class="riv-stats-band__value">54</p>
+            <p>City parks</p>
+          </div>
+          <div>
+            <p class="riv-stats-band__value">300+</p>
+            <p>Miles of streets maintained</p>
+          </div>
+          <div>
+            <p class="riv-stats-band__value">24/7</p>
+            <p>Emergency services</p>
+          </div>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Timeline</h3>
+          <ol class="riv-timeline">
+            <li class="riv-timeline__item">
+              <strong>August 5</strong> — Application received
+            </li>
+            <li class="riv-timeline__item">
+              <strong>August 7</strong> — Assigned to inspector
+            </li>
+            <li class="riv-timeline__item">
+              <strong>August 12</strong> — Site visit scheduled
+            </li>
+          </ol>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Process steps</h3>
+          <ol class="riv-process-steps">
+            <li>Choose the correct permit type</li>
+            <li>Upload plans and supporting documents</li>
+            <li>Pay intake fees</li>
+            <li>Track review status online</li>
+          </ol>
+        </div>
+
+        <div class="riv-showcase-demo">
+          <h3 class="riv-h4">Listings</h3>
+          <ul class="riv-listing" aria-label="Events">
+            <li class="riv-listing__item">
+              <a href="#">Movies in the Park at Fairmount Park</a>
+              <p class="riv-listing__meta">Saturday · 7:30 p.m. · Free</p>
+            </li>
+            <li class="riv-listing__item">
+              <a href="#">City Council regular meeting</a>
+              <p class="riv-listing__meta">Tuesday · 6:00 p.m. · City Hall</p>
+            </li>
+          </ul>
+          <ul class="riv-listing" aria-label="News">
+            <li class="riv-listing__item">
+              <a href="#">Cooling centers open during heat advisory</a>
+              <p class="riv-listing__meta">Public safety · August 10, 2026</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="riv-public-notice">
+          <h3 class="riv-h4">Public notice</h3>
+          <p>
+            Notice of public hearing regarding zoning amendments near Downtown. Comments accepted through
+            September 2, 2026.
+          </p>
+        </div>
+
+        <div class="riv-contact-directory">
+          <article class="riv-contact-card">
+            <h3 class="riv-h5">Public Works Counter</h3>
+            <p>(951) 826-5311</p>
+            <p>3900 Main Street, 3rd Floor</p>
+          </article>
+          <article class="riv-contact-card">
+            <h3 class="riv-h5">Utilities Customer Service</h3>
+            <p>(951) 782-0330</p>
+            <p>Online chat available weekdays</p>
+          </article>
+        </div>
+
+        <div class="riv-office-hours riv-showcase-demo">
+          <h3 class="riv-h4">Office hours</h3>
+          <table>
+            <thead>
+              <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Monday–Thursday</th><td>8:00 a.m. – 5:00 p.m.</td></tr>
+              <tr><th scope="row">Friday</th><td>8:00 a.m. – 4:00 p.m.</td></tr>
+              <tr><th scope="row">Saturday–Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="riv-permit-info">
+          <h3 class="riv-h4">Building permit information</h3>
+          <p>Most residential remodels require plan check. Allow 10–15 business days for initial review.</p>
+        </div>
+
+        <div class="riv-service-index">
+          <p><a href="#">Animal services</a></p>
+          <p><a href="#">Business licenses</a></p>
+          <p><a href="#">Code enforcement</a></p>
+          <p><a href="#">Parking citations</a></p>
+          <p><a href="#">Trash and recycling</a></p>
+          <p><a href="#">Water billing</a></p>
+        </div>
+
+        <blockquote class="riv-quote">
+          <p>Our parks teams keep Fairmount Park welcoming for families every weekend.</p>
+          <cite>Riverside Parks volunteer coordinator</cite>
+        </blockquote>
+
+        <div class="riv-media riv-media--side">
+          <div class="riv-aspect riv-aspect--4-3" style="background:var(--riv-color-bg-subtle);" role="img" aria-label="Decorative placeholder for park photography"></div>
+          <div>
+            <h3 class="riv-h4">Media with caption</h3>
+            <p>Use real department photography with descriptive alt text. Decorative images should be hidden from assistive tech.</p>
+          </div>
+        </div>
+
+        <div class="riv-resident-feedback">
+          <h3 class="riv-h4">How was this page?</h3>
+          <p>Help us improve Riverside digital services.</p>
+          <div class="riv-cluster">
+            <button type="button" class="riv-btn riv-btn--outline">Yes, helpful</button>
+            <button type="button" class="riv-btn riv-btn--outline">No, needs work</button>
+          </div>
+        </div>
+
+        <p class="riv-translation-notice">
+          This page is available in Spanish and other languages through the Translate menu.
+        </p>
+        <p>
+          <a class="riv-report-issue" href="#">Report an issue with this page</a>
+        </p>
+      </ShowcaseSection>
+
+      <ShowcaseSection id="layout" title="Layout primitives" description="Few memorable classes—prefer riv-cols over stacking Bootstrap-style column utilities.">
+        <div class="riv-stack riv-stack--loose">
+          <div>
+            <h3 class="riv-h4">riv-cols — the default page grid</h3>
+            <p class="riv-measure">
+              One class for responsive columns. Children become equal tracks. Use modifiers only when you need a fixed count.
+            </p>
+            <div class="riv-cols riv-cols--3 riv-showcase-demo">
+              <div class="riv-panel riv-panel--subtle">
+                <h4 class="riv-panel__title">Pay a bill</h4>
+                <p>Utilities and parking.</p>
+              </div>
+              <div class="riv-panel riv-panel--subtle">
+                <h4 class="riv-panel__title">Get a permit</h4>
+                <p>Building and events.</p>
+              </div>
+              <div class="riv-panel riv-panel--subtle">
+                <h4 class="riv-panel__title">Find a park</h4>
+                <p>Hours and maps.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="riv-h4">Featured + side (span helpers)</h3>
+            <div class="riv-cols riv-cols--3 riv-showcase-demo">
+              <div class="riv-panel riv-span-2">
+                <p class="riv-kicker">Featured</p>
+                <h4 class="riv-panel__title">Start a service request</h4>
+                <p>Report streetlights, potholes, and graffiti with one shared form pattern.</p>
+                <div class="riv-actions">
+                  <a class="riv-btn riv-btn--primary" href="/templates/service-request/">Begin request</a>
+                </div>
+              </div>
+              <div class="riv-panel riv-panel--subtle">
+                <h4 class="riv-panel__title">Need help?</h4>
+                <p>Call 311 or use the contact directory.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="riv-h4">List group + equal row</h3>
+            <div class="riv-cols riv-cols--2 riv-showcase-demo">
+              <ul class="riv-list-group">
+                <li>
+                  <a class="riv-list-group__item" href="/templates/service/">
+                    <span>Pay utilities</span>
+                    <span class="riv-u-text-muted">Service</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="riv-list-group__item" href="/templates/permit-application/">
+                    <span>Building permit</span>
+                    <span class="riv-u-text-muted">Apply</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="riv-list-group__item" href="/templates/emergency/">
+                    <span>Emergency info</span>
+                    <span class="riv-u-text-muted">Alert</span>
+                  </a>
+                </li>
+              </ul>
+              <div class="riv-equal">
+                <div class="riv-panel">Stack</div>
+                <div class="riv-panel">Cluster</div>
+                <div class="riv-panel">Equal</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="riv-content-band riv-showcase-demo">
+            <h3 class="riv-h4">Content band</h3>
+            <p class="riv-measure">
+              Use content bands for focused reading width and consistent vertical rhythm across department pages.
+            </p>
+          </div>
+
+          <div class="riv-editorial-split riv-showcase-demo">
+            <div>
+              <h3 class="riv-h4">Editorial split</h3>
+              <p>Pair a service explanation with supporting detail without card clutter.</p>
+            </div>
+            <div class="riv-permit-info">
+              <p>Tip: keep required navigation and identification predictable even when optional sections move.</p>
+            </div>
+          </div>
+
+          <div class="riv-feature-mosaic riv-showcase-demo">
+            <article>
+              <h3 class="riv-h5">Pay utilities</h3>
+              <p>Water, sewer, and electric billing.</p>
+            </article>
+            <article>
+              <h3 class="riv-h5">Find a park</h3>
+              <p>Maps, hours, and reservations.</p>
+            </article>
+            <article>
+              <h3 class="riv-h5">Get a permit</h3>
+              <p>Building, special event, and more.</p>
+            </article>
+          </div>
+
+          <div class="riv-cta-band">
+            <h3 class="riv-h3">Ready to apply?</h3>
+            <p>Start a building permit application with clear steps and accessible forms.</p>
+            <a class="riv-btn riv-btn--secondary" href="/templates/permit-application/">Open permit template</a>
+          </div>
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        id="liquid"
+        title="Liquid Civic"
+        description="Glass is optional and reserved for compact overlays—not primary site navigation or sticky section bars."
+      >
+        <div class="riv-callout riv-showcase-demo">
+          <h3 class="riv-h4">Use when</h3>
+          <p>Dialog chrome, compact overlays, or special feature accents with an opaque fallback.</p>
+          <h3 class="riv-h4">Avoid when</h3>
+          <p>City headers, primary navigation, sticky section menus, and dense body copy. Prefer solid navy/white surfaces.</p>
+        </div>
+        <div class="riv-glass riv-glass--overlay riv-showcase-demo">
+          <p><strong>Overlay glass</strong> — compact panels with opaque fallback.</p>
+        </div>
+        <div class="riv-glass riv-glass--selected riv-showcase-demo">
+          <p><strong>Selected glass</strong> — restrained highlight for selected controls.</p>
+        </div>
+        <p>
+          Toggle reduced transparency with class
+          <code>.riv-reduce-transparency</code>
+          on <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>.
+        </p>
+        <button type="button" class="riv-btn riv-btn--outline" id="toggle-transparency">
+          Toggle .riv-reduce-transparency
+        </button>
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        id="motion"
+        title="Motion and scroll"
+        description="Optional reveals stay visible when JavaScript fails or reduced motion is preferred."
+      >
+        <div class="riv-reveal" data-riv-reveal>
+          <h3 class="riv-h4">Scroll reveal block</h3>
+          <p>This panel fades in via Intersection Observer when it enters the viewport.</p>
+        </div>
+        <div class="riv-scroll-story riv-showcase-demo">
+          <h3 class="riv-h4">Scroll story (non-pinning)</h3>
+          <p>
+            Tell a civic story across sections without hijacking scroll, snapping, or breaking zoom/reflow.
+          </p>
+        </div>
+      </ShowcaseSection>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var toastBtn = document.getElementById('showcase-toast-btn');
+      if (toastBtn && window.RiversideCivicUI && typeof RiversideCivicUI.showToast === 'function') {
+        toastBtn.addEventListener('click', function () {
+          RiversideCivicUI.showToast('Your Riverside service request was saved.');
+        });
+      }
+
+      var transparencyBtn = document.getElementById('toggle-transparency');
+      if (transparencyBtn) {
+        transparencyBtn.addEventListener('click', function () {
+          document.documentElement.classList.toggle('riv-reduce-transparency');
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

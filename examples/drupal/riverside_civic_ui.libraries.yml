@@ -1,0 +1,19 @@
+riverside_civic_ui:
+  version: 1.x
+  css:
+    theme:
+      /libraries/riverside-civic-ui/riv-components.min.css: {}
+  js:
+    /libraries/riverside-civic-ui/riv.min.js: {}
+  dependencies:
+    - core/drupal
+
+riverside_civic_ui_full:
+  version: 1.x
+  css:
+    theme:
+      /libraries/riverside-civic-ui/riv.min.css: {}
+  js:
+    /libraries/riverside-civic-ui/riv.min.js: {}
+  dependencies:
+    - core/drupal

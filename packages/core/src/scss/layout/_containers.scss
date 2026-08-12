@@ -1,0 +1,39 @@
+@use '../settings/config' as *;
+@use '../tools/mixins' as *;
+
+.riv-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--riv-gutter);
+  max-width: var(--riv-container-xl);
+
+  @include riv-media-up(lg) {
+    max-width: var(--riv-container-lg);
+  }
+
+  @include riv-media-up(xl) {
+    max-width: var(--riv-container-xl);
+  }
+
+  @include riv-media-up('2xl') {
+    max-width: var(--riv-container-2xl);
+  }
+}
+
+.riv-container--narrow { max-width: var(--riv-container-md); }
+.riv-container--wide { max-width: var(--riv-container-2xl); }
+
+.riv-section {
+  padding-block: var(--riv-space-6);
+}
+
+.riv-section--subtle {
+  background: var(--riv-color-bg-subtle);
+}
+
+.riv-section--navy {
+  background: var(--riv-color-navy);
+  color: var(--riv-color-text-inverse);
+
+  h1, h2, h3, h4, h5, h6 { color: var(--riv-color-text-inverse); }
+}

@@ -1,0 +1,20 @@
+---
+/**
+ * RivBadge — status label.
+ */
+interface Props {
+  variant?: 'default' | 'success' | 'warning' | 'error';
+  class?: string;
+}
+
+const { variant = 'default', class: className = '' } = Astro.props;
+const classes = [
+  'riv-badge',
+  variant !== 'default' ? `riv-badge--${variant}` : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<span class={classes}><slot /></span>

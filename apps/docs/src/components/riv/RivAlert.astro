@@ -1,0 +1,13 @@
+---
+interface Props {
+  variant?: 'info' | 'success' | 'warning' | 'error';
+  class?: string;
+}
+
+const { variant = 'info', class: className = '' } = Astro.props;
+const classes = ['riv-alert', `riv-alert--${variant}`, className].filter(Boolean).join(' ');
+---
+
+<div class={classes} role="status">
+  <slot />
+</div>

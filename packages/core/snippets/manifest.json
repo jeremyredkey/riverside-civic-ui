@@ -1,0 +1,287 @@
+{
+  "description": "Copy-paste HTML snippets for Riverside Civic UI. Pair with riv.min.css or riv-components.min.css (Bootstrap coexistence). Add riv.min.js when interactive.",
+  "prefix": "riv-",
+  "bootstrap": "Load Bootstrap CSS first, then riv-components.min.css. Do not mix .btn and .riv-btn on the same element.",
+  "snippets": [
+    {
+      "id": "city-utility-bar",
+      "file": "city-utility-bar.html",
+      "call": "RivUtilityChrome / catalog:city-utility-bar"
+    },
+    {
+      "id": "button-primary",
+      "file": "button-primary.html",
+      "call": "catalog:button-primary"
+    },
+    {
+      "id": "button-secondary",
+      "file": "button-secondary.html",
+      "call": "catalog:button-secondary"
+    },
+    {
+      "id": "button-outline",
+      "file": "button-outline.html",
+      "call": "catalog:button-outline"
+    },
+    {
+      "id": "button-group",
+      "file": "button-group.html",
+      "call": "catalog:button-group"
+    },
+    {
+      "id": "text-link",
+      "file": "text-link.html",
+      "call": "catalog:text-link"
+    },
+    {
+      "id": "badge",
+      "file": "badge.html",
+      "call": "catalog:badge"
+    },
+    {
+      "id": "alert-info",
+      "file": "alert-info.html",
+      "call": "catalog:alert-info"
+    },
+    {
+      "id": "alert-warning",
+      "file": "alert-warning.html",
+      "call": "catalog:alert-warning"
+    },
+    {
+      "id": "callout",
+      "file": "callout.html",
+      "call": "catalog:callout"
+    },
+    {
+      "id": "panel",
+      "file": "panel.html",
+      "call": "catalog:panel"
+    },
+    {
+      "id": "cols-3",
+      "file": "cols-3.html",
+      "call": "catalog:cols-3"
+    },
+    {
+      "id": "section",
+      "file": "section.html",
+      "call": "catalog:section"
+    },
+    {
+      "id": "hero",
+      "file": "hero.html",
+      "call": "catalog:hero"
+    },
+    {
+      "id": "cta-band",
+      "file": "cta-band.html",
+      "call": "catalog:cta-band"
+    },
+    {
+      "id": "breadcrumb",
+      "file": "breadcrumb.html",
+      "call": "catalog:breadcrumb"
+    },
+    {
+      "id": "list-group",
+      "file": "list-group.html",
+      "call": "catalog:list-group"
+    },
+    {
+      "id": "pagination",
+      "file": "pagination.html",
+      "call": "catalog:pagination"
+    },
+    {
+      "id": "accordion",
+      "file": "accordion.html",
+      "call": "catalog:accordion"
+    },
+    {
+      "id": "details",
+      "file": "details.html",
+      "call": "catalog:details"
+    },
+    {
+      "id": "listing",
+      "file": "listing.html",
+      "call": "catalog:listing"
+    },
+    {
+      "id": "form-field",
+      "file": "form-field.html",
+      "call": "catalog:form-field"
+    },
+    {
+      "id": "form-actions",
+      "file": "form-actions.html",
+      "call": "catalog:form-actions"
+    },
+    {
+      "id": "public-notice",
+      "file": "public-notice.html",
+      "call": "catalog:public-notice"
+    },
+    {
+      "id": "process-steps",
+      "file": "process-steps.html",
+      "call": "catalog:process-steps"
+    },
+    {
+      "id": "department-masthead",
+      "file": "department-masthead.html",
+      "call": "catalog:department-masthead"
+    },
+    {
+      "id": "tag",
+      "file": "tag.html",
+      "call": "catalog:tag"
+    },
+    {
+      "id": "emergency-alert",
+      "file": "emergency-alert.html",
+      "call": "catalog:emergency-alert"
+    },
+    {
+      "id": "sitewide-banner",
+      "file": "sitewide-banner.html",
+      "call": "catalog:sitewide-banner"
+    },
+    {
+      "id": "service-status",
+      "file": "service-status.html",
+      "call": "catalog:service-status"
+    },
+    {
+      "id": "empty-state",
+      "file": "empty-state.html",
+      "call": "catalog:empty-state"
+    },
+    {
+      "id": "confirmation",
+      "file": "confirmation.html",
+      "call": "catalog:confirmation"
+    },
+    {
+      "id": "loading",
+      "file": "loading.html",
+      "call": "catalog:loading"
+    },
+    {
+      "id": "progress",
+      "file": "progress.html",
+      "call": "catalog:progress"
+    },
+    {
+      "id": "skip-link",
+      "file": "skip-link.html",
+      "call": "catalog:skip-link"
+    },
+    {
+      "id": "back-link",
+      "file": "back-link.html",
+      "call": "catalog:back-link"
+    },
+    {
+      "id": "tabs",
+      "file": "tabs.html",
+      "call": "catalog:tabs"
+    },
+    {
+      "id": "dialog",
+      "file": "dialog.html",
+      "call": "catalog:dialog"
+    },
+    {
+      "id": "table",
+      "file": "table.html",
+      "call": "catalog:table"
+    },
+    {
+      "id": "definition-list",
+      "file": "definition-list.html",
+      "call": "catalog:definition-list"
+    },
+    {
+      "id": "quote",
+      "file": "quote.html",
+      "call": "catalog:quote"
+    },
+    {
+      "id": "media",
+      "file": "media.html",
+      "call": "catalog:media"
+    },
+    {
+      "id": "divider",
+      "file": "divider.html",
+      "call": "catalog:divider"
+    },
+    {
+      "id": "figure",
+      "file": "figure.html",
+      "call": "catalog:figure"
+    },
+    {
+      "id": "error-summary",
+      "file": "error-summary.html",
+      "call": "catalog:error-summary"
+    },
+    {
+      "id": "select-field",
+      "file": "select-field.html",
+      "call": "catalog:select-field"
+    },
+    {
+      "id": "textarea-field",
+      "file": "textarea-field.html",
+      "call": "catalog:textarea-field"
+    },
+    {
+      "id": "multi-step",
+      "file": "multi-step.html",
+      "call": "catalog:multi-step"
+    },
+    {
+      "id": "stats-band",
+      "file": "stats-band.html",
+      "call": "catalog:stats-band"
+    },
+    {
+      "id": "timeline",
+      "file": "timeline.html",
+      "call": "catalog:timeline"
+    },
+    {
+      "id": "document-list",
+      "file": "document-list.html",
+      "call": "catalog:document-list"
+    },
+    {
+      "id": "office-hours",
+      "file": "office-hours.html",
+      "call": "catalog:office-hours"
+    },
+    {
+      "id": "contact-card",
+      "file": "contact-card.html",
+      "call": "catalog:contact-card"
+    },
+    {
+      "id": "story-chapter-why",
+      "file": "story-chapter-why.html",
+      "call": "RivStoryChapter"
+    },
+    {
+      "id": "story-frame",
+      "file": "story-frame.html",
+      "call": "RivStoryFrame"
+    },
+    {
+      "id": "starter-page",
+      "file": "starter-page.html",
+      "call": "Starter page shell"
+    }
+  ]
+}

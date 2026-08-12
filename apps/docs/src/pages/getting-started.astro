@@ -1,0 +1,304 @@
+---
+/**
+ * Getting started — showcase how simple it is to add & maintain Riverside Civic UI.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocsTldr from '../components/DocsTldr.astro';
+import { catalog } from '../data/catalog';
+
+const starter = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pay a bill · City of Riverside</title>
+    <link rel="stylesheet" href="/cdn/riverside-civic-ui/latest/riv.min.css" />
+  </head>
+  <body>
+    <a class="riv-skip-link" href="#main">Skip to main content</a>
+    <main id="main" class="riv-container riv-section">
+      <h1>Pay your utility bill</h1>
+      <p class="riv-lead">Secure payment for Riverside Public Utilities.</p>
+      <a class="riv-btn riv-btn--primary" href="/pay/">Continue to payment</a>
+    </main>
+    <script src="/cdn/riverside-civic-ui/latest/riv.min.js" defer></script>
+  </body>
+</html>`;
+
+const demos = [
+  catalog.find((i) => i.id === 'button-primary')!,
+  catalog.find((i) => i.id === 'alert-warning')!,
+  catalog.find((i) => i.id === 'panel')!,
+  catalog.find((i) => i.id === 'cols-3')!,
+  catalog.find((i) => i.id === 'list-group')!,
+  catalog.find((i) => i.id === 'accordion')!,
+].filter(Boolean);
+---
+
+<BaseLayout
+  title="Getting started"
+  description="Add Riverside Civic UI to any webpage in three steps—simple to incorporate and easy to maintain."
+>
+  <article class="riv-get-started">
+    <header class="riv-section riv-section--navy">
+      <div class="riv-container">
+        <p class="riv-kicker" style="color: var(--riv-color-gold);">Riverside Civic UI</p>
+        <h1 class="riv-h1" style="color: #fff; margin-block-start: 0;">Add City components in 3 steps</h1>
+        <p class="riv-lead" style="color: color-mix(in srgb, #fff 88%, transparent); max-width: 38rem;">
+          No React. No Tailwind. No inventing new classes. Load CSS, paste HTML, stay on brand.
+        </p>
+        <div class="riv-actions">
+          <a class="riv-btn riv-btn--secondary" href="#recipe">Jump to recipe</a>
+          <a class="riv-btn riv-btn--outline riv-btn--on-dark" href="/components/catalog/">Browse catalog</a>
+          <a class="riv-btn riv-btn--outline riv-btn--on-dark" href="/templates/starters/">Project starters</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="riv-section" style="padding-block-end: 0;">
+      <div class="riv-container">
+        <DocsTldr
+          bullets={[
+            '<strong>1.</strong> Load CSS from the <a href="/cdn/">docs CDN</a> · <strong>2.</strong> Paste catalog HTML · <strong>3.</strong> Add JS only if needed.',
+            'Bootstrap or Tailwind? Use <code>riv-components.min.css</code> after your framework CSS.',
+            'Don’t invent department classes — update the shared system instead.',
+          ]}
+          nextHref="#recipe"
+          nextLabel="Start step 1"
+        />
+      </div>
+    </section>
+
+    <section id="recipe" class="riv-section" aria-labelledby="why-title">
+      <div class="riv-container">
+        <h2 id="why-title" class="riv-h2">Why this stays simple to maintain</h2>
+        <div class="riv-cols riv-cols--3" style="margin-block-start: 1.25rem;">
+          <div class="riv-panel riv-panel--subtle">
+            <h3 class="riv-panel__title">One CSS file</h3>
+            <p>Ship <code>riv.min.css</code> once. Buttons, alerts, forms, and layouts already match City brand.</p>
+          </div>
+          <div class="riv-panel riv-panel--subtle">
+            <h3 class="riv-panel__title">Copy HTML, don’t fork</h3>
+            <p>Paste catalog snippets. Don’t invent department-only classes—update the shared system instead.</p>
+          </div>
+          <div class="riv-panel riv-panel--subtle">
+            <h3 class="riv-panel__title">JS only when needed</h3>
+            <p>Static pages need no script. Accordion, carousel, dialog, and mobile nav load with <code>riv.min.js</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="riv-section riv-section--subtle" aria-labelledby="step1-title">
+      <div class="riv-container">
+        <p class="riv-kicker">Step 1</p>
+        <h2 id="step1-title" class="riv-h2">Load CSS once</h2>
+        <p class="riv-measure">Put this in <code>&lt;head&gt;</code>. Same link for Drupal themes, static sites, and apps.</p>
+        <pre class="riv-gs-code"><code id="code-step1">&lt;link rel="stylesheet" href="/cdn/riverside-civic-ui/latest/riv.min.css" /&gt;</code></pre>
+        <button type="button" class="riv-btn riv-btn--secondary riv-btn--sm" data-riv-copy="code-step1">Copy</button>
+        <p class="riv-measure" style="margin-block-start: 1rem;">
+          <strong>Already on Bootstrap or Tailwind?</strong> Load your framework CSS first, then components only:
+        </p>
+        <pre class="riv-gs-code"><code id="code-step1-bs">&lt;link rel="stylesheet" href="/cdn/riverside-civic-ui/latest/riv-components.min.css" /&gt;</code></pre>
+        <button type="button" class="riv-btn riv-btn--secondary riv-btn--sm" data-riv-copy="code-step1-bs">Copy coexistence CSS</button>
+        <p class="riv-measure" style="margin-block-start: 0.75rem;">
+          Works with Bootstrap <strong>3.3.7</strong>, 4, and 5, plus Tailwind layouts.
+          <a class="riv-text-link" href="/cdn/">CDN URLs</a>
+          ·
+          <a class="riv-text-link" href="/integration/bootstrap-3/">Bootstrap</a>
+          ·
+          <a class="riv-text-link" href="/integration/tailwind/">Tailwind</a>
+          ·
+          <a class="riv-text-link" href="/templates/starters/">Full starters</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="riv-section" aria-labelledby="step2-title">
+      <div class="riv-container">
+        <p class="riv-kicker">Step 2</p>
+        <h2 id="step2-title" class="riv-h2">Paste a component</h2>
+        <p class="riv-measure">
+          Each card shows live output and the exact HTML to copy. That is the whole workflow.
+        </p>
+
+        <div class="riv-gs-demo-grid">
+          {
+            demos.map((item) => {
+              const codeId = `gs-${item.id}`;
+              return (
+                <article class="riv-gs-demo">
+                  <div class="riv-gs-demo__head">
+                    <h3 class="riv-h4" style="margin:0;">{item.title}</h3>
+                    <p class="riv-gs-demo__meta">
+                      {item.needsJs ? 'Needs riv.min.js' : 'HTML + CSS only'}
+                    </p>
+                  </div>
+                  <div class="riv-gs-demo__preview" set:html={item.html} />
+                  <pre class="riv-gs-code riv-gs-code--compact">
+                    <code id={codeId}>{item.html}</code>
+                  </pre>
+                  <button type="button" class="riv-btn riv-btn--secondary riv-btn--sm" data-riv-copy={codeId}>
+                    Copy HTML
+                  </button>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <p class="riv-actions">
+          <a class="riv-btn riv-btn--primary" href="/components/catalog/">See all catalog components</a>
+          <a class="riv-btn riv-btn--outline" href="/components/blocks/">Block sections</a>
+          <a class="riv-btn riv-btn--outline" href="/tutorials/add-components/">Longer tutorial</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="riv-section riv-section--subtle" aria-labelledby="step3-title">
+      <div class="riv-container">
+        <p class="riv-kicker">Step 3</p>
+        <h2 id="step3-title" class="riv-h2">Add JS only for interaction</h2>
+        <p class="riv-measure">
+          Buttons, panels, alerts, and columns need no JavaScript. For accordion, dialog, tabs, carousel, or mobile nav:
+        </p>
+        <pre class="riv-gs-code"><code id="code-step3">&lt;script src="/cdn/riverside-civic-ui/latest/riv.min.js" defer&gt;&lt;/script&gt;</code></pre>
+        <button type="button" class="riv-btn riv-btn--secondary riv-btn--sm" data-riv-copy="code-step3">Copy</button>
+        <p class="riv-measure" style="margin-block-start: 1rem;">
+          Patterns with <code>data-riv-*</code> attributes initialize automatically.
+        </p>
+      </div>
+    </section>
+
+    <section class="riv-section" aria-labelledby="starter-title">
+      <div class="riv-container">
+        <h2 id="starter-title" class="riv-h2">Minimal full page</h2>
+        <p class="riv-measure">Copy this starter, swap the CSS path, and you have a policy-aligned City page.</p>
+        <pre class="riv-gs-code"><code id="code-starter">{starter}</code></pre>
+        <button type="button" class="riv-btn riv-btn--secondary riv-btn--sm" data-riv-copy="code-starter">
+          Copy starter page
+        </button>
+      </div>
+    </section>
+
+    <section class="riv-section riv-section--subtle" aria-labelledby="paths-title">
+      <div class="riv-container">
+        <h2 id="paths-title" class="riv-h2">Choose your path</h2>
+        <div class="riv-cols riv-cols--3" style="margin-block-start: 1.25rem;">
+          <div class="riv-panel">
+            <h3 class="riv-panel__title">Static / Drupal</h3>
+            <p>Attach the library, paste snippets from the catalog.</p>
+            <a class="riv-text-link" href="/cdn/">CDN &amp; static files</a>
+          </div>
+          <div class="riv-panel">
+            <h3 class="riv-panel__title">Bootstrap / Tailwind</h3>
+            <p>Keep framework layout; paste <code>riv-*</code> into regions.</p>
+            <a class="riv-text-link" href="/templates/starters/">Starters</a>
+            ·
+            <a class="riv-text-link" href="/integration/tailwind/">Tailwind</a>
+          </div>
+          <div class="riv-panel">
+            <h3 class="riv-panel__title">Blocks &amp; pages</h3>
+            <p>Paste whole sections or live page-type shells.</p>
+            <a class="riv-text-link" href="/components/blocks/">Block library</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="riv-cta-band" aria-labelledby="policy-title">
+      <div class="riv-container">
+        <h2 id="policy-title" class="riv-h2" style="margin:0 0 0.5rem;color:inherit;">Keep it citywide</h2>
+        <p style="margin:0 0 1rem;max-width:36rem;margin-inline:auto;">
+          Reuse approved components. Don’t fork brand, focus, or form patterns per department.
+        </p>
+        <a class="riv-btn riv-btn--primary" href="/standards/citywide-design-policy/">Read the design policy</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  document.querySelectorAll('[data-riv-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-riv-copy');
+      var source = document.getElementById(id);
+      if (!source) return;
+      var text = source.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          var original = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function () {
+            btn.textContent = original;
+          }, 1500);
+        });
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  .riv-gs-code {
+    margin: 0.75rem 0;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    background: #001a38;
+    color: #f4f7fb;
+    border-radius: 0.35rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    border: 1px solid color-mix(in srgb, #fff 12%, transparent);
+  }
+
+  .riv-gs-code code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre;
+  }
+
+  .riv-gs-code--compact {
+    max-height: 9rem;
+    font-size: 0.8rem;
+  }
+
+  .riv-gs-demo-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-block: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .riv-gs-demo-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .riv-gs-demo {
+    border: 1px solid var(--riv-color-border, #d5dde5);
+    border-radius: 0.35rem;
+    padding: 1rem;
+    background: var(--riv-color-bg, #fff);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .riv-gs-demo__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
+  .riv-gs-demo__meta {
+    margin: 0;
+    font-size: var(--riv-font-size-sm, 0.875rem);
+    color: var(--riv-color-text-muted, #5a6570);
+  }
+
+  .riv-gs-demo__preview {
+    padding: 0.75rem 0;
+  }
+</style>

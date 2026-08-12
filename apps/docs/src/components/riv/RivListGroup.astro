@@ -1,0 +1,27 @@
+---
+/**
+ * RivListGroup — scannable action list.
+ */
+export interface ListGroupItem {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  items: ListGroupItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="riv-list-group">
+  {
+    items.map((item) => (
+      <li>
+        <a class="riv-list-group__item" href={item.href}>
+          <span>{item.label}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

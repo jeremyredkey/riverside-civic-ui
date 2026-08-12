@@ -1,0 +1,77 @@
+---
+import TemplateLayout from '../../../layouts/TemplateLayout.astro';
+import { RivActions, RivButton, RivCallout, RivCols, RivPanel } from '../../../components/riv';
+---
+
+<TemplateLayout
+  title="Division page"
+  description="Division page template nested under a City department."
+  brandLabel="City of Riverside"
+  productLabel="Public Utilities"
+  nav={[
+    { href: '/templates/pages/department/', label: 'Overview' },
+    { href: '/templates/pages/division/', label: 'Divisions' },
+    { href: '/templates/service/', label: 'Services' },
+    { href: '/templates/contact-directory/', label: 'Contact' },
+  ]}
+>
+  <section class="riv-section">
+    <div class="riv-container">
+      <nav class="riv-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/templates/pages/homepage/">City of Riverside</a></li>
+          <li><a href="/templates/pages/department/">Public Utilities</a></li>
+          <li aria-current="page">Water Resources</li>
+        </ol>
+      </nav>
+
+      <p class="riv-kicker" style="margin-block-start: 1.25rem;">Division</p>
+      <h1 class="riv-h1">Water Resources</h1>
+      <p class="riv-lead riv-measure">
+        Drinking water supply, treatment, and conservation programs for Riverside.
+      </p>
+
+      <RivCallout title="Primary task">
+        Most visitors need to pay a bill or report a water issue. Keep those actions above supporting content.
+      </RivCallout>
+
+      <div style="margin-block-start: var(--riv-space-5);">
+        <RivActions>
+          <RivButton href="/templates/service/" variant="primary">Pay water bill</RivButton>
+          <RivButton href="/templates/service-request/" variant="secondary">Report a leak</RivButton>
+        </RivActions>
+      </div>
+    </div>
+  </section>
+
+  <section class="riv-section riv-section--subtle" aria-labelledby="what-title">
+    <div class="riv-container">
+      <h2 id="what-title" class="riv-h2">What this division does</h2>
+      <RivCols cols={3}>
+        <RivPanel>
+          <h3 class="riv-panel__title">Supply &amp; treatment</h3>
+          <p>Source water, treatment plants, and distribution monitoring.</p>
+        </RivPanel>
+        <RivPanel>
+          <h3 class="riv-panel__title">Conservation</h3>
+          <p>Rebates, tips, and drought response for residents and businesses.</p>
+        </RivPanel>
+        <RivPanel>
+          <h3 class="riv-panel__title">Quality reporting</h3>
+          <p>Annual water quality reports and public notices.</p>
+        </RivPanel>
+      </RivCols>
+    </div>
+  </section>
+
+  <section class="riv-section" aria-labelledby="docs-title">
+    <div class="riv-container riv-container--narrow">
+      <h2 id="docs-title" class="riv-h2">Documents</h2>
+      <ul class="riv-document-list">
+        <li><a href="/templates/document-repository/">2025 Water Quality Report <span>PDF</span></a></li>
+        <li><a href="/templates/document-repository/">Conservation rebate guide <span>PDF</span></a></li>
+        <li><a href="/templates/public-notice/">Public notice archive <span>HTML</span></a></li>
+      </ul>
+    </div>
+  </section>
+</TemplateLayout>

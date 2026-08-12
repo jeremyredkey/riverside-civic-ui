@@ -1,0 +1,31 @@
+---
+interface Props {
+  brandHref?: string;
+  brandLabel?: string;
+}
+
+const { brandHref = '/', brandLabel = 'Riverside Civic UI' } = Astro.props;
+---
+
+<header class="riv-story-chrome">
+  <a class="riv-story-chrome__brand" href={brandHref}>
+    <span class="riv-story-chrome__mark" aria-hidden="true"></span>
+    {brandLabel}
+  </a>
+  <button
+    type="button"
+    class="riv-story-chrome__menu"
+    data-riv-dropdown-trigger
+    aria-expanded="false"
+    aria-controls="riv-story-menu"
+    aria-haspopup="true"
+    id="riv-story-menu-btn"
+    hidden
+  >
+    Menu
+  </button>
+  <nav aria-label="Story links" class="riv-cluster">
+    <a class="riv-btn riv-btn--outline riv-btn--on-dark" href="/showcase/">Components</a>
+    <a class="riv-btn riv-btn--primary" href="#what">Take action</a>
+  </nav>
+</header>

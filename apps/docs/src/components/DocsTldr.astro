@@ -1,0 +1,41 @@
+---
+/**
+ * ADHD-friendly TL;DR callout for docs pages.
+ * Keep to 2–4 short bullets. One optional next action.
+ */
+interface Props {
+  title?: string;
+  bullets: string[];
+  nextHref?: string;
+  nextLabel?: string;
+}
+
+const {
+  title = 'TL;DR',
+  bullets,
+  nextHref,
+  nextLabel = 'Do this next',
+} = Astro.props;
+
+const items = bullets.filter(Boolean).slice(0, 4);
+---
+
+{
+  items.length > 0 && (
+    <aside class="riv-tldr" aria-label={title}>
+      <p class="riv-tldr__label">{title}</p>
+      <ul class="riv-tldr__list">
+        {items.map((bullet) => (
+          <li set:html={bullet} />
+        ))}
+      </ul>
+      {nextHref && (
+        <p class="riv-tldr__next">
+          <a class="riv-btn riv-btn--secondary riv-btn--sm" href={nextHref}>
+            {nextLabel}
+          </a>
+        </p>
+      )}
+    </aside>
+  )
+}

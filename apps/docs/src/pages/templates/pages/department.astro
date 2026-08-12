@@ -1,0 +1,128 @@
+---
+import TemplateLayout from '../../../layouts/TemplateLayout.astro';
+import { RivActions, RivButton, RivCols, RivPanel } from '../../../components/riv';
+
+const services = [
+  'Pay a water bill',
+  'Report a leak',
+  'Start / stop service',
+  'Water quality reports',
+  'Conservation rebates',
+  'Construction alerts',
+];
+
+const subnav = [
+  { href: '/templates/pages/department/', label: 'Overview', current: true },
+  { href: '/templates/pages/division/', label: 'Divisions' },
+  { href: '/templates/service/', label: 'Services' },
+  { href: '/templates/contact-directory/', label: 'Contact' },
+  { href: '/templates/document-repository/', label: 'Documents' },
+];
+---
+
+<TemplateLayout
+  title="Department homepage"
+  description="Department subsite homepage template for City of Riverside."
+  brandLabel="City of Riverside"
+  productLabel="Public Utilities"
+  nav={[
+    { href: '/templates/pages/department/', label: 'Overview' },
+    { href: '/templates/pages/division/', label: 'Divisions' },
+    { href: '/templates/service/', label: 'Services' },
+    { href: '/templates/contact-directory/', label: 'Contact' },
+  ]}
+>
+  <div class="riv-department-masthead">
+    <div class="riv-container">
+      <nav class="riv-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/templates/pages/homepage/">City of Riverside</a></li>
+          <li aria-current="page">Public Utilities</li>
+        </ol>
+      </nav>
+      <p class="riv-kicker" style="color: var(--riv-color-gold); margin-block-start: 1rem;">Department</p>
+      <h1 class="riv-hero__title" style="margin: 0;">Public Utilities</h1>
+      <p class="riv-measure" style="color: color-mix(in srgb, #fff 88%, transparent); margin-block-start: 0.75rem;">
+        Reliable water and electric service for Riverside residents and businesses.
+      </p>
+      <RivActions>
+        <RivButton href="/templates/service/" variant="secondary">Pay a bill</RivButton>
+        <RivButton href="/templates/service-request/" variant="outline">Report an outage</RivButton>
+      </RivActions>
+    </div>
+  </div>
+
+  <nav class="riv-dept-subnav" aria-label="Department sections">
+    <div class="riv-container">
+      <ul class="riv-dept-subnav__list">
+        {
+          subnav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <section class="riv-section" aria-labelledby="services-title">
+    <div class="riv-container">
+      <h2 id="services-title" class="riv-h2">Services</h2>
+      <p class="riv-measure">A scannable service index—not a card grid of marketing tiles.</p>
+      <ul class="riv-service-index" style="margin-block-start: var(--riv-space-4);">
+        {
+          services.map((label) => (
+            <li>
+              <a class="riv-text-link" href="/templates/service/">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="riv-section riv-section--subtle" aria-labelledby="updates-title">
+    <div class="riv-container">
+      <RivCols cols={2}>
+        <div>
+          <h2 id="updates-title" class="riv-h2">Department updates</h2>
+          <ul class="riv-listing">
+            <li class="riv-listing__item">
+              <a class="riv-text-link" href="/templates/news/">Scheduled maintenance on Aug 14</a>
+              <p class="riv-listing__meta">Affects eastside pressure zones</p>
+            </li>
+            <li class="riv-listing__item">
+              <a class="riv-text-link" href="/templates/public-notice/">Water quality notice</a>
+              <p class="riv-listing__meta">Posted Aug 1, 2026</p>
+            </li>
+          </ul>
+        </div>
+        <RivPanel>
+          <h2 class="riv-panel__title">Contact Public Utilities</h2>
+          <dl class="riv-dl">
+            <dt>Phone</dt>
+            <dd><a class="riv-text-link" href="tel:+19518265700">(951) 826-5700</a></dd>
+            <dt>Hours</dt>
+            <dd>Monday–Friday, 8 a.m.–5 p.m.</dd>
+          </dl>
+          <RivActions>
+            <RivButton href="/templates/contact-directory/" variant="secondary">Directory</RivButton>
+          </RivActions>
+        </RivPanel>
+      </RivCols>
+    </div>
+  </section>
+
+  <section class="riv-cta-band">
+    <div class="riv-container">
+      <h2 class="riv-h2" style="margin:0 0 0.5rem; color: inherit;">Explore a division page</h2>
+      <p style="margin: 0 0 1rem;">Divisions inherit department chrome with a narrower task focus.</p>
+      <a class="riv-btn riv-btn--primary" href="/templates/pages/division/">Open division template</a>
+    </div>
+  </section>
+</TemplateLayout>

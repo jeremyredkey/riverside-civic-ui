@@ -1,0 +1,15 @@
+.riv-aspect {
+  aspect-ratio: var(--riv-aspect-ratio, 16 / 9);
+  overflow: hidden;
+}
+
+.riv-aspect--1-1 { --riv-aspect-ratio: 1 / 1; }
+.riv-aspect--4-3 { --riv-aspect-ratio: 4 / 3; }
+.riv-aspect--16-9 { --riv-aspect-ratio: 16 / 9; }
+
+.riv-aspect > img,
+.riv-aspect > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

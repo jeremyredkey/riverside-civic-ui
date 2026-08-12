@@ -1,0 +1,31 @@
+@use '../settings/config' as *;
+
+:root {
+  // Opaque high-contrast fallback (never rely on blur alone)
+  --riv-glass-fallback-bg: #ffffff;
+  --riv-glass-bg: rgb(255 255 255 / 92%);
+  --riv-glass-border: rgb(0 40 86 / 12%);
+  --riv-glass-shadow: 0 4px 24px rgb(0 40 86 / 8%);
+  --riv-glass-blur: 0;
+  --riv-overlay-scrim: rgb(0 0 0 / 55%);
+  --riv-overlay-scrim-nav: rgb(0 0 0 / 50%);
+
+  @if $riv-enable-glass {
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      --riv-glass-bg: rgb(255 255 255 / 72%);
+      --riv-glass-blur: 12px;
+    }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --riv-glass-bg: var(--riv-glass-fallback-bg);
+    --riv-glass-blur: 0;
+  }
+}
+
+.riv-reduce-transparency {
+  --riv-glass-bg: var(--riv-glass-fallback-bg);
+  --riv-glass-blur: 0;
+}

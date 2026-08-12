@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap 3 + Riverside Civic UI coexistence</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <!-- Docs CDN (pnpm docs:dev). Offline: ../../packages/core/dist/riv-components.min.css -->
+  <link rel="stylesheet" href="http://127.0.0.1:4321/cdn/riverside-civic-ui/latest/riv-components.min.css">
+  <style>
+    body { padding: 2rem; }
+    .demo-row { margin-bottom: 2rem; padding: 1rem; border: 1px dashed #ccc; }
+    h2 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <a class="riv-skip-link" href="#main">Skip to main content</a>
+
+  <header class="navbar navbar-default" role="banner">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="#">City of Riverside — compatibility fixture</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Bootstrap 3.3.7 + Riverside Civic UI</h1>
+    <p>This page loads Bootstrap 3.3.7 and <code>riv-components.min.css</code> together. Keep Bootstrap for layout; use <code>riv-*</code> for new civic patterns.</p>
+
+    <div class="alert alert-info" role="status">
+      Recipe: Bootstrap CSS first, then <code>riv-components.min.css</code>. Never put <code>.btn</code> and <code>.riv-btn</code> on the same element.
+    </div>
+
+    <div class="demo-row">
+      <h2>Buttons side by side</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <p class="lead">Bootstrap <code>.btn.btn-primary</code></p>
+          <button type="button" class="btn btn-primary">Bootstrap primary</button>
+        </div>
+        <div class="col-md-6">
+          <p class="lead">Riverside <code>.riv-btn.riv-btn--primary</code></p>
+          <button type="button" class="riv-btn riv-btn--primary">Pay utility bill</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-row">
+      <h2>Bootstrap grid + Riv panels</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="riv-panel riv-panel--subtle">
+            <h3 class="riv-panel__title">Pay</h3>
+            <p>Utility bills and fees.</p>
+            <a class="riv-btn riv-btn--primary" href="#">Pay now</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="riv-panel riv-panel--subtle">
+            <h3 class="riv-panel__title">Report</h3>
+            <p>Graffiti and street issues.</p>
+            <a class="riv-btn riv-btn--secondary" href="#">Report</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="riv-panel riv-panel--subtle">
+            <h3 class="riv-panel__title">Apply</h3>
+            <p>Permits and licenses.</p>
+            <a class="riv-btn riv-btn--outline" href="#">Apply</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-row">
+      <h2>Navigation patterns side by side</h2>
+      <ul class="nav nav-tabs">
+        <li class="active"><a href="#">Bootstrap tab</a></li>
+        <li><a href="#">Second tab</a></li>
+      </ul>
+      <div class="riv-tabs" data-riv-tabs style="margin-top:1rem;">
+        <div class="riv-tabs__list" role="tablist" aria-label="Service sections" data-riv-tabs-list>
+          <button type="button" class="riv-tabs__tab" role="tab" id="fix-water" aria-controls="panel-water" aria-selected="true">Water service</button>
+          <button type="button" class="riv-tabs__tab" role="tab" id="fix-trash" aria-controls="panel-trash" aria-selected="false" tabindex="-1">Trash pickup</button>
+        </div>
+        <div class="riv-tabs__panel" role="tabpanel" id="panel-water" aria-labelledby="fix-water">
+          <p>View and pay your water bill.</p>
+        </div>
+        <div class="riv-tabs__panel" role="tabpanel" id="panel-trash" aria-labelledby="fix-trash" hidden>
+          <p>Collection schedules and holiday changes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-row">
+      <h2>Alerts</h2>
+      <div class="alert alert-warning" role="alert">Bootstrap warning alert</div>
+      <div class="riv-alert riv-alert--warning" role="status">
+        <strong>Street sweeping:</strong> Alternate-side parking enforced Tuesday in Ward 1.
+      </div>
+    </div>
+
+    <div class="demo-row">
+      <h2>Tables and forms</h2>
+      <table class="table"><thead><tr><th>Bootstrap</th><th>Status</th></tr></thead><tbody><tr><td>Service request</td><td>Open</td></tr></tbody></table>
+      <div class="riv-table-wrap" style="margin-top:1rem;">
+        <table class="riv-table">
+          <thead><tr><th scope="col">Riverside Civic UI</th><th scope="col">Status</th></tr></thead>
+          <tbody><tr><td>Street light outage</td><td>Received</td></tr></tbody>
+        </table>
+      </div>
+      <form style="margin-top:1rem;">
+        <div class="form-group"><label for="bs-email">Bootstrap email</label><input class="form-control" id="bs-email" type="email"></div>
+        <div class="riv-field">
+          <label class="riv-label" for="riv-email">Riverside email</label>
+          <input class="riv-input" id="riv-email" type="email" autocomplete="email" />
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="http://127.0.0.1:4321/cdn/riverside-civic-ui/latest/riv.min.js" defer></script>
+</body>
+</html>

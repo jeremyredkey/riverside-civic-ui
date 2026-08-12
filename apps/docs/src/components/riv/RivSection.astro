@@ -1,0 +1,28 @@
+---
+/**
+ * RivSection — standard page section shell.
+ */
+interface Props {
+  id?: string;
+  tone?: 'default' | 'subtle' | 'navy';
+  narrow?: boolean;
+  class?: string;
+}
+
+const { id, tone = 'default', narrow = false, class: className = '' } = Astro.props;
+const sectionClass = [
+  'riv-section',
+  tone === 'subtle' ? 'riv-section--subtle' : '',
+  tone === 'navy' ? 'riv-section--navy' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+const containerClass = narrow ? 'riv-container riv-container--narrow' : 'riv-container';
+---
+
+<section class={sectionClass} id={id}>
+  <div class={containerClass}>
+    <slot />
+  </div>
+</section>

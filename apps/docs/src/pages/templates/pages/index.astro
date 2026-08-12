@@ -1,0 +1,90 @@
+---
+import TemplateLayout from '../../../layouts/TemplateLayout.astro';
+import { RivActions, RivButton, RivCols, RivPanel } from '../../../components/riv';
+
+const pageTypes = [
+  {
+    href: '/templates/pages/homepage/',
+    title: 'City homepage',
+    blurb: 'Campaign carousel, service tabs, and media cards. Copy-paste ASP package in examples/homepage-asp/.',
+  },
+  {
+    href: '/templates/pages/department/',
+    title: 'Department subsite homepage',
+    blurb: 'Department masthead, service index, news, and clear CTAs.',
+  },
+  {
+    href: '/templates/pages/division/',
+    title: 'Division page',
+    blurb: 'Nested under a department with breadcrumb and focused services.',
+  },
+  {
+    href: '/templates/pages/full-width/',
+    title: 'Full-width layout',
+    blurb: 'Edge-to-edge bands for campaigns and visual storytelling sections.',
+  },
+  {
+    href: '/templates/pages/contained/',
+    title: 'Contained layout',
+    blurb: 'Narrow reading measure for policies, guides, and long-form content.',
+  },
+  {
+    href: '/templates/civic-story/',
+    title: 'Civic storytelling',
+    blurb: 'Chaptered campaign narrative with hosted hero video example.',
+  },
+];
+---
+
+<TemplateLayout
+  title="Page type library"
+  description="Live City of Riverside page-type templates built with Riverside Civic UI."
+  productLabel="Page types"
+  nav={[
+    { href: '/templates/pages/homepage/', label: 'Homepage' },
+    { href: '/templates/pages/department/', label: 'Department' },
+    { href: '/templates/pages/division/', label: 'Division' },
+    { href: '/templates/pages/full-width/', label: 'Full-width' },
+    { href: '/templates/pages/contained/', label: 'Contained' },
+  ]}
+>
+  <header class="riv-page-hero">
+    <div class="riv-container">
+      <p class="riv-kicker" style="color: var(--riv-color-gold);">Template library</p>
+      <h1 class="riv-page-hero__title">Page types</h1>
+      <p class="riv-page-hero__lead">
+        Start from an approved shell—homepage, department, division, full-width, or contained—then swap City content.
+        All shells use <code>riv-*</code> classes and work beside Bootstrap when you load <code>riv-components.min.css</code>.
+      </p>
+      <RivActions>
+        <RivButton href="/templates/" variant="secondary">Guidance docs</RivButton>
+        <RivButton href="/templates/starters/" variant="outline">Project starters</RivButton>
+        <RivButton href="/components/blocks/" variant="outline">Block sections</RivButton>
+      </RivActions>
+    </div>
+  </header>
+
+  <section class="riv-section">
+    <div class="riv-container">
+      <RivCols cols={2}>
+        {
+          pageTypes.map((item) => (
+            <RivPanel>
+              <h2 class="riv-panel__title">
+                <a class="riv-text-link" href={item.href}>
+                  {item.title}
+                </a>
+              </h2>
+              <p class="riv-measure">{item.blurb}</p>
+              <p class="riv-actions">
+                <a class="riv-btn riv-btn--secondary" href={item.href}>
+                  Open live template
+                </a>
+              </p>
+            </RivPanel>
+          ))
+        }
+      </RivCols>
+    </div>
+  </section>
+</TemplateLayout>

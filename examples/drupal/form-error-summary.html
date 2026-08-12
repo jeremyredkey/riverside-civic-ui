@@ -1,0 +1,12 @@
+<!-- Drupal body/source field example: service request error summary -->
+<div class="riv-error-summary" role="alert" tabindex="-1">
+  <h2 class="riv-error-summary__title">There is a problem with this service request</h2>
+  <ul>
+    <li><a href="#service-address">Enter the service address in Riverside</a></li>
+  </ul>
+</div>
+<div class="riv-field">
+  <label class="riv-label riv-label--required" for="service-address">Service address</label>
+  <input class="riv-input" id="service-address" name="service-address" type="text" aria-invalid="true" aria-describedby="service-address-error">
+  <p class="riv-error" id="service-address-error">Enter a street address within City of Riverside limits.</p>
+</div>

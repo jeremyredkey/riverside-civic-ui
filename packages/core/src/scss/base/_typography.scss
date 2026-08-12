@@ -1,0 +1,79 @@
+@use '../settings/config' as *;
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('#{$riv-font-path}/lato-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('#{$riv-font-path}/lato-bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('#{$riv-font-path}/open-sans-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('#{$riv-font-path}/open-sans-semibold.woff2') format('woff2');
+}
+
+body {
+  font-family: var(--riv-font-body);
+  font-size: var(--riv-font-size-base);
+  color: var(--riv-color-text);
+  background: var(--riv-color-bg);
+}
+
+h1, h2, h3, h4, h5, h6,
+.riv-heading,
+.riv-h1,
+.riv-h2,
+.riv-h3,
+.riv-h4,
+.riv-h5,
+.riv-h6 {
+  font-family: var(--riv-font-heading);
+  font-weight: var(--riv-font-weight-bold);
+  line-height: var(--riv-line-height-tight);
+  color: var(--riv-color-heading);
+}
+
+h1, .riv-h1 { font-size: var(--riv-font-size-3xl); margin-block: var(--riv-space-5) var(--riv-space-3); }
+h2, .riv-h2 { font-size: var(--riv-font-size-2xl); margin-block: var(--riv-space-4) var(--riv-space-2); }
+h3, .riv-h3 { font-size: var(--riv-font-size-xl); margin-block: var(--riv-space-3) var(--riv-space-2); }
+h4, .riv-h4 { font-size: var(--riv-font-size-lg); margin-block: var(--riv-space-3) var(--riv-space-2); }
+h5, .riv-h5 { font-size: var(--riv-font-size-md); margin-block: var(--riv-space-2); }
+h6, .riv-h6 { font-size: var(--riv-font-size-base); margin-block: var(--riv-space-2); }
+
+p, .riv-body { margin-block: var(--riv-space-3); }
+.riv-lead { font-size: var(--riv-font-size-md); color: var(--riv-color-text-muted); max-width: 42rem; }
+.riv-eyebrow {
+  font-size: var(--riv-font-size-sm);
+  font-weight: var(--riv-font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 var(--riv-space-2);
+  color: var(--riv-color-gold);
+}
+.riv-hero .riv-lead,
+.riv-hero .riv-eyebrow,
+.riv-department-masthead .riv-lead {
+  color: var(--riv-color-text-inverse);
+  opacity: 0.92;
+}
+.riv-small { font-size: var(--riv-font-size-sm); }

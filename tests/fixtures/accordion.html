@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Riverside Civic UI — Accordion fixture</title>
+    <link rel="stylesheet" href="/riv.min.css" />
+  </head>
+  <body>
+    <a class="riv-skip-link" href="#main">Skip to main content</a>
+    <main id="main" class="riv-container" style="padding:2rem;">
+      <h1>FAQ fixture</h1>
+      <div data-riv-accordion id="faq">
+        <h2>
+          <button
+            type="button"
+            class="riv-accordion__trigger"
+            data-riv-accordion-trigger
+            aria-expanded="false"
+            aria-controls="panel-hours"
+          >
+            What are City Hall hours?
+          </button>
+        </h2>
+        <div id="panel-hours" class="riv-accordion__panel" hidden>
+          <p>City Hall is open Monday through Friday, 8 a.m. to 5 p.m.</p>
+        </div>
+        <h2>
+          <button
+            type="button"
+            class="riv-accordion__trigger"
+            data-riv-accordion-trigger
+            aria-expanded="false"
+            aria-controls="panel-utilities"
+          >
+            How do I pay a utility bill?
+          </button>
+        </h2>
+        <div id="panel-utilities" class="riv-accordion__panel" hidden>
+          <p>Pay Riverside Public Utilities bills online or by phone.</p>
+        </div>
+      </div>
+    </main>
+    <script src="/riv.min.js"></script>
+  </body>
+</html>

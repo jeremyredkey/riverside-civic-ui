@@ -1,0 +1,602 @@
+---
+/**
+ * Live page-template layout — City site chrome (not docs chrome).
+ * Supports utility bar, search, and city-style footer for homepage demos.
+ */
+import '@riverside/civic-ui/css';
+
+interface NavItem {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  brandLabel?: string;
+  brandHref?: string;
+  productLabel?: string;
+  tagline?: string;
+  nav?: NavItem[];
+  utilityNav?: NavItem[];
+  showSearch?: boolean;
+  showTemplateBar?: boolean;
+  footerMode?: 'simple' | 'city';
+}
+
+const {
+  title,
+  description = 'City of Riverside page template',
+  brandLabel = 'City of Riverside',
+  brandHref = '/templates/pages/',
+  productLabel,
+  tagline,
+  nav = [
+    { href: '/templates/pages/homepage/', label: 'Services' },
+    { href: '/templates/pages/department/', label: 'Departments' },
+    { href: '/templates/pages/contained/', label: 'How do I…' },
+  ],
+  utilityNav = [],
+  showSearch = false,
+  showTemplateBar = true,
+  footerMode = 'simple',
+} = Astro.props;
+
+const pageTitle = `${title} · Riverside Civic UI`;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light" class="riv-theme-light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <script src="https://kit.fontawesome.com/5ad5773adc.js" crossorigin="anonymous"></script>
+  </head>
+  <body class="riv-template-body">
+    <a class="riv-skip-link" href="#main-content">Skip to main content</a>
+
+    {
+      showTemplateBar && (
+        <div class="riv-template-bar" role="region" aria-label="Template library">
+          <div class="riv-container riv-template-bar__inner">
+            <p class="riv-template-bar__label">
+              Page type template · <a href="/templates/pages/">All page types</a>
+            </p>
+            <a class="riv-text-link" href="/standards/citywide-design-policy/">Design policy</a>
+          </div>
+        </div>
+      )
+    }
+
+    {
+      utilityNav.length > 0 && (
+        <div class="riv-utility-bar">
+          <div class="riv-container riv-utility-bar__inner">
+            <nav class="riv-utility-nav" aria-label="City destinations">
+              <ul>
+                {utilityNav.map((item) => (
+                  <li>
+                    <a href={item.href}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div class="riv-utility-bar__tools">
+              {
+                showSearch && (
+                  <form class="riv-search-field riv-utility-bar__search" role="search" action="/templates/pages/homepage/" method="get">
+                    <label class="riv-visually-hidden" for="city-search">Search RiversideCA.gov</label>
+                    <input
+                      class="riv-search"
+                      id="city-search"
+                      name="q"
+                      type="search"
+                      placeholder="Search RiversideCA.gov"
+                      autocomplete="off"
+                    />
+                    <button class="riv-btn riv-btn--sm" type="submit">Search</button>
+                  </form>
+                )
+              }
+              <div class="riv-gtranslate" aria-label="Translate this page">
+                <div class="gtranslate_wrapper"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    <header class="riv-site-header" data-riv-sticky-header>
+      <div class="riv-container riv-site-header__bar" data-riv-mobile-nav>
+        <a class="riv-site-brand" href={brandHref}>
+          <span class="riv-site-brand__org">{brandLabel}</span>
+          {productLabel && <span class="riv-site-brand__product">{productLabel}</span>}
+          {tagline && <span class="riv-site-brand__tagline">{tagline}</span>}
+        </a>
+
+        <nav class="riv-site-nav" aria-label="Primary">
+          <ul class="riv-site-nav__list">
+            {
+              nav.map((item) => (
+                <li>
+                  <a
+                    class:list={[
+                      'riv-site-nav__link',
+                      { 'riv-site-nav__link--current': path === item.href },
+                    ]}
+                    href={item.href}
+                    aria-current={path === item.href ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+
+          <button
+            type="button"
+            class="riv-mobile-nav__toggle riv-site-nav__toggle"
+            data-riv-mobile-nav-toggle
+            aria-expanded="false"
+            aria-controls="template-mobile-drawer"
+          >
+            Menu
+          </button>
+        </nav>
+
+        <div class="riv-mobile-nav__drawer" id="template-mobile-drawer" data-riv-mobile-nav-drawer>
+          <div class="riv-mobile-nav__overlay" data-riv-mobile-nav-overlay></div>
+          <div class="riv-mobile-nav__panel" role="dialog" aria-modal="true" aria-label="Site menu">
+            <p class="riv-h4">{brandLabel}</p>
+            <nav class="riv-side-nav" aria-label="Mobile">
+              <ul>
+                {
+                  nav.map((item) => (
+                    <li>
+                      <a href={item.href}>{item.label}</a>
+                    </li>
+                  ))
+                }
+                {
+                  utilityNav.map((item) => (
+                    <li>
+                      <a href={item.href}>{item.label}</a>
+                    </li>
+                  ))
+                }
+                <li><a href="/templates/pages/">All page types</a></li>
+              </ul>
+            </nav>
+            <button type="button" class="riv-btn riv-btn--secondary" data-riv-mobile-nav-toggle>
+              Close menu
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    {
+      footerMode === 'city' ? (
+        <footer class="riv-site-footer riv-site-footer--city" role="contentinfo">
+          <div class="riv-container">
+            <div class="riv-home-footer-grid">
+              <div>
+                <p class="riv-site-footer__brand">{brandLabel}</p>
+                <p class="riv-site-footer__meta">City of Arts &amp; Innovation</p>
+                <p class="riv-site-footer__meta">3900 Main St, Riverside, CA 92522</p>
+              </div>
+              <div>
+                <h2 class="riv-h4">Popular</h2>
+                <ul class="riv-footer-links riv-footer-links--stack">
+                  <li><a href="/templates/pages/department/">City departments</a></li>
+                  <li><a href="/templates/meeting-agenda/">Mayor &amp; Council</a></li>
+                  <li><a href="/templates/facility/">Library</a></li>
+                  <li><a href="/templates/pages/department/">Parks and Recreation</a></li>
+                  <li><a href="/templates/pages/department/">Public Utilities</a></li>
+                </ul>
+              </div>
+              <div>
+                <h2 class="riv-h4">Contact</h2>
+                <ul class="riv-footer-links riv-footer-links--stack">
+                  <li><a href="/templates/contact-directory/">Who to call at City Hall</a></li>
+                  <li><a href="/templates/service-request/">311 services</a></li>
+                  <li><a href="/templates/contact-directory/">Email call center</a></li>
+                </ul>
+              </div>
+              <div>
+                <h2 class="riv-h4">Resources</h2>
+                <ul class="riv-footer-links riv-footer-links--stack">
+                  <li><a href="/templates/document-repository/">Municipal Code</a></li>
+                  <li><a href="/templates/event/">Community calendar</a></li>
+                  <li><a href="/templates/news/">Media</a></li>
+                  <li><a href="/standards/accessibility/">Accessibility</a></li>
+                  <li><a href="/standards/citywide-design-policy/">Design policy</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </footer>
+      ) : (
+        <footer class="riv-site-footer" role="contentinfo">
+          <div class="riv-container riv-site-footer__inner">
+            <div>
+              <p class="riv-site-footer__brand">{brandLabel}</p>
+              <p class="riv-site-footer__meta">
+                Example page template for Riverside Civic UI — replace with City production content.
+              </p>
+            </div>
+            <ul class="riv-footer-links">
+              <li><a href="/templates/pages/">Page types</a></li>
+              <li><a href="/standards/citywide-design-policy/">Design policy</a></li>
+              <li><a href="/showcase/">Showcase</a></li>
+            </ul>
+          </div>
+        </footer>
+      )
+    }
+
+    <script is:inline src="/js/riv.min.js"></script>
+    <script is:inline>
+      window.gtranslateSettings = {
+        default_language: 'en',
+        native_language_names: true,
+        detect_browser_language: false,
+        languages: ['en', 'es', 'zh-CN', 'vi', 'ko', 'tl'],
+        wrapper_selector: '.gtranslate_wrapper',
+        flag_style: '2d',
+        horizontal_position: 'inline',
+        vertical_position: 'inline',
+      };
+    </script>
+    <script is:inline src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/docs.css';
+
+  .riv-template-body {
+    margin: 0;
+    background: var(--riv-color-bg, #fff);
+    color: var(--riv-color-text);
+  }
+
+  .riv-template-bar {
+    background: var(--riv-color-navy, #002856);
+    color: #fff;
+    border-block-end: 3px solid var(--riv-color-gold, #ecaa00);
+    font-size: var(--riv-font-size-sm, 0.875rem);
+  }
+
+  .riv-template-bar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+  }
+
+  .riv-template-bar__label {
+    margin: 0;
+  }
+
+  .riv-template-bar a {
+    color: #fff;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  .riv-template-bar a:hover,
+  .riv-template-bar a:focus-visible {
+    color: var(--riv-color-gold, #ecaa00);
+  }
+
+  .riv-site-brand__tagline {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--riv-color-gold, #ecaa00);
+  }
+
+  .riv-page-hero {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background:
+      linear-gradient(135deg, rgb(0 40 86 / 92%), rgb(0 88 112 / 88%)),
+      url('https://placehold.co/1600x900/002856/005870?text=City+photo') center / cover no-repeat;
+    color: #fff;
+  }
+
+  .riv-page-hero--home {
+    min-block-size: min(78vh, 42rem);
+    display: grid;
+    align-content: end;
+    padding-block: clamp(3.5rem, 10vw, 6.5rem) clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .riv-page-hero__brand {
+    margin: 0 0 0.75rem;
+    font-family: var(--riv-font-heading);
+    font-size: clamp(2.75rem, 7vw, 4.75rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .riv-page-hero__title {
+    margin: 0 0 0.75rem;
+    font-family: var(--riv-font-heading);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: #fff;
+  }
+
+  .riv-page-hero__lead {
+    margin: 0;
+    max-width: 36rem;
+    font-size: var(--riv-font-size-lg, 1.125rem);
+    color: color-mix(in srgb, #fff 88%, transparent);
+  }
+
+  .riv-page-hero--video {
+    position: relative;
+    overflow: hidden;
+    background: var(--riv-color-navy, #002856);
+  }
+
+  .riv-page-hero--video .riv-page-hero__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    pointer-events: none;
+  }
+
+  .riv-page-hero--video .riv-page-hero__iframe {
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100%;
+    min-width: 177.78vh;
+    transform: translate(-50%, -50%);
+  }
+
+  .riv-page-hero--video .riv-page-hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(0 40 86 / 28%) 0%, rgb(0 40 86 / 55%) 45%, rgb(0 40 86 / 88%) 100%);
+  }
+
+  .riv-page-hero--video .riv-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .riv-home-quick {
+    background: var(--riv-color-navy, #002856);
+    border-block-start: 3px solid var(--riv-color-gold, #ecaa00);
+  }
+
+  .riv-home-quick__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .riv-home-quick__cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 3.5rem;
+    padding: 0.85rem 1.1rem;
+    border-inline-end: 1px solid color-mix(in srgb, #fff 22%, transparent);
+  }
+
+  .riv-home-quick__list li:last-child .riv-home-quick__cell {
+    border-inline-end: 0;
+  }
+
+  .riv-home-quick__list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .riv-home-quick__list a i {
+    width: 1.1rem;
+    text-align: center;
+    color: var(--riv-color-gold, #ecaa00);
+    flex-shrink: 0;
+  }
+
+  .riv-home-quick__list a:hover,
+  .riv-home-quick__list a:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    outline: 2px solid var(--riv-color-gold, #ecaa00);
+    outline-offset: 2px;
+  }
+
+  .riv-home-task-grid {
+    display: grid;
+    gap: var(--riv-space-5, 1.5rem);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .riv-home-task-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .riv-home-task h3 {
+    margin: 0 0 0.35rem;
+    font-family: var(--riv-font-heading);
+    font-size: var(--riv-font-size-xl, 1.35rem);
+    color: var(--riv-color-navy, #002856);
+  }
+
+  .riv-home-task__intro {
+    margin: 0 0 1rem;
+    color: var(--riv-color-text-muted, #5a6570);
+    max-width: 36ch;
+  }
+
+  .riv-home-news-item {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 1rem;
+    border-block-end: 1px solid var(--riv-color-border, #d5dde5);
+  }
+
+  .riv-home-news-item:first-child {
+    padding-block-start: 0;
+  }
+
+  .riv-home-news-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    align-items: center;
+    font-size: var(--riv-font-size-sm, 0.875rem);
+    color: var(--riv-color-text-muted, #5a6570);
+  }
+
+  .riv-home-connect {
+    background: linear-gradient(135deg, #002856 0%, #005870 100%);
+    color: #f2f6fa;
+  }
+
+  .riv-home-connect h2,
+  .riv-home-connect .riv-h2,
+  .riv-home-connect h3,
+  .riv-home-connect .riv-h3,
+  .riv-home-connect .riv-h4,
+  .riv-home-connect a {
+    color: #fff;
+  }
+
+  .riv-home-connect__lead {
+    color: #e4ebf2;
+    max-width: 48rem;
+  }
+
+  .riv-home-connect__item {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .riv-home-connect__item h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .riv-home-connect__item h3 i {
+    color: var(--riv-color-gold, #ecaa00);
+    width: 1.25rem;
+    text-align: center;
+  }
+
+  .riv-home-connect__item p {
+    margin: 0;
+    color: #e4ebf2;
+  }
+
+  .riv-home-connect a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    font-weight: 600;
+  }
+
+  .riv-home-connect a:hover,
+  .riv-home-connect a:focus-visible {
+    color: #ffd666;
+  }
+
+  .riv-home-footer-grid {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    padding-block: 2.5rem;
+  }
+
+  .riv-footer-links--stack {
+    display: grid;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .riv-site-footer--city .riv-h4 {
+    margin: 0 0 0.75rem;
+    color: inherit;
+  }
+
+  .riv-dept-subnav {
+    background: var(--riv-color-bg-subtle, #f4f6f8);
+    border-block-end: 1px solid var(--riv-color-border, #d5dde5);
+  }
+
+  .riv-dept-subnav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding-block: 0.75rem;
+  }
+
+  .riv-dept-subnav a {
+    color: var(--riv-color-navy, #002856);
+    text-decoration: none;
+    font-weight: 600;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .riv-dept-subnav a[aria-current='page'] {
+    color: var(--riv-color-teal, #007582);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .riv-layout-shell--full {
+    width: 100%;
+  }
+
+  .riv-layout-shell--contained > .riv-section > .riv-container,
+  .riv-layout-shell--contained > .riv-container {
+    max-width: var(--riv-container-md, 48rem);
+  }
+</style>

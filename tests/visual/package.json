@@ -1,0 +1,12 @@
+{
+  "name": "@riverside/civic-ui-tests-visual",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "echo 'Visual regression placeholder — configure Percy or Playwright snapshots in a future milestone.'",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

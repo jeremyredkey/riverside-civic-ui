@@ -1,0 +1,77 @@
+@use 'sass:map';
+@use '../settings/config' as *;
+@use '../tokens/breakpoints' as bp;
+
+@mixin riv-media-up($key) {
+  $min: map.get($riv-breakpoints, $key);
+  @if $min == 0 {
+    @content;
+  } @else {
+    @media (min-width: $min) {
+      @content;
+    }
+  }
+}
+
+@mixin riv-media-down($key) {
+  $keys: map.keys($riv-breakpoints);
+  $idx: index($keys, $key);
+  @if $idx == 1 {
+    @content;
+  } @else {
+    $prev: nth($keys, $idx - 1);
+    $max: map.get($riv-breakpoints, $prev) - 0.02px;
+    @media (max-width: $max) {
+      @content;
+    }
+  }
+}
+
+@mixin riv-focus-ring {
+  outline: var(--riv-focus-width) solid var(--riv-focus-color);
+  outline-offset: var(--riv-focus-offset);
+}
+
+@mixin riv-glass-surface {
+  // Opaque high-contrast fallback first
+  background: var(--riv-glass-fallback-bg, var(--riv-color-bg));
+  color: var(--riv-color-text);
+  border: 1px solid var(--riv-glass-border, var(--riv-color-border));
+  box-shadow: var(--riv-glass-shadow);
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--riv-glass-bg);
+    backdrop-filter: saturate(1.1) blur(var(--riv-glass-blur, 8px));
+    -webkit-backdrop-filter: saturate(1.1) blur(var(--riv-glass-blur, 8px));
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--riv-glass-fallback-bg, var(--riv-color-bg));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .riv-reduce-transparency & {
+    background: var(--riv-glass-fallback-bg, var(--riv-color-bg));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@mixin riv-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin riv-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

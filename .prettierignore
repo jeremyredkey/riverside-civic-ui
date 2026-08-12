@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+.tools
+pnpm-lock.yaml
+coverage
+playwright-report
+test-results
+packages/core/dist

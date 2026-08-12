@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Riverside Civic UI — Dialog fixture</title>
+    <link rel="stylesheet" href="/riv.min.css" />
+  </head>
+  <body>
+    <a class="riv-skip-link" href="#main">Skip to main content</a>
+    <main id="main" class="riv-container" style="padding:2rem;">
+      <h1>Dialog fixture</h1>
+      <button type="button" class="riv-btn riv-btn--primary" data-riv-dialog-trigger="confirm-pay">
+        Open example dialog
+      </button>
+      <dialog id="confirm-pay" data-riv-dialog aria-labelledby="confirm-title">
+        <h2 id="confirm-title">Confirm utility payment</h2>
+        <p>Submit payment for your Riverside Public Utilities account?</p>
+        <button type="button" class="riv-btn riv-btn--secondary" data-riv-dialog-close>Cancel</button>
+      </dialog>
+    </main>
+    <script src="/riv.min.js"></script>
+  </body>
+</html>

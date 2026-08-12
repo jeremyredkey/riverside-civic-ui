@@ -1,0 +1,39 @@
+.riv-skeleton {
+  display: grid;
+  gap: var(--riv-space-2);
+}
+
+.riv-skeleton__line {
+  background: linear-gradient(
+    90deg,
+    var(--riv-color-bg-subtle) 25%,
+    var(--riv-color-border) 50%,
+    var(--riv-color-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: riv-shimmer 1.5s infinite;
+  border-radius: 0.25rem;
+  min-height: 1rem;
+}
+
+[aria-busy='true'] .riv-skeleton,
+.riv-skeleton[aria-busy='true'] {
+  pointer-events: none;
+}
+
+@keyframes riv-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .riv-skeleton__line {
+    animation: none;
+    background: var(--riv-color-bg-subtle);
+  }
+}

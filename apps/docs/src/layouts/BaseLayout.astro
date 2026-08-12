@@ -1,0 +1,57 @@
+---
+import '@riverside/civic-ui/css';
+import DocsHeader from '../components/DocsHeader.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Riverside Civic UI documentation' } = Astro.props;
+const pageTitle = title === 'Riverside Civic UI' ? title : `${title} · Riverside Civic UI`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light" class="riv-theme-light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="riv-docs">
+    <a class="riv-skip-link" href="#main-content">Skip to main content</a>
+
+    <DocsHeader />
+
+    <div class="riv-docs-shell">
+      <aside class="riv-docs-sidebar" aria-label="Section navigation">
+        <slot name="sidebar" />
+      </aside>
+      <main id="main-content" class="riv-docs-main">
+        <slot />
+      </main>
+    </div>
+
+    <footer class="riv-site-footer" role="contentinfo">
+      <div class="riv-container riv-site-footer__inner">
+        <div>
+          <p class="riv-site-footer__brand">City of Riverside</p>
+          <p class="riv-site-footer__meta">Riverside Civic UI documentation — no tracking or telemetry.</p>
+        </div>
+        <ul class="riv-footer-links">
+          <li><a href="/standards/citywide-design-policy/">Design policy</a></li>
+          <li><a href="/showcase/">Showcase</a></li>
+          <li><a href="/browser-support/">Browser support</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script is:inline src="/js/riv.min.js"></script>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/docs.css';
+</style>

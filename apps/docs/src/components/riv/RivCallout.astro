@@ -1,0 +1,21 @@
+---
+interface Props {
+  variant?: 'default' | 'info' | 'success' | 'warning' | 'teal';
+  title?: string;
+  class?: string;
+}
+
+const { variant = 'default', title, class: className = '' } = Astro.props;
+const classes = [
+  'riv-callout',
+  variant !== 'default' ? `riv-callout--${variant}` : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<aside class={classes}>
+  {title && <h3 class="riv-callout__title">{title}</h3>}
+  <slot />
+</aside>

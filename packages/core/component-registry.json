@@ -1,0 +1,768 @@
+{
+  "package": "@riverside/civic-ui",
+  "version": "0.1.0",
+  "prefix": "riv-",
+  "generatedAt": "2026-08-11T18:26:53.815Z",
+  "components": [
+    {
+      "id": "foundations",
+      "status": "stable",
+      "civicPurpose": "Base civic branding elements",
+      "a11yDoc": true,
+      "drupalExample": false,
+      "interactive": false
+    },
+    {
+      "id": "button",
+      "status": "stable",
+      "civicPurpose": "Primary citizen actions (pay bill, apply)",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "button-group",
+      "status": "stable",
+      "civicPurpose": "Related action clusters",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "text-link",
+      "status": "stable",
+      "civicPurpose": "Inline navigation to services",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "badge",
+      "status": "stable",
+      "civicPurpose": "Status labels for permits and notices",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "tag",
+      "status": "stable",
+      "civicPurpose": "Filter chips for search results",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "tag-dismiss"
+    },
+    {
+      "id": "progress",
+      "status": "stable",
+      "civicPurpose": "Multi-step service completion",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "multi-step",
+      "status": "stable",
+      "civicPurpose": "Permit application wizard indicator",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "loading",
+      "status": "stable",
+      "civicPurpose": "Async form submission feedback",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "skeleton",
+      "status": "stable",
+      "civicPurpose": "Loading placeholders with aria-busy",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "form-field",
+      "status": "stable",
+      "civicPurpose": "City service request forms",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "form-validation",
+      "status": "stable",
+      "civicPurpose": "Accessible error summary and hints",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "skip-link",
+      "status": "stable",
+      "civicPurpose": "Bypass repetitive city header navigation",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "header",
+      "status": "stable",
+      "civicPurpose": "City masthead with seal and title",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "utility-nav",
+      "status": "stable",
+      "civicPurpose": "Translate, contact, employee links",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "primary-nav",
+      "status": "stable",
+      "civicPurpose": "Department and service discovery",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "dropdown",
+      "status": "stable",
+      "civicPurpose": "Compact nav submenus",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "dropdown"
+    },
+    {
+      "id": "mega-menu",
+      "status": "stable",
+      "civicPurpose": "Large service category panels",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "mega-menu"
+    },
+    {
+      "id": "mobile-navigation",
+      "status": "stable",
+      "civicPurpose": "Drawer nav for mobile residents",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "mobile-navigation"
+    },
+    {
+      "id": "breadcrumb",
+      "status": "stable",
+      "civicPurpose": "Wayfinding in deep service pages",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "side-nav",
+      "status": "stable",
+      "civicPurpose": "Department section navigation",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "section-nav",
+      "status": "stable",
+      "civicPurpose": "In-page anchor navigation",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "tabs",
+      "status": "stable",
+      "civicPurpose": "Grouped related service content",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "tabs"
+    },
+    {
+      "id": "pagination",
+      "status": "stable",
+      "civicPurpose": "Meeting agendas and news archives",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "back-link",
+      "status": "stable",
+      "civicPurpose": "Return to parent service hub",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "footer",
+      "status": "stable",
+      "civicPurpose": "City contact, social, legal links",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "language-select",
+      "status": "stable",
+      "civicPurpose": "Language access for residents",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "accordion",
+      "status": "stable",
+      "civicPurpose": "FAQ and policy disclosure",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "accordion"
+    },
+    {
+      "id": "details",
+      "status": "stable",
+      "civicPurpose": "Native disclosure enhancement",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "alert",
+      "status": "stable",
+      "civicPurpose": "Service updates and reminders",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "emergency-alert",
+      "status": "stable",
+      "civicPurpose": "Urgent citywide notifications",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "sitewide-banner",
+      "status": "stable",
+      "civicPurpose": "Non-emergency announcements",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "callout",
+      "status": "stable",
+      "civicPurpose": "Highlighted service information",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "service-status",
+      "status": "stable",
+      "civicPurpose": "Online service availability",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "dialog",
+      "status": "stable",
+      "civicPurpose": "Confirmations and lightboxes",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "dialog"
+    },
+    {
+      "id": "toast",
+      "status": "stable",
+      "civicPurpose": "Non-blocking action feedback",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "toast"
+    },
+    {
+      "id": "tooltip",
+      "status": "stable",
+      "civicPurpose": "Supplementary field help",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "tooltip"
+    },
+    {
+      "id": "disclosure-menu",
+      "status": "stable",
+      "civicPurpose": "Action menus for table rows",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "disclosure-menu"
+    },
+    {
+      "id": "empty-state",
+      "status": "stable",
+      "civicPurpose": "No results in service search",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "confirmation",
+      "status": "stable",
+      "civicPurpose": "Form submission success",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "table-sortable",
+      "status": "stable",
+      "civicPurpose": "Sortable council meeting schedules",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "sortable-table"
+    },
+    {
+      "id": "definition-list",
+      "status": "stable",
+      "civicPurpose": "Fee and term glossaries",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "stats-band",
+      "status": "stable",
+      "civicPurpose": "City performance metrics",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "timeline",
+      "status": "stable",
+      "civicPurpose": "Project milestones and history",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "process-steps",
+      "status": "stable",
+      "civicPurpose": "Permit process visualization",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "event-listing",
+      "status": "stable",
+      "civicPurpose": "Community events calendar feed",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "meeting-listing",
+      "status": "stable",
+      "civicPurpose": "City council and commission agendas",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "news-listing",
+      "status": "stable",
+      "civicPurpose": "City news and press releases",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "public-notice",
+      "status": "stable",
+      "civicPurpose": "Legal and planning notices",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "document-list",
+      "status": "stable",
+      "civicPurpose": "PDF agendas and staff reports",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "contact-directory",
+      "status": "stable",
+      "civicPurpose": "Department staff directory",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "office-hours",
+      "status": "stable",
+      "civicPurpose": "Counter and phone availability",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "department-masthead",
+      "status": "stable",
+      "civicPurpose": "Department landing hero",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "service-index",
+      "status": "stable",
+      "civicPurpose": "A–Z service finder",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "permit-info",
+      "status": "stable",
+      "civicPurpose": "Building permit guidance",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "faq",
+      "status": "stable",
+      "civicPurpose": "Frequently asked questions",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "quote",
+      "status": "stable",
+      "civicPurpose": "Resident testimonials",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "media",
+      "status": "stable",
+      "civicPurpose": "Image/video with caption",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "hero",
+      "status": "stable",
+      "civicPurpose": "Landing page primary message",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "editorial-split",
+      "status": "stable",
+      "civicPurpose": "Story + imagery layout",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "feature-mosaic",
+      "status": "stable",
+      "civicPurpose": "Featured services grid",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "content-band",
+      "status": "stable",
+      "civicPurpose": "Full-width informational band",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "cta-band",
+      "status": "stable",
+      "civicPurpose": "Call to action for services",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "sticky-section-nav",
+      "status": "stable",
+      "civicPurpose": "Sticky in-page section tabs",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "scroll-reveal",
+      "status": "stable",
+      "civicPurpose": "Motion-safe content reveal",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "reveal"
+    },
+    {
+      "id": "scroll-story",
+      "status": "stable",
+      "civicPurpose": "Long-form civic storytelling",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "story-scene",
+      "status": "stable",
+      "civicPurpose": "Full-viewport storytelling chapter",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "story-frame",
+      "status": "stable",
+      "civicPurpose": "Featured narrative frame within a chapter",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "story-chrome",
+      "status": "stable",
+      "civicPurpose": "Minimal immersive story header",
+      "a11yDoc": true,
+      "drupalExample": false,
+      "interactive": false
+    },
+    {
+      "id": "story-rail",
+      "status": "stable",
+      "civicPurpose": "Accessible chapter jump rail",
+      "a11yDoc": true,
+      "drupalExample": false,
+      "interactive": false
+    },
+    {
+      "id": "panel",
+      "status": "stable",
+      "civicPurpose": "Contained content block for services",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "list-group",
+      "status": "stable",
+      "civicPurpose": "Linked service lists",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "cols",
+      "status": "stable",
+      "civicPurpose": "Compact responsive column system",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "resident-feedback",
+      "status": "stable",
+      "civicPurpose": "Was this page helpful?",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "translation-notice",
+      "status": "stable",
+      "civicPurpose": "Machine translation disclaimer",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "report-issue",
+      "status": "stable",
+      "civicPurpose": "Report content or accessibility issue",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "glass-surface",
+      "status": "stable",
+      "civicPurpose": "Liquid Civic translucent panels",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "grid",
+      "status": "stable",
+      "civicPurpose": "12-column responsive layout",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "combobox",
+      "status": "not-shipping",
+      "civicPurpose": "Autocomplete service search (APG combobox deferred)",
+      "a11yDoc": false,
+      "drupalExample": false,
+      "interactive": false,
+      "note": "Deferred — full APG combobox model not implemented in v0.1.0"
+    }
+  ],
+  "interactiveComponents": [
+    {
+      "id": "tag",
+      "status": "stable",
+      "civicPurpose": "Filter chips for search results",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "tag-dismiss"
+    },
+    {
+      "id": "dropdown",
+      "status": "stable",
+      "civicPurpose": "Compact nav submenus",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "dropdown"
+    },
+    {
+      "id": "mega-menu",
+      "status": "stable",
+      "civicPurpose": "Large service category panels",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "mega-menu"
+    },
+    {
+      "id": "mobile-navigation",
+      "status": "stable",
+      "civicPurpose": "Drawer nav for mobile residents",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "mobile-navigation"
+    },
+    {
+      "id": "tabs",
+      "status": "stable",
+      "civicPurpose": "Grouped related service content",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "tabs"
+    },
+    {
+      "id": "accordion",
+      "status": "stable",
+      "civicPurpose": "FAQ and policy disclosure",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "accordion"
+    },
+    {
+      "id": "dialog",
+      "status": "stable",
+      "civicPurpose": "Confirmations and lightboxes",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "dialog"
+    },
+    {
+      "id": "toast",
+      "status": "stable",
+      "civicPurpose": "Non-blocking action feedback",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "toast"
+    },
+    {
+      "id": "tooltip",
+      "status": "stable",
+      "civicPurpose": "Supplementary field help",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "tooltip"
+    },
+    {
+      "id": "disclosure-menu",
+      "status": "stable",
+      "civicPurpose": "Action menus for table rows",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "disclosure-menu"
+    },
+    {
+      "id": "table-sortable",
+      "status": "stable",
+      "civicPurpose": "Sortable council meeting schedules",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "sortable-table"
+    },
+    {
+      "id": "scroll-reveal",
+      "status": "stable",
+      "civicPurpose": "Motion-safe content reveal",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "reveal"
+    }
+  ],
+  "totals": {
+    "all": 79,
+    "stable": 78,
+    "notShipping": 1
+  }
+}

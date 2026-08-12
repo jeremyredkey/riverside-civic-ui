@@ -1,0 +1,109 @@
+// Example: <button class="riv-btn riv-btn--primary">Pay Utility Bill</button>
+.riv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--riv-space-2);
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: var(--riv-space-2) var(--riv-space-4);
+  border: 2px solid transparent;
+  border-radius: 0.25rem;
+  font-family: var(--riv-font-heading);
+  font-weight: var(--riv-font-weight-medium);
+  font-size: var(--riv-font-size-base);
+  line-height: var(--riv-line-height-snug);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background var(--riv-duration-fast) var(--riv-ease-standard),
+    border-color var(--riv-duration-fast) var(--riv-ease-standard),
+    color var(--riv-duration-fast) var(--riv-ease-standard);
+}
+
+.riv-btn:disabled,
+.riv-btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.riv-btn--primary {
+  background: var(--riv-color-action-primary-bg);
+  color: var(--riv-color-action-primary-text);
+}
+
+.riv-btn--primary:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.riv-btn--secondary {
+  background: var(--riv-color-action-secondary-bg);
+  color: var(--riv-color-action-secondary-text);
+}
+
+.riv-btn--secondary:hover:not(:disabled) {
+  background: var(--riv-color-navy);
+  filter: brightness(0.9);
+}
+
+.riv-btn--outline {
+  background: transparent;
+  border-color: var(--riv-color-navy);
+  color: var(--riv-color-navy);
+}
+
+.riv-btn--outline:hover:not(:disabled) {
+  background: var(--riv-color-bg-subtle);
+}
+
+/* Outline / quiet actions on navy story scenes and dark heroes */
+.riv-btn--on-dark,
+.riv-btn-on-dark {
+  border-color: #fff;
+  color: #fff;
+}
+
+.riv-btn--on-dark:hover:not(:disabled),
+.riv-btn--on-dark:focus-visible,
+.riv-btn-on-dark:hover:not(:disabled),
+.riv-btn-on-dark:focus-visible {
+  background: color-mix(in srgb, #fff 14%, transparent);
+  color: #fff;
+  outline: none;
+  box-shadow: 0 0 0 3px var(--riv-color-gold);
+}
+
+.riv-btn--quiet {
+  background: transparent;
+  color: var(--riv-color-link);
+}
+
+.riv-btn--quiet:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.riv-btn--danger {
+  background: var(--riv-color-error);
+  color: #fff;
+}
+
+.riv-btn--icon {
+  padding: var(--riv-space-2);
+}
+
+.riv-btn--sm {
+  min-height: 2.25rem;
+  font-size: var(--riv-font-size-sm);
+  padding: var(--riv-space-1) var(--riv-space-3);
+}
+
+.riv-btn--lg {
+  font-size: var(--riv-font-size-md);
+  padding: var(--riv-space-3) var(--riv-space-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .riv-btn {
+    transition: none;
+  }
+}

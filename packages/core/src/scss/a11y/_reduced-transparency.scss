@@ -1,0 +1,14 @@
+@media (prefers-reduced-transparency: reduce) {
+  .riv-glass,
+  .riv-glass-card,
+  .riv-mega-menu__panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.riv-reduce-transparency .riv-glass,
+.riv-reduce-transparency .riv-glass-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

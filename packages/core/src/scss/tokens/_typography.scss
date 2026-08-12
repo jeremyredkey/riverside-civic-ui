@@ -1,0 +1,21 @@
+@use '../settings/config' as *;
+
+:root {
+  --riv-font-heading: #{$riv-font-heading};
+  --riv-font-body: #{$riv-font-body};
+  --riv-font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem);
+  --riv-font-size-sm: clamp(0.875rem, 0.82rem + 0.3vw, 0.9375rem);
+  --riv-font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  --riv-font-size-md: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --riv-font-size-lg: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+  --riv-font-size-xl: clamp(1.5rem, 1.25rem + 1.25vw, 2rem);
+  --riv-font-size-2xl: clamp(1.875rem, 1.5rem + 1.875vw, 2.5rem);
+  --riv-font-size-3xl: clamp(2.25rem, 1.75rem + 2.5vw, 3rem);
+  --riv-line-height-tight: 1.2;
+  --riv-line-height-snug: 1.35;
+  --riv-line-height-normal: 1.5;
+  --riv-line-height-relaxed: 1.65;
+  --riv-font-weight-normal: 400;
+  --riv-font-weight-medium: 600;
+  --riv-font-weight-bold: 700;
+}

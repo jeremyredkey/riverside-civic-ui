@@ -1,0 +1,26 @@
+a, .riv-link {
+  color: var(--riv-color-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+
+  &:hover {
+    color: var(--riv-color-link-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--riv-focus-width) solid var(--riv-focus-color);
+    outline-offset: var(--riv-focus-offset);
+  }
+}
+
+.riv-link--quiet {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.riv-link--inverse {
+  color: var(--riv-color-text-inverse);
+}

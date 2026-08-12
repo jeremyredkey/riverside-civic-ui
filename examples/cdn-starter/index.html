@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CDN starter · Riverside Civic UI</title>
+    <!--
+      Requires the docs CDN (pnpm docs:dev → http://127.0.0.1:4321).
+      After docs deploy, swap the origin; keep /cdn/riverside-civic-ui/… paths.
+      Production: pin /cdn/riverside-civic-ui/0.1.0/ instead of latest.
+    -->
+    <link rel="stylesheet" href="http://127.0.0.1:4321/cdn/riverside-civic-ui/latest/riv.min.css" />
+  </head>
+  <body>
+    <a class="riv-skip-link" href="#main">Skip to main content</a>
+    <main id="main" class="riv-container riv-section">
+      <p class="riv-kicker">Riverside Civic UI</p>
+      <h1>CDN starter</h1>
+      <p class="riv-lead">
+        This page loads only hosted CSS/JS from the docs CDN—no monorepo relative paths.
+      </p>
+      <div class="riv-alert riv-alert--info" role="status">
+        <strong>Ready.</strong> Paste catalog HTML next, or open
+        <a class="riv-text-link" href="http://127.0.0.1:4321/getting-started/">Getting started</a>.
+      </div>
+      <div class="riv-actions">
+        <a class="riv-btn riv-btn--primary" href="https://www.riversidepublicutilities.com/">Pay utility bill</a>
+        <a class="riv-btn riv-btn--outline" href="http://127.0.0.1:4321/components/catalog/">Component catalog</a>
+      </div>
+      <div class="riv-panel" style="margin-block-start: 2rem;" data-riv-accordion>
+        <h2 class="riv-panel__title">Interactive demo (needs riv.min.js)</h2>
+        <div class="riv-accordion">
+          <h3>
+            <button type="button" class="riv-accordion__trigger" data-riv-accordion-trigger aria-expanded="false" aria-controls="cdn-acc-1" id="cdn-acc-btn-1">
+              What is the CDN path?
+            </button>
+          </h3>
+          <div class="riv-accordion__panel" id="cdn-acc-1" role="region" aria-labelledby="cdn-acc-btn-1" hidden>
+            <p><code>/cdn/riverside-civic-ui/latest/</code> on the docs host. Pin a version folder in production.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="http://127.0.0.1:4321/cdn/riverside-civic-ui/latest/riv.min.js" defer></script>
+  </body>
+</html>

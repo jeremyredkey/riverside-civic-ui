@@ -1,0 +1,41 @@
+@use '../settings/config' as *;
+@use '../tools/mixins' as *;
+
+.riv-grid {
+  display: grid;
+  grid-template-columns: repeat(#{$riv-grid-columns}, minmax(0, 1fr));
+  gap: var(--riv-gutter);
+}
+
+@for $i from 1 through $riv-grid-columns {
+  .riv-col-#{$i} { grid-column: span #{$i}; }
+}
+
+@include riv-media-up(md) {
+  @for $i from 1 through $riv-grid-columns {
+    .riv-col-md-#{$i} { grid-column: span #{$i}; }
+  }
+}
+
+@include riv-media-up(lg) {
+  @for $i from 1 through $riv-grid-columns {
+    .riv-col-lg-#{$i} { grid-column: span #{$i}; }
+  }
+}
+
+@include riv-media-up(xl) {
+  @for $i from 1 through $riv-grid-columns {
+    .riv-col-xl-#{$i} { grid-column: span #{$i}; }
+  }
+}
+
+.riv-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--riv-gutter);
+}
+
+.riv-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}

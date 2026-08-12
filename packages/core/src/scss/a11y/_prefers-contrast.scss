@@ -1,0 +1,10 @@
+@media (prefers-contrast: more) {
+  :root {
+    --riv-color-border: var(--riv-color-text);
+    --riv-focus-width: 4px;
+  }
+
+  .riv-btn--outline {
+    border-width: 3px;
+  }
+}

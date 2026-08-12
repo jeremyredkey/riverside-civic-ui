@@ -1,0 +1,3 @@
+.riv-text-link { font-weight: var(--riv-font-weight-medium); }
+.riv-text-link--external::after { content: ' ↗'; font-size: 0.85em; }
+.riv-text-link--document::before { content: '📄 '; }

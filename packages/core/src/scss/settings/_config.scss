@@ -1,0 +1,41 @@
+// Riverside Civic UI — compile-time configuration
+// Override via @use 'settings/config' with ($riv-config: (...))
+
+$riv-prefix: 'riv' !default;
+$riv-css-prefix: '--riv' !default;
+$riv-data-prefix: 'data-riv' !default;
+
+$riv-enable-reset: true !default;
+$riv-enable-dark-theme: true !default;
+$riv-enable-glass: true !default;
+
+// Resolved relative to published CSS in dist/ (fonts copied to dist/fonts on build)
+$riv-font-path: './fonts' !default;
+
+$riv-brand-navy: #002856 !default;
+$riv-brand-gold: #ecaa00 !default;
+$riv-brand-teal: #007582 !default;
+$riv-brand-dark-teal: #005870 !default;
+
+$riv-font-heading: 'Lato', system-ui, sans-serif !default;
+$riv-font-body: 'Open Sans', system-ui, sans-serif !default;
+
+$riv-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  '2xl': 1440px,
+) !default;
+
+$riv-container-max: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  '2xl': 1320px,
+) !default;
+
+$riv-grid-columns: 12 !default;
+$riv-grid-gutter: clamp(1rem, 2vw, 1.5rem) !default;

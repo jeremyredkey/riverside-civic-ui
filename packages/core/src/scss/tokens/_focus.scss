@@ -1,0 +1,7 @@
+:root {
+  --riv-focus-width: 3px;
+  --riv-focus-offset: 2px;
+  --riv-focus-color: var(--riv-color-focus);
+  --riv-focus-shadow: 0 0 0 var(--riv-focus-offset) var(--riv-color-focus-offset),
+    0 0 0 calc(var(--riv-focus-offset) + var(--riv-focus-width)) var(--riv-focus-color);
+}

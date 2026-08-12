@@ -1,0 +1,25 @@
+@use 'sass:color';
+@use 'sass:math';
+
+/// Relative luminance (WCAG)
+@function riv-luminance($color) {
+  $r: math.div(color.channel($color, 'red', $space: rgb), 255);
+  $g: math.div(color.channel($color, 'green', $space: rgb), 255);
+  $b: math.div(color.channel($color, 'blue', $space: rgb), 255);
+
+  $r: if($r <= 0.03928, math.div($r, 12.92), math.pow(math.div($r + 0.055, 1.055), 2.4));
+  $g: if($g <= 0.03928, math.div($g, 12.92), math.pow(math.div($g + 0.055, 1.055), 2.4));
+  $b: if($b <= 0.03928, math.div($b, 12.92), math.pow(math.div($b + 0.055, 1.055), 2.4));
+
+  @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+}
+
+@function riv-contrast-ratio($fg, $bg) {
+  $l1: riv-luminance($fg) + 0.05;
+  $l2: riv-luminance($bg) + 0.05;
+  @return if($l1 > $l2, math.div($l1, $l2), math.div($l2, $l1));
+}
+
+@function riv-meets-contrast($fg, $bg, $ratio: 4.5) {
+  @return riv-contrast-ratio($fg, $bg) >= $ratio;
+}

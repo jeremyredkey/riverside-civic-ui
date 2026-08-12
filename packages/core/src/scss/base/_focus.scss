@@ -1,0 +1,9 @@
+@use '../tools/mixins' as *;
+
+:focus-visible {
+  @include riv-focus-ring;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}

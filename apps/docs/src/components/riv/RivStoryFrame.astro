@@ -1,0 +1,26 @@
+---
+interface Props {
+  meta?: string;
+  title: string;
+  split?: boolean;
+  class?: string;
+}
+
+const { meta, title, split = false, class: className = '' } = Astro.props;
+const classes = ['riv-story-frame', split ? 'riv-story-frame--split' : '', className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<article class={classes}>
+  <div>
+    {meta && <p class="riv-story-frame__meta">{meta}</p>}
+    <h3 class="riv-story-frame__title">{title}</h3>
+    <slot />
+  </div>
+  <slot name="media">
+    <div class="riv-story-frame__media" aria-hidden="true">
+      <span>City of Riverside</span>
+    </div>
+  </slot>
+</article>

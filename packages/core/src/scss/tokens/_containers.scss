@@ -1,0 +1,8 @@
+@use '../settings/config' as *;
+@use 'sass:map';
+
+:root {
+  @each $name, $width in $riv-container-max {
+    --riv-container-#{$name}: #{$width};
+  }
+}

@@ -1,0 +1,48 @@
+@use '../settings/config' as *;
+@use 'colors' as c;
+
+:root {
+  // Brand (stable brand hues — do not repurpose as body text on dark surfaces)
+  --riv-color-navy: #{c.riv-color(navy)};
+  --riv-color-gold: #{c.riv-color(gold)};
+  --riv-color-teal: #{c.riv-color(teal)};
+  --riv-color-dark-teal: #{c.riv-color('dark-teal')};
+
+  // Semantic — light theme defaults
+  --riv-color-heading: #{c.riv-color(navy)};
+  --riv-color-text: #{c.riv-color(neutral, 900)};
+  --riv-color-text-muted: #{c.riv-color(neutral, 700)};
+  --riv-color-text-inverse: #{c.riv-color(neutral, 0)};
+  --riv-color-bg: #{c.riv-color(neutral, 0)};
+  --riv-color-bg-subtle: #{c.riv-color(neutral, 50)};
+  --riv-color-bg-emphasis: #{c.riv-color(navy)};
+  --riv-color-border: #{c.riv-color(neutral, 300)};
+  --riv-color-border-strong: #{c.riv-color(neutral, 500)};
+  --riv-color-link: #{c.riv-color(teal, 600)};
+  --riv-color-link-hover: #{c.riv-color('dark-teal')};
+  --riv-color-focus: #{c.riv-color(gold)};
+  --riv-color-focus-offset: #{c.riv-color(neutral, 0)};
+
+  // Feedback
+  --riv-color-success: #{c.riv-color(feedback, success)};
+  --riv-color-warning: #{c.riv-color(feedback, warning)};
+  --riv-color-error: #{c.riv-color(feedback, error)};
+  --riv-color-info: #{c.riv-color(feedback, info)};
+  --riv-color-success-bg: color-mix(in srgb, #{c.riv-color(feedback, success)} 14%, #{c.riv-color(neutral, 0)});
+  --riv-color-warning-bg: color-mix(in srgb, #{c.riv-color(feedback, warning)} 16%, #{c.riv-color(neutral, 0)});
+  --riv-color-error-bg: color-mix(in srgb, #{c.riv-color(feedback, error)} 12%, #{c.riv-color(neutral, 0)});
+  --riv-color-info-bg: color-mix(in srgb, #{c.riv-color(feedback, info)} 12%, #{c.riv-color(neutral, 0)});
+
+  // Action
+  --riv-color-action-primary-bg: #{c.riv-color(gold)};
+  --riv-color-action-primary-text: #{c.riv-color(navy)};
+  --riv-color-action-secondary-bg: #{c.riv-color(navy)};
+  --riv-color-action-secondary-text: #{c.riv-color(neutral, 0)};
+
+  // Navigation / elevation
+  --riv-nav-on-dark-hover: color-mix(in srgb, #fff 14%, transparent);
+  --riv-shadow-menu: 0 8px 24px color-mix(in srgb, #{c.riv-color(navy)} 14%, transparent);
+  --riv-shadow-mega: 0 12px 32px color-mix(in srgb, #{c.riv-color(navy)} 16%, transparent);
+}
+
+// Never gold text on white — enforced via semantic tokens above

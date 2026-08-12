@@ -1,0 +1,14 @@
+---
+interface Props {
+  cols?: 1 | 2 | 3 | 4 | 'auto';
+  class?: string;
+}
+
+const { cols = 'auto', class: className = '' } = Astro.props;
+const colClass = cols === 'auto' ? 'riv-cols' : `riv-cols riv-cols--${cols}`;
+const classes = [colClass, className].filter(Boolean).join(' ');
+---
+
+<div class={classes}>
+  <slot />
+</div>

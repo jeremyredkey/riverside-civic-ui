@@ -1,0 +1,6 @@
+@use 'sass:map';
+@use '../settings/config' as *;
+
+@function riv-breakpoint($key) {
+  @return map.get($riv-breakpoints, $key);
+}

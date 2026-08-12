@@ -1,0 +1,773 @@
+---
+/**
+ * City homepage template — based on riversideca.gov/default-updated.asp IA,
+ * improved with live City campaigns and citywide design policy patterns:
+ * accessible campaign carousel, task-first pathways, opaque chrome.
+ */
+import TemplateLayout from '../../../layouts/TemplateLayout.astro';
+import {
+  RivAlert,
+  RivButton,
+  RivCarousel,
+  RivCols,
+  RivPanel,
+  RivActions,
+} from '../../../components/riv';
+import type { CarouselSlide } from '../../../components/riv/carousel-types';
+import { fetchLatestMedia } from '../../../lib/fetch-media';
+
+const mediaArticles = await fetchLatestMedia(9);
+
+const primaryNav = [
+  { href: '/templates/pages/homepage/', label: 'Residents' },
+  { href: '/templates/pages/department/', label: 'Government' },
+  { href: '/templates/service-landing/', label: 'Business' },
+  { href: '/templates/service/', label: 'Services' },
+  { href: '/templates/news/', label: 'Media' },
+  { href: '/templates/contact-directory/', label: 'Connect' },
+  { href: '/templates/recruitment/', label: 'Jobs' },
+];
+
+const utilityNav = [
+  { href: 'https://www.engageriverside.com/', label: 'Engage Riverside' },
+  { href: 'https://www.shopriverside.com/', label: 'Shop Riverside' },
+  { href: 'https://www.riversideca.gov/utilities/', label: 'Public Utilities' },
+  { href: 'https://www.riversideca.gov/park_rec/calendar', label: 'Community calendar' },
+  { href: 'https://www.riversideca.gov/cityclerk/meetings', label: 'Government meetings' },
+  { href: 'https://member.everbridge.net/index/892807736725496#/login', label: 'Riverside Alerts' },
+];
+
+/**
+ * Live City campaigns — copy and destinations from riversideca.gov.
+ * Hero photography: verified Wikimedia Commons (swap for City Communications assets in production).
+ */
+const campaignSlides: CarouselSlide[] = [
+  {
+    id: 'slow-down',
+    kicker: 'Public Works',
+    brand: 'Slow Down',
+    title: 'Safe speeds save lives',
+    lead: 'Riverside is lowering speed limits on 135 roadway segments and designating 63 Safety Corridors so streets work better for drivers, families, cyclists, and pedestrians.',
+    image:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Mission_Inn%2C_Riverside%2C_CA.jpg/1280px-Mission_Inn%2C_Riverside%2C_CA.jpg',
+    imageAlt: 'Downtown Riverside streetscape near the Mission Inn',
+    primaryHref: 'https://www.riversideca.gov/publicworks/traffic/slow-down-safe-speeds-save-lives',
+    primaryLabel: 'Learn about Slow Down',
+    secondaryHref: 'https://www.riversideca.gov/publicworks/',
+    secondaryLabel: 'Public Works',
+  },
+  {
+    id: 'ycaf',
+    kicker: 'Office of Sustainability',
+    brand: 'Youth Climate Action Fund',
+    title: 'Youth-led climate action starts here',
+    lead: 'Bloomberg Philanthropies selected Riverside for the 2026–2027 Youth Climate Action Fund. Ages 15–24 can lead projects with $1,000–$5,000 microgrants.',
+    image:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Riverside_City_Hall.jpg/1280px-Riverside_City_Hall.jpg',
+    imageAlt: 'Riverside City Hall and civic plaza',
+    primaryHref: 'https://www.riversideca.gov/sustainability/ycaf',
+    primaryLabel: 'Submit an interest form',
+    secondaryHref: 'https://www.riversideca.gov/sustainability/ycaf',
+    secondaryLabel: 'View program timeline',
+  },
+  {
+    id: 'explore',
+    kicker: 'Explore Riverside',
+    brand: 'City newsletter',
+    title: 'Parks, programs, and City news in one place',
+    lead: 'Explore Riverside now includes the Park & Recreation Activity Guide—mailed to residents and available at City Hall, libraries, and community centers.',
+    image:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Rooftop_view_of_the_central_plaza_Mission_Inn%2C_Riverside%2C_CA.jpg/1280px-Rooftop_view_of_the_central_plaza_Mission_Inn%2C_Riverside%2C_CA.jpg',
+    imageAlt: 'Rooftop view over downtown Riverside and Mission Inn plaza',
+    primaryHref: 'https://www.riversideca.gov/explore',
+    primaryLabel: 'Read Explore Riverside',
+    secondaryHref: 'https://www.riversideca.gov/park_rec/',
+    secondaryLabel: 'Parks & Recreation',
+  },
+  {
+    id: 'pay-bill',
+    kicker: 'Popular service',
+    title: 'Pay your Riverside utility bill',
+    lead: 'Secure online payment for Riverside Public Utilities—start with the task you came to finish.',
+    image:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Mission_Inn_Hotel_in_Riverside%2C_California.jpg/1280px-Mission_Inn_Hotel_in_Riverside%2C_California.jpg',
+    imageAlt: 'Mission Inn Hotel in downtown Riverside, California',
+    primaryHref: 'https://www.riversidepublicutilities.com/',
+    primaryLabel: 'Pay utility bill',
+    secondaryHref: 'https://www.riversideca.gov/utilities/',
+    secondaryLabel: 'Public Utilities',
+  },
+  {
+    id: 'ready',
+    kicker: 'Ready Riverside',
+    title: 'Be ready before an emergency',
+    lead: 'Preparedness guidance, cooling resources, and Riverside Alerts—find safety information in one predictable place.',
+    image:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/City_Hall%2C_Riverside%2C_California_%2861090%29.jpg/1280px-City_Hall%2C_Riverside%2C_California_%2861090%29.jpg',
+    imageAlt: 'Riverside City Hall exterior on a clear day',
+    primaryHref: 'https://www.riversideca.gov/fire/readyriverside',
+    primaryLabel: 'Ready Riverside',
+    secondaryHref: 'https://member.everbridge.net/index/892807736725496#/login',
+    secondaryLabel: 'Sign up for alerts',
+  },
+];
+
+const quickActions = [
+  {
+    links: [
+      {
+        href: 'https://www.riversidepublicutilities.com/',
+        label: 'Pay your utility bill',
+        icon: 'fa-solid fa-file-invoice-dollar',
+      },
+      {
+        href: 'https://www.riversideca.gov/cityclerk/meetings',
+        label: 'Government meetings',
+        icon: 'fa-solid fa-calendar-days',
+      },
+    ],
+  },
+  {
+    links: [
+      {
+        href: 'https://www.riversideca.gov/publicworks/traffic/slow-down-safe-speeds-save-lives',
+        label: 'Slow Down campaign',
+        icon: 'fa-solid fa-gauge-high',
+      },
+    ],
+  },
+  {
+    links: [
+      {
+        href: 'https://www.riversideca.gov/sustainability/ycaf',
+        label: 'Youth Climate Action Fund',
+        icon: 'fa-solid fa-seedling',
+      },
+    ],
+  },
+  {
+    links: [
+      {
+        href: 'https://www.riversideca.gov/explore',
+        label: 'Explore Riverside',
+        icon: 'fa-solid fa-compass',
+      },
+    ],
+  },
+  {
+    links: [
+      {
+        href: 'https://www.riversideca.gov/fire/readyriverside',
+        label: 'Ready Riverside',
+        icon: 'fa-solid fa-shield-heart',
+      },
+    ],
+  },
+];
+
+const taskHubs = [
+  {
+    id: 'apply',
+    title: 'Apply for a…',
+    icon: 'fa-solid fa-file-signature',
+    intro: 'Library cards, licenses, passports, and permits.',
+    links: [
+      { href: 'https://www.riversideca.gov/building/', label: 'Building permit' },
+      { href: 'https://www.riversideca.gov/cedd/business-tax-certificate', label: 'Business license' },
+      { href: 'https://www.riversideca.gov/library/', label: 'Library card' },
+      { href: 'https://www.riversideca.gov/library/passport', label: 'Passport services' },
+      { href: 'https://www.governmentjobs.com/careers/cityofriversideca', label: 'City job application' },
+    ],
+  },
+  {
+    id: 'pay',
+    title: 'Pay my…',
+    icon: 'fa-solid fa-credit-card',
+    intro: 'Utilities, fees, and other City payments.',
+    links: [
+      { href: 'https://www.riversidepublicutilities.com/', label: 'Utility bill' },
+      { href: 'https://www.riversideca.gov/library/', label: 'Library fees' },
+      { href: 'https://www.riversideca.gov/cedd/business-tax-certificate', label: 'Business license renewal' },
+      { href: 'https://www.riversideca.gov/parking/', label: 'Parking citation' },
+      { href: 'https://www.riversideca.gov/park_rec/', label: 'Parks and Recreation activities' },
+    ],
+  },
+  {
+    id: 'report',
+    title: 'Report a…',
+    icon: 'fa-solid fa-flag',
+    intro: 'Issues that need a City response.',
+    links: [
+      { href: 'https://www.riversideca.gov/codeenforcement/', label: 'Code violation' },
+      { href: 'https://www.riversideca.gov/police/', label: 'Crime in progress (call 911)' },
+      { href: 'https://www.riversideca.gov/publicworks/', label: 'Graffiti' },
+      { href: 'https://www.riversideca.gov/publicworks/', label: 'Street light outage' },
+      { href: 'https://www.riversideca.gov/publicworks/', label: 'Pothole or street issue' },
+    ],
+  },
+  {
+    id: 'how',
+    title: 'How do I…',
+    icon: 'fa-solid fa-circle-question',
+    intro: 'Common questions and civic actions.',
+    links: [
+      { href: 'https://www.riversideca.gov/cityclerk/meetings', label: 'Find meeting agendas' },
+      { href: 'https://www.riversideca.gov/city-council', label: 'Contact my Councilmember' },
+      { href: 'https://www.riversideca.gov/mayor/', label: 'Contact the Mayor' },
+      { href: 'https://www.riversideca.gov/cityclerk/records', label: 'Make a public records request' },
+      { href: 'https://www.riversidepublicutilities.com/', label: 'Start residential utility service' },
+      { href: 'https://www.riversideca.gov/publicworks/', label: 'Schedule bulky item pickup' },
+      { href: 'https://www.riversideca.gov/park_rec/', label: 'Volunteer in Riverside' },
+    ],
+  },
+];
+
+const departments = [
+  { href: 'https://www.riversideca.gov/utilities/', label: 'Public Utilities', icon: 'fa-solid fa-bolt' },
+  { href: 'https://www.riversideca.gov/publicworks/', label: 'Public Works', icon: 'fa-solid fa-road' },
+  { href: 'https://www.riversideca.gov/park_rec/', label: 'Parks and Recreation', icon: 'fa-solid fa-tree' },
+  { href: 'https://www.riversideca.gov/library/', label: 'Library', icon: 'fa-solid fa-book' },
+  { href: 'https://www.riversideca.gov/police/', label: 'Police', icon: 'fa-solid fa-shield-halved' },
+  { href: 'https://www.riversideca.gov/fire/', label: 'Fire', icon: 'fa-solid fa-fire-extinguisher' },
+  { href: 'https://www.riversideca.gov/cedd/', label: 'Community & Economic Development', icon: 'fa-solid fa-building' },
+  { href: 'https://www.riversideca.gov/museum/', label: 'Museum', icon: 'fa-solid fa-landmark' },
+];
+---
+
+<TemplateLayout
+  title="City homepage"
+  description="Next-generation City of Riverside homepage with live campaigns from Explore, Slow Down, and Youth Climate Action Fund."
+  brandLabel="City of Riverside"
+  brandHref="/templates/pages/homepage/"
+  productLabel="riversideca.gov"
+  tagline="City of Arts & Innovation"
+  nav={primaryNav}
+  utilityNav={utilityNav}
+  showSearch
+  footerMode="city"
+>
+  <h1 class="riv-visually-hidden">Welcome to the City of Riverside</h1>
+  <RivCarousel label="Citywide campaign highlights" slides={campaignSlides} autoplay interval={7000} />
+
+  <nav class="riv-home-quick" aria-label="Top City actions">
+    <div class="riv-container">
+      <ul class="riv-home-quick__list">
+        {
+          quickActions.map((cell) => (
+            <li>
+              <div class="riv-home-quick__cell">
+                {cell.links.map((item) => (
+                  <a href={item.href}>
+                    <i class={item.icon} aria-hidden="true"></i>
+                    <span>{item.label}</span>
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <div class="riv-container" style="padding-block-start: var(--riv-space-5);">
+    <RivAlert variant="warning">
+      <strong>Public safety notice.</strong> Fireworks are illegal in the City of Riverside. Report illegal fireworks
+      through 311 or see
+      <a class="riv-text-link" href="https://www.riversideca.gov/fire/readyriverside">Ready Riverside</a>.
+    </RivAlert>
+  </div>
+
+  <section id="tasks" class="riv-section riv-section--subtle" aria-labelledby="tasks-title">
+    <div class="riv-container">
+      <h2 id="tasks-title" class="riv-h2">Find a City service</h2>
+      <p class="riv-measure">
+        Browse by what you need to do—Apply, Pay, Report, and How do I—carried forward from the Riverside homepage task lists.
+      </p>
+      <div class="riv-tabs riv-home-service-tabs" data-riv-tabs style="margin-block-start: var(--riv-space-5);">
+        <div class="riv-tabs__list" role="tablist" aria-label="City service tasks" data-riv-tabs-list>
+          {
+            taskHubs.map((hub, index) => (
+              <button
+                type="button"
+                class="riv-tabs__tab"
+                role="tab"
+                id={`tab-${hub.id}`}
+                aria-controls={`panel-${hub.id}`}
+                aria-selected={index === 0 ? 'true' : 'false'}
+                tabindex={index === 0 ? 0 : -1}
+              >
+                <i class={hub.icon} aria-hidden="true"></i>
+                {hub.title}
+              </button>
+            ))
+          }
+        </div>
+        {
+          taskHubs.map((hub, index) => (
+            <div
+              class="riv-tabs__panel"
+              role="tabpanel"
+              id={`panel-${hub.id}`}
+              aria-labelledby={`tab-${hub.id}`}
+              hidden={index !== 0}
+            >
+              <div class="riv-home-task">
+                <p class="riv-home-task__intro">{hub.intro}</p>
+                <ul class="riv-list-group">
+                  {hub.links.map((link) => (
+                    <li>
+                      <a class="riv-list-group__item" href={link.href}>
+                        <span>{link.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="riv-section riv-section--subtle riv-home-media" aria-labelledby="news-title">
+    <div class="riv-container">
+      <h2 id="news-title" class="riv-h2 riv-home-media__title">What’s happening in Riverside</h2>
+      <p class="riv-measure riv-home-media__lead">
+        Latest press releases from
+        <a class="riv-text-link" href="https://www.riversideca.gov/media">riversideca.gov/media</a>.
+      </p>
+
+      <div class="riv-home-media__carousel" data-riv-media-carousel>
+        <button
+          type="button"
+          class="riv-home-media__nav riv-home-media__nav--prev"
+          data-riv-media-prev
+          aria-controls="media-track"
+          aria-label="Show previous articles"
+        >
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <div class="riv-home-media__viewport">
+          <ul class="riv-home-media__track" id="media-track" tabindex="0">
+            {
+              mediaArticles.map((article) => (
+                <li class="riv-home-media__slide">
+                  <article class="riv-press-card">
+                    <a class="riv-press-card__media" href={article.href}>
+                      <img
+                        src={article.image}
+                        alt={article.imageAlt}
+                        width="440"
+                        height="294"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                      <time class="riv-press-card__date" aria-label={`${article.month} ${article.day}`}>
+                        <span class="riv-press-card__day" aria-hidden="true">{article.day}</span>
+                        <span class="riv-press-card__month" aria-hidden="true">{article.month}</span>
+                      </time>
+                    </a>
+                    <div class="riv-press-card__body">
+                      <p class="riv-press-card__dept">
+                        <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                        {article.dept}
+                      </p>
+                      <h3 class="riv-press-card__title">
+                        <a href={article.href}>{article.title}</a>
+                      </h3>
+                    </div>
+                  </article>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <button
+          type="button"
+          class="riv-home-media__nav riv-home-media__nav--next"
+          data-riv-media-next
+          aria-controls="media-track"
+          aria-label="Show next articles"
+        >
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <p class="riv-home-media__cta">
+        <a class="riv-btn riv-btn--outline" href="https://www.riversideca.gov/media">
+          <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+          View all media
+        </a>
+      </p>
+
+      <div class="riv-home-media__aside">
+        <RivCols cols={2}>
+          <RivPanel variant="navy">
+            <h2 class="riv-panel__title">
+              <i class="fa-solid fa-landmark" aria-hidden="true"></i>
+              Government meetings
+            </h2>
+            <p>Agendas, minutes, and how to participate—kept in one predictable place.</p>
+            <RivActions>
+              <RivButton href="https://www.riversideca.gov/cityclerk/meetings" variant="primary">
+                Current agenda
+              </RivButton>
+              <RivButton href="https://www.riversideca.gov/cityclerk/meetings" variant="outline" class="riv-btn--on-dark">
+                All meetings
+              </RivButton>
+            </RivActions>
+          </RivPanel>
+          <RivPanel>
+            <h2 class="riv-panel__title">
+              <i class="fa-solid fa-palette" aria-hidden="true"></i>
+              City of Arts &amp; Innovation
+            </h2>
+            <p>
+              Historic neighborhoods, parks, higher education, and civic participation—explore museums, libraries, and
+              ways to get involved.
+            </p>
+            <RivActions>
+              <RivButton href="https://www.riversideca.gov/explore" variant="primary">Explore Riverside</RivButton>
+            </RivActions>
+          </RivPanel>
+        </RivCols>
+      </div>
+    </div>
+  </section>
+
+  <section class="riv-section riv-home-connect" aria-labelledby="connect-title">
+    <div class="riv-container">
+      <h2 id="connect-title" class="riv-h2">Connect with the City</h2>
+      <p class="riv-home-connect__lead">
+        Riverside City Hall · 3900 Main St, Riverside, CA 92522 · Non-emergency (951) 826-5311 (311)
+      </p>
+      <div style="margin-block-start: var(--riv-space-4);">
+        <RivCols cols={3}>
+          <div class="riv-home-connect__item">
+            <h3>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              Visit
+            </h3>
+            <p>Monday–Friday, 8 a.m.–5 p.m.</p>
+            <a href="https://www.riversideca.gov/cityhall">City Hall location</a>
+          </div>
+          <div class="riv-home-connect__item">
+            <h3>
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              Call
+            </h3>
+            <p>Find the right office before you dial.</p>
+            <a href="https://www.riversideca.gov/cityhall/who-to-call">Who to call at City Hall</a>
+          </div>
+          <div class="riv-home-connect__item">
+            <h3>
+              <i class="fa-solid fa-laptop" aria-hidden="true"></i>
+              Online
+            </h3>
+            <p>Services available without a trip downtown.</p>
+            <a href="https://www.riversideca.gov/services">Online services</a>
+          </div>
+        </RivCols>
+      </div>
+    </div>
+  </section>
+
+  <section class="riv-section" aria-labelledby="depts-title">
+    <div class="riv-container">
+      <h2 id="depts-title" class="riv-h2">City departments</h2>
+      <p class="riv-measure">
+        Department sites share the same City chrome and accessibility behavior—identity comes from mission and content.
+      </p>
+      <ul class="riv-list-group" style="margin-block-start: var(--riv-space-4); max-width: 40rem;">
+        {
+          departments.map((dept) => (
+            <li>
+              <a class="riv-list-group__item" href={dept.href}>
+                <span>
+                  <i class={dept.icon} aria-hidden="true"></i>
+                  {dept.label}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="riv-cta-band" aria-labelledby="policy-cta">
+    <div class="riv-container">
+      <h2 id="policy-cta" class="riv-h2" style="margin: 0 0 0.5rem; color: inherit;">
+        Built for one City experience
+      </h2>
+      <p style="margin: 0 0 1rem; max-width: 40rem; margin-inline: auto;">
+        Improved from the default-updated.asp homepage design with live Riverside campaigns, shared foundations, and
+        task-first content.
+      </p>
+      <a class="riv-btn riv-btn--primary" href="/standards/citywide-design-policy/">Read the design policy</a>
+    </div>
+  </section>
+</TemplateLayout>
+
+<style is:global>
+  .riv-home-service-tabs .riv-tabs__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .riv-home-service-tabs .riv-tabs__tab i {
+    color: var(--riv-color-navy, #002856);
+  }
+
+  .riv-home-service-tabs .riv-tabs__tab[aria-selected='true'] i {
+    color: #8a5a00;
+  }
+
+  .riv-home-service-tabs .riv-tabs__panel {
+    padding-block-start: var(--riv-space-4, 1rem);
+  }
+
+  .riv-home-service-tabs .riv-home-task__intro {
+    max-width: 48ch;
+  }
+
+  .riv-home-service-tabs .riv-list-group {
+    max-width: 40rem;
+  }
+
+  .riv-list-group__item span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .riv-list-group__item i {
+    width: 1.1rem;
+    text-align: center;
+    color: var(--riv-color-navy, #002856);
+  }
+
+  .riv-home-media__title {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .riv-home-media__lead {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .riv-home-media__carousel {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+    margin-block-start: var(--riv-space-5, 1.5rem);
+  }
+
+  .riv-home-media__viewport {
+    overflow: hidden;
+  }
+
+  .riv-home-media__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(16rem, 1fr);
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 0.15rem 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+  }
+
+  .riv-home-media__track:focus-visible {
+    outline: 2px solid var(--riv-color-navy, #002856);
+    outline-offset: 3px;
+  }
+
+  .riv-home-media__slide {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .riv-home-media__track {
+      grid-auto-columns: calc((100% - 2.5rem) / 3);
+    }
+  }
+
+  .riv-home-media__nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--riv-color-navy, #002856);
+    background: #fff;
+    color: var(--riv-color-navy, #002856);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .riv-home-media__nav:hover,
+  .riv-home-media__nav:focus-visible {
+    background: var(--riv-color-navy, #002856);
+    color: #fff;
+    outline: 2px solid var(--riv-color-gold, #ecaa00);
+    outline-offset: 2px;
+  }
+
+  .riv-press-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--riv-color-navy, #002856) 12%, transparent);
+    box-shadow: 0 6px 18px rgb(0 40 86 / 8%);
+  }
+
+  .riv-press-card__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: #002856;
+  }
+
+  .riv-press-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .riv-press-card__date {
+    position: absolute;
+    inset-block-start: 0.65rem;
+    inset-inline-start: 0.65rem;
+    display: grid;
+    place-items: center;
+    width: 3.1rem;
+    min-height: 3.1rem;
+    padding: 0.25rem;
+    background: #fff;
+    color: var(--riv-color-navy, #002856);
+    text-align: center;
+    line-height: 1.1;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+  }
+
+  .riv-press-card__day {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .riv-press-card__month {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+
+  .riv-press-card__body {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.9rem 1rem 1.15rem;
+  }
+
+  /* Navy (not gold) for ADA contrast on white — gold accent via icon */
+  .riv-press-card__dept {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--riv-color-navy, #002856);
+  }
+
+  .riv-press-card__dept i {
+    color: #8a5a00;
+  }
+
+  .riv-press-card__title {
+    margin: 0;
+    font-family: var(--riv-font-heading, 'Lato', sans-serif);
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .riv-press-card__title a {
+    color: var(--riv-color-navy, #002856);
+    text-decoration: none;
+  }
+
+  .riv-press-card__title a:hover,
+  .riv-press-card__title a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    outline: none;
+  }
+
+  .riv-home-media__cta {
+    display: flex;
+    justify-content: center;
+    margin-block: 1.5rem 0;
+  }
+
+  .riv-home-media__cta .riv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: min(100%, 18rem);
+    justify-content: center;
+  }
+
+  .riv-home-media__aside {
+    margin-block-start: var(--riv-space-6, 2rem);
+  }
+
+  .riv-home-media__aside .riv-panel__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .riv-panel--navy .riv-panel__title i {
+    color: var(--riv-color-gold, #ecaa00);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector('[data-riv-media-carousel]');
+    if (!root) return;
+    const track = root.querySelector('#media-track');
+    const prev = root.querySelector('[data-riv-media-prev]');
+    const next = root.querySelector('[data-riv-media-next]');
+    if (!track || !prev || !next) return;
+
+    function step() {
+      const slide = track.querySelector('.riv-home-media__slide');
+      if (!slide) return 280;
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
+      return slide.getBoundingClientRect().width + gap;
+    }
+
+    prev.addEventListener('click', function () {
+      track.scrollBy({ left: -step(), behavior: 'smooth' });
+    });
+    next.addEventListener('click', function () {
+      track.scrollBy({ left: step(), behavior: 'smooth' });
+    });
+  })();
+</script>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  title?: string;
+  variant?: 'default' | 'subtle' | 'navy' | 'teal';
+  class?: string;
+}
+
+const { title, variant = 'default', class: className = '' } = Astro.props;
+const classes = [
+  'riv-panel',
+  variant !== 'default' ? `riv-panel--${variant}` : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div class={classes}>
+  {title && <h3 class="riv-panel__title">{title}</h3>}
+  <slot />
+</div>

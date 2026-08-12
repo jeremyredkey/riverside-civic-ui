@@ -1,0 +1,22 @@
+// Example: <span class="riv-tag">Water Conservation<button type="button" data-riv-tag-dismiss aria-label="Remove">×</button></span>
+.riv-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--riv-space-1);
+  padding: 0.125rem 0.5rem;
+  background: var(--riv-color-bg-subtle);
+  border: 1px solid var(--riv-color-border);
+  border-radius: 0.25rem;
+  font-size: var(--riv-font-size-sm);
+}
+
+.riv-tag button,
+.riv-tag__dismiss {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  line-height: 1;
+  min-height: 2rem;
+  min-width: 2rem;
+}

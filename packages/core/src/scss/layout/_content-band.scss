@@ -1,0 +1,11 @@
+.riv-content-band {
+  padding-block: var(--riv-space-6);
+  background: var(--riv-color-bg-subtle);
+  border-block: 1px solid var(--riv-color-border);
+}
+
+.riv-content-band__inner {
+  max-width: var(--riv-container-lg);
+  margin-inline: auto;
+  padding-inline: var(--riv-gutter);
+}

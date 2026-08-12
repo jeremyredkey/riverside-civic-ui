@@ -1,0 +1,105 @@
+---
+/**
+ * Block / section library — composed copy-paste bands.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CopySnippetCards from '../../components/CopySnippetCards.astro';
+import DocsTldr from '../../components/DocsTldr.astro';
+import { RivUtilityChrome } from '../../components/riv';
+import { blocks, blockCategories } from '../../data/blocks';
+
+const byCategory = blockCategories.map((category) => ({
+  category,
+  items: blocks.filter((item) => item.category === category),
+}));
+---
+
+<BaseLayout
+  title="Block section library"
+  description="Copy-paste page sections for Riverside Civic UI — Bootstrap-safe."
+>
+  <article class="riv-catalog">
+    <header class="riv-section riv-section--navy">
+      <div class="riv-container">
+        <p class="riv-kicker" style="color: var(--riv-color-gold);">Compose pages faster</p>
+        <h1 class="riv-h1" style="color: #fff; margin-block-start: 0;">Block section library</h1>
+        <p class="riv-lead" style="color: color-mix(in srgb, #fff 88%, transparent); max-width: 42rem;">
+          Paste whole sections—not just atoms. Same Copy HTML workflow as the catalog.
+        </p>
+        <div class="riv-actions">
+          <a class="riv-btn riv-btn--secondary" href="/components/catalog/">Component catalog</a>
+          <a class="riv-btn riv-btn--outline riv-btn--on-dark" href="/templates/starters/">Project starters</a>
+          <a class="riv-btn riv-btn--outline riv-btn--on-dark" href="/templates/pages/homepage/">Live homepage chrome</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="riv-section" style="padding-block: 1.25rem; border-block-end: 1px solid var(--riv-color-border);">
+      <div class="riv-container">
+        <DocsTldr
+          bullets={[
+            '<strong>Chrome</strong> = City utility bar with search + <strong>GTranslate</strong>.',
+            'Copy a block → paste into any page (Bootstrap-safe <code>riv-*</code> classes).',
+            'Live demo of the utility bar is below — then copy the HTML card.',
+          ]}
+          nextHref="#block-chrome"
+          nextLabel="Jump to Chrome"
+        />
+      </div>
+    </section>
+
+    <section id="block-chrome-live" class="riv-section" style="padding-block: 0;" aria-label="Live City utility bar">
+      <RivUtilityChrome />
+      <div class="riv-container" style="padding-block: 0.75rem 0;">
+        <p class="riv-measure" style="margin:0;font-size:0.9375rem;color:var(--riv-color-text-muted);">
+          Live preview: City utility links, search, and GTranslate dropdown (en · es · zh · vi · ko · tl).
+          <a class="riv-text-link" href="/templates/pages/homepage/">See it on the homepage template</a>
+        </p>
+      </div>
+    </section>
+
+    <nav
+      class="riv-section"
+      aria-label="Block categories"
+      style="padding-block: 1rem; border-block-end: 1px solid var(--riv-color-border);"
+    >
+      <div class="riv-container riv-cluster" style="gap: 0.75rem 1.25rem;">
+        {
+          blockCategories.map((category) => (
+            <a class="riv-text-link" href={`#block-${category.toLowerCase().replace(/\s+/g, '-')}`}>
+              {category}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+
+    {
+      byCategory.map(({ category, items }) => (
+        <section
+          class="riv-section"
+          id={`block-${category.toLowerCase().replace(/\s+/g, '-')}`}
+          aria-labelledby={`heading-block-${category}`}
+        >
+          <div class="riv-container">
+            <h2 id={`heading-block-${category}`} class="riv-h2">
+              {category}
+            </h2>
+            <CopySnippetCards
+              items={items}
+              idPrefix={`block-${category.toLowerCase().replace(/\s+/g, '-')}`}
+            />
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="riv-cta-band">
+      <div class="riv-container">
+        <h2 class="riv-h2" style="margin:0 0 0.5rem;color:inherit;">Need a full page shell?</h2>
+        <p style="margin:0 0 1rem;">Copy a project starter—including Bootstrap 3.3.7 coexistence.</p>
+        <a class="riv-btn riv-btn--primary" href="/templates/starters/">Open project starters</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
