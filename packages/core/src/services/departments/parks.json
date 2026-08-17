@@ -1,0 +1,91 @@
+{
+  "department": "parks",
+  "services": [
+    {
+      "id": "parks-programs",
+      "title": "Parks and Recreation activities",
+      "summary": "Find classes, sports, and community programs.",
+      "action": "register",
+      "department": "parks",
+      "provider": "department",
+      "keywords": ["parks", "recreation", "classes", "sports", "activities", "programs"],
+      "audiences": ["resident", "visitor"],
+      "destination": {
+        "url": "https://www.riversideca.gov/park_rec/",
+        "label": "Parks and Recreation",
+        "verified": true
+      },
+      "delivery": ["online", "in-person"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "related": ["parks-calendar", "parks-volunteer"],
+      "emergency": false,
+      "published": true,
+      "priority": 70
+    },
+    {
+      "id": "parks-calendar",
+      "title": "Community calendar",
+      "summary": "See upcoming Parks and Recreation events.",
+      "action": "find",
+      "department": "parks",
+      "provider": "department",
+      "keywords": ["calendar", "events", "community", "parks"],
+      "audiences": ["resident", "visitor"],
+      "destination": {
+        "url": "https://www.riversideca.gov/park_rec/calendar",
+        "label": "Community calendar",
+        "verified": true
+      },
+      "delivery": ["online"],
+      "languages": ["en"],
+      "related": ["parks-programs"],
+      "emergency": false,
+      "published": true,
+      "priority": 40
+    },
+    {
+      "id": "parks-volunteer",
+      "title": "Volunteer in Riverside",
+      "summary": "Find volunteer opportunities with Parks and Recreation.",
+      "action": "register",
+      "department": "parks",
+      "provider": "department",
+      "keywords": ["volunteer", "community", "help", "parks"],
+      "audiences": ["resident"],
+      "destination": {
+        "url": "https://www.riversideca.gov/park_rec/",
+        "label": "Parks and Recreation",
+        "verified": true
+      },
+      "delivery": ["online", "in-person"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "related": ["parks-programs"],
+      "emergency": false,
+      "published": true,
+      "priority": 50
+    },
+    {
+      "id": "parks-find-department",
+      "title": "Parks and Recreation",
+      "summary": "Parks, facilities, programs, and volunteering.",
+      "action": "find",
+      "department": "parks",
+      "provider": "department",
+      "keywords": ["parks", "recreation", "department", "facilities"],
+      "audiences": ["resident", "visitor"],
+      "destination": {
+        "url": "https://www.riversideca.gov/park_rec/",
+        "label": "Parks and Recreation",
+        "verified": true
+      },
+      "delivery": ["online", "in-person", "phone"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "emergency": false,
+      "published": true,
+      "priority": 10
+    }
+  ]
+}

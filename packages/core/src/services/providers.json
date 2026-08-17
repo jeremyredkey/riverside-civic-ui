@@ -1,0 +1,26 @@
+{
+  "description": "Transaction providers are routing metadata only. Department is not the same as provider. CRM deep-links, query parameters, and APIs must be verified with the CRM owner before use.",
+  "providers": [
+    {
+      "id": "311",
+      "name": "Riverside 311",
+      "type": "crm",
+      "destination": "https://crmweb.riversideca.gov/",
+      "infoUrl": "https://www.riversideca.gov/311",
+      "phone": "311",
+      "notes": "Opens the 311 portal home. Do not invent category IDs, query strings, or submit payloads. Civic UI does not replace 311 or the CRM."
+    },
+    {
+      "id": "department",
+      "name": "Department website",
+      "type": "department",
+      "notes": "Destination is the responsible department page or a verified department path."
+    },
+    {
+      "id": "external",
+      "name": "External system",
+      "type": "external",
+      "notes": "Specialized City or partner system such as utility billing. Use only verified destinations."
+    }
+  ]
+}

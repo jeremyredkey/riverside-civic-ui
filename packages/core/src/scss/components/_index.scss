@@ -16,6 +16,9 @@
 @forward 'page';
 @forward 'story';
 @forward 'carousel';
+@forward 'services';
+@forward 'playlist';
+@forward 'patterns';
 
 @use 'foundations';
 @use 'buttons';
@@ -35,3 +38,6 @@
 @use 'page';
 @use 'story';
 @use 'carousel';
+@use 'services';
+@use 'playlist';
+@use 'patterns';

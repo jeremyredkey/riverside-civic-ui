@@ -1,3 +1,5 @@
+# Attach riverside_civic_ui for interactive patterns including data-riv-services.
+# Optional: copy dist/data/civic-services.json to /libraries/riverside-civic-ui/data/
 riverside_civic_ui:
   version: 1.x
   css:

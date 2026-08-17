@@ -1,0 +1,33 @@
+{
+  "description": "Responsible departments for civic services. Resident-facing names avoid internal acronyms.",
+  "departments": [
+    {
+      "id": "public-works",
+      "name": "Public Works",
+      "summary": "Streets, sidewalks, graffiti removal, and bulky item pickup.",
+      "destination": "https://www.riversideca.gov/publicworks/",
+      "phone": "311"
+    },
+    {
+      "id": "public-utilities",
+      "name": "Public Utilities",
+      "summary": "Electric and water billing and account services.",
+      "destination": "https://www.riversidepublicutilities.com/",
+      "phone": "(951) 782-0330"
+    },
+    {
+      "id": "parks",
+      "name": "Parks and Recreation",
+      "summary": "Parks, programs, volunteering, and community activities.",
+      "destination": "https://www.riversideca.gov/park_rec/",
+      "phone": "311"
+    },
+    {
+      "id": "cedd",
+      "name": "Community and Economic Development",
+      "summary": "Building permits, business licenses, and development services.",
+      "destination": "https://www.riversideca.gov/cedd/",
+      "phone": "311"
+    }
+  ]
+}

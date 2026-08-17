@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civic-ui.local/schemas/civic-service/1.0.0",
+  "title": "CivicService",
+  "description": "Versionable civic service record. Resident intent routes to a responsible department, then a transaction provider, then a destination. Department is not the same as provider.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "action",
+    "department",
+    "provider",
+    "destination",
+    "published"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Stable unique id. Recommended prefix is the department slug."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Resident-facing service name. No internal jargon."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280,
+      "description": "One-sentence description for search results."
+    },
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Recommended: apply, pay, report, request, register, find, learn, contact. Extensible via actions.json."
+    },
+    "department": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Responsible department id from departments.json."
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Transaction provider id from providers.json (311, department, external)."
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "description": "Search synonyms. Not shown to residents unless used in UI copy."
+    },
+    "audiences": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["resident", "business", "visitor", "employee"]
+      },
+      "uniqueItems": true
+    },
+    "destination": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "demo": {
+          "type": "boolean",
+          "description": "True when the URL is an example, not a verified City destination."
+        }
+      }
+    },
+    "delivery": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["online", "in-person", "phone"]
+      },
+      "uniqueItems": true
+    },
+    "languages": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 2 },
+      "description": "BCP 47 language tags. Optional; language-aware metadata is follow-up work."
+    },
+    "eligibility": { "type": "string" },
+    "location": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" }
+      }
+    },
+    "phone": { "type": "string" },
+    "related": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+      "uniqueItems": true
+    },
+    "emergency": { "type": "boolean" },
+    "published": { "type": "boolean" },
+    "priority": {
+      "type": "integer",
+      "description": "Higher values sort first. Default 0."
+    },
+    "providerMeta": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Routing notes only. Do not assume CRM query params or APIs."
+    }
+  }
+}

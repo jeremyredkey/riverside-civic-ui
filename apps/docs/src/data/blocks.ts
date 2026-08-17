@@ -2,7 +2,7 @@
  * Section / block library — composed layouts ready to paste.
  * Safe alongside Bootstrap: only uses riv-* classes inside the block.
  */
-export type BlockCategory = 'Chrome' | 'Tasks' | 'Content' | 'Forms' | 'Civic' | 'Bootstrap mix';
+export type BlockCategory = 'Chrome' | 'Tasks' | 'Content' | 'Forms' | 'Civic' | 'Patterns' | 'Bootstrap mix';
 
 export interface BlockItem {
   id: string;
@@ -124,6 +124,41 @@ export const blocks: BlockItem[] = [
 </script>
 <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
 <script src="/path/to/riv.min.js" defer></script>`,
+  },
+  {
+    id: 'service-finder',
+    title: 'Civic service finder',
+    category: 'Tasks',
+    blurb: 'List-style service search. Works without JavaScript.',
+    needsJs: true,
+    docsHref: '/components/services/',
+    html: `<section class="riv-section">
+  <div class="riv-container">
+    <section class="riv-services" data-riv-services aria-labelledby="block-services-heading">
+      <h2 class="riv-h2" id="block-services-heading">Find a City service</h2>
+      <form class="riv-service-search" role="search" method="get" action="" data-riv-service-search>
+        <div class="riv-field">
+          <label class="riv-label" for="block-service-q">Search services</label>
+          <input class="riv-search" id="block-service-q" name="q" type="search" autocomplete="off" data-riv-service-query />
+        </div>
+      </form>
+      <p class="riv-services-status" data-riv-service-status aria-live="polite"></p>
+      <ul class="riv-services-list" data-riv-service-list>
+        <li class="riv-services-item" data-riv-service-id="pw-report-graffiti" data-riv-department="public-works" data-riv-action="report" data-riv-provider="311" data-riv-keywords="graffiti">
+          <a class="riv-services-link" href="https://crmweb.riversideca.gov/">Report graffiti</a>
+          <p class="riv-services-summary">Request graffiti removal from City property.</p>
+          <p class="riv-services-meta">Public Works · report</p>
+        </li>
+        <li class="riv-services-item" data-riv-service-id="rpu-pay-bill" data-riv-department="public-utilities" data-riv-action="pay" data-riv-provider="external" data-riv-keywords="pay bill">
+          <a class="riv-services-link" href="https://www.riversidepublicutilities.com/">Pay electric bill</a>
+          <p class="riv-services-summary">Pay your Riverside Public Utilities electric or water bill.</p>
+          <p class="riv-services-meta">Public Utilities · pay</p>
+        </li>
+      </ul>
+      <p class="riv-services-empty" data-riv-service-empty hidden>No matching services. Try a different search.</p>
+    </section>
+  </div>
+</section>`,
   },
   {
     id: 'task-trio',
@@ -438,6 +473,106 @@ export const blocks: BlockItem[] = [
   </div>
 </section>`,
   },
+  {
+    id: 'pattern-spotlight-want',
+    title: 'Spotlight + I want to…',
+    category: 'Patterns',
+    blurb: 'Campaign opener plus resident actions. Copy both, paste, ship.',
+    needsJs: true,
+    docsHref: '/components/patterns/',
+    html: `<header class="riv-spotlight riv-mesh" data-riv-spotlight>
+  <div class="riv-spotlight__spot" aria-hidden="true"></div>
+  <div class="riv-container">
+    <p class="riv-kicker">City of Riverside</p>
+    <h1 class="riv-spotlight__title">How can we help you today?</h1>
+    <span class="riv-spotlight__rule" aria-hidden="true"></span>
+    <p class="riv-lead">Pay a bill, report a problem, or find a City service.</p>
+    <div class="riv-hero__actions">
+      <a class="riv-btn riv-btn--primary" href="https://www.riversidepublicutilities.com/">Pay a utility bill</a>
+      <a class="riv-btn riv-btn--outline riv-btn--on-dark" href="https://crmweb.riversideca.gov/">Report a problem</a>
+    </div>
+  </div>
+</header>
+<section class="riv-section">
+  <div class="riv-container">
+    <nav class="riv-want" aria-labelledby="block-want-title">
+      <header class="riv-section-head">
+        <p class="riv-kicker">Services</p>
+        <h2 id="block-want-title">I want to…</h2>
+      </header>
+      <ul class="riv-want__list">
+        <li>
+          <a href="https://www.riversidepublicutilities.com/">
+            <span class="riv-want__action">Pay my utility bill</span>
+            <span class="riv-want__hint">Riverside Public Utilities</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://crmweb.riversideca.gov/">
+            <span class="riv-want__action">Report a street issue</span>
+            <span class="riv-want__hint">Public Works · 311</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.riversideca.gov/building/">
+            <span class="riv-want__action">Apply for a building permit</span>
+            <span class="riv-want__hint">Community and Economic Development</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</section>`,
+  },
+  {
+    id: 'pattern-sticky-trace',
+    title: 'How it works + timeline',
+    category: 'Patterns',
+    blurb: 'Sticky steps and a traced project history.',
+    needsJs: true,
+    docsHref: '/components/patterns/',
+    html: `<section class="riv-section">
+  <div class="riv-container">
+    <div class="riv-sticky-steps">
+      <header class="riv-sticky-steps__intro riv-section-head">
+        <p class="riv-kicker">How it works</p>
+        <h2>Report a street problem</h2>
+        <p class="riv-lead">Note the location, choose a type, submit, keep your number.</p>
+      </header>
+      <ol class="riv-sticky-steps__list">
+        <li><h3>Note the location</h3><p>Street address or nearest cross streets.</p></li>
+        <li><h3>Choose the request type</h3><p>Graffiti, potholes, lights, or missed trash.</p></li>
+        <li><h3>Submit online</h3><p><a class="riv-text-link" href="https://crmweb.riversideca.gov/">Report a Problem</a></p></li>
+      </ol>
+    </div>
+  </div>
+</section>`,
+  },
+  {
+    id: 'pattern-quote-partners',
+    title: 'Quote + programs',
+    category: 'Patterns',
+    blurb: 'Featured quote band and a static program strip.',
+    docsHref: '/components/patterns/',
+    html: `<figure class="riv-quote-band">
+  <div class="riv-container">
+    <blockquote>
+      <p>Our parks teams keep Fairmount Park welcoming for families every weekend.</p>
+    </blockquote>
+    <figcaption>Parks, Recreation and Community Services volunteer coordinator</figcaption>
+  </div>
+</figure>
+<div class="riv-partners">
+  <div class="riv-container">
+    <p class="riv-partners__label" id="block-partners-label">City programs</p>
+    <ul class="riv-partners__list" aria-labelledby="block-partners-label">
+      <li><a href="https://www.engageriverside.com/">Engage Riverside</a></li>
+      <li><a href="https://www.shopriverside.com/">Shop Riverside</a></li>
+      <li><a href="https://www.riversidepublicutilities.com/">Riverside Public Utilities</a></li>
+    </ul>
+  </div>
+</div>`,
+  },
 ];
 
 export const blockCategories = [
@@ -446,5 +581,6 @@ export const blockCategories = [
   'Content',
   'Forms',
   'Civic',
+  'Patterns',
   'Bootstrap mix',
 ] as const satisfies readonly BlockCategory[];

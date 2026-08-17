@@ -282,6 +282,86 @@
       "id": "starter-page",
       "file": "starter-page.html",
       "call": "Starter page shell"
+    },
+    {
+      "id": "services",
+      "file": "services.html",
+      "call": "catalog:services"
+    },
+    {
+      "id": "playlist",
+      "file": "playlist.html",
+      "call": "catalog:playlist"
+    },
+    {
+      "id": "spotlight",
+      "file": "spotlight.html",
+      "call": "catalog:spotlight"
+    },
+    {
+      "id": "mesh",
+      "file": "mesh.html",
+      "call": "catalog:mesh"
+    },
+    {
+      "id": "section-head",
+      "file": "section-head.html",
+      "call": "catalog:section-head"
+    },
+    {
+      "id": "mark",
+      "file": "mark.html",
+      "call": "catalog:mark"
+    },
+    {
+      "id": "feature-split",
+      "file": "feature-split.html",
+      "call": "catalog:feature-split"
+    },
+    {
+      "id": "trace",
+      "file": "trace.html",
+      "call": "catalog:trace"
+    },
+    {
+      "id": "sticky-steps",
+      "file": "sticky-steps.html",
+      "call": "catalog:sticky-steps"
+    },
+    {
+      "id": "quote-band",
+      "file": "quote-band.html",
+      "call": "catalog:quote-band"
+    },
+    {
+      "id": "partners",
+      "file": "partners.html",
+      "call": "catalog:partners"
+    },
+    {
+      "id": "partners-marquee",
+      "file": "partners-marquee.html",
+      "call": "catalog:partners"
+    },
+    {
+      "id": "ribbon",
+      "file": "ribbon.html",
+      "call": "catalog:ribbon"
+    },
+    {
+      "id": "want",
+      "file": "want.html",
+      "call": "catalog:want"
+    },
+    {
+      "id": "compare",
+      "file": "compare.html",
+      "call": "catalog:compare"
+    },
+    {
+      "id": "reveal",
+      "file": "reveal.html",
+      "call": "catalog:reveal"
     }
   ]
 }

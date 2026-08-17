@@ -22,6 +22,7 @@ While `pnpm docs:dev` is running, assets are served from this docs app:
 | Components only (coexistence) | [`/cdn/riverside-civic-ui/latest/riv-components.min.css`](/cdn/riverside-civic-ui/latest/riv-components.min.css) |
 | Browser JS (IIFE) | [`/cdn/riverside-civic-ui/latest/riv.min.js`](/cdn/riverside-civic-ui/latest/riv.min.js) |
 | ESM | [`/cdn/riverside-civic-ui/latest/riv.esm.min.js`](/cdn/riverside-civic-ui/latest/riv.esm.min.js) |
+| Civic services catalog | [`/cdn/riverside-civic-ui/latest/data/civic-services.json`](/cdn/riverside-civic-ui/latest/data/civic-services.json) |
 | Manifest + SRI | [`/cdn/riverside-civic-ui/cdn-manifest.json`](/cdn/riverside-civic-ui/cdn-manifest.json) |
 
 Pin production deploys to a version folder (example: `/cdn/riverside-civic-ui/0.1.0/`). Prefer `latest` only for demos.
@@ -100,7 +101,8 @@ pnpm add /path/to/Next-Gen\ Pear\ Design\ Framework/packages/core
 
 ```js
 import '@riverside/civic-ui/css';
-import { Accordion, Dialog } from '@riverside/civic-ui';
+import { Accordion, Dialog, CivicServices } from '@riverside/civic-ui';
+import catalog from '@riverside/civic-ui/data/civic-services.json';
 ```
 
 Or skip the bundler and load the CDN URLs in `index.html`.

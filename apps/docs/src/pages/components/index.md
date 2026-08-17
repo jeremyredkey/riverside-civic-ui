@@ -12,7 +12,7 @@ nextLabel: Open catalog
 
 **Start simple:** [Component catalog](/components/catalog/) — copy HTML and paste into any page.
 
-Also: [Block section library](/components/blocks/) · [Project starters](/templates/starters/) · [Bootstrap coexistence](/integration/bootstrap-3/)
+Also: [Pattern kit](/components/patterns/) · [Block section library](/components/blocks/) · [Project starters](/templates/starters/) · [Bootstrap coexistence](/integration/bootstrap-3/)
 
 Live interactive demos for the full system are on the **[Component showcase](/showcase/)**.
 
@@ -35,6 +35,9 @@ Use this section for API notes, keyboard tables, and Drupal guidance. Registry e
 | [Tabs](/components/tabs/) | Yes | Yes | [Showcase · Navigation](/showcase/#navigation) | Stable |
 | [Pagination](/components/pagination/) | Yes | Yes | [Showcase · Navigation](/showcase/#navigation) | Stable |
 | [Call / reuse API](/components/call/) | Yes | N/A | [Catalog](/components/catalog/) | Stable |
+| [Service finder](/components/services/) | Yes | Yes | [Catalog](/components/catalog/) | Stable |
+| [Playlist](/components/playlist/) | Yes | Yes | [Catalog](/components/catalog/#cat-civic) | Stable |
+| [Pattern kit](/components/patterns/) | Yes | N/A | [Patterns](/components/patterns/) | Stable |
 | Civic patterns | Yes | N/A | [Showcase · Civic](/showcase/#civic) | Stable |
 | Layout primitives | Yes | N/A | [Showcase · Layout](/showcase/#layout) | Stable |
 | Liquid Civic | Yes | N/A | [Showcase · Liquid](/showcase/#liquid) | Stable |

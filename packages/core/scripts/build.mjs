@@ -10,6 +10,7 @@ function run(cmd, args) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
+run('node', ['scripts/build-civic-services.mjs']);
 run('node', ['scripts/build-css.mjs']);
 run('npx', ['vite', 'build']);
 

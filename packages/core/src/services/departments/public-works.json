@@ -1,0 +1,170 @@
+{
+  "department": "public-works",
+  "services": [
+    {
+      "id": "pw-report-graffiti",
+      "title": "Report graffiti",
+      "summary": "Request graffiti removal from City property.",
+      "action": "report",
+      "department": "public-works",
+      "provider": "311",
+      "keywords": ["graffiti", "vandalism", "paint", "tagging", "cleanup"],
+      "audiences": ["resident", "business"],
+      "destination": {
+        "url": "https://crmweb.riversideca.gov/",
+        "label": "Start a 311 request",
+        "verified": true
+      },
+      "delivery": ["online", "phone"],
+      "languages": ["en", "es"],
+      "eligibility": "City of Riverside property or public right-of-way.",
+      "location": { "name": "City of Riverside", "city": "Riverside" },
+      "phone": "311",
+      "related": ["pw-report-pothole", "pw-report-streetlight"],
+      "emergency": false,
+      "published": true,
+      "priority": 80,
+      "providerMeta": {
+        "system": "311",
+        "note": "Opens the 311 portal home. Category deep-links are not assumed."
+      }
+    },
+    {
+      "id": "pw-report-pothole",
+      "title": "Report a pothole",
+      "summary": "Report a pothole or street surface problem.",
+      "action": "report",
+      "department": "public-works",
+      "provider": "311",
+      "keywords": ["pothole", "street", "road", "pavement", "asphalt"],
+      "audiences": ["resident"],
+      "destination": {
+        "url": "https://crmweb.riversideca.gov/",
+        "label": "Start a 311 request",
+        "verified": true
+      },
+      "delivery": ["online", "phone"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "related": ["pw-report-streetlight", "pw-report-graffiti"],
+      "emergency": false,
+      "published": true,
+      "priority": 70,
+      "providerMeta": {
+        "system": "311",
+        "note": "Opens the 311 portal home. Category deep-links are not assumed."
+      }
+    },
+    {
+      "id": "pw-report-streetlight",
+      "title": "Report a street light outage",
+      "summary": "Report a street light that is out or damaged.",
+      "action": "report",
+      "department": "public-works",
+      "provider": "311",
+      "keywords": ["street light", "streetlight", "outage", "lamp", "lighting"],
+      "audiences": ["resident"],
+      "destination": {
+        "url": "https://crmweb.riversideca.gov/",
+        "label": "Start a 311 request",
+        "verified": true
+      },
+      "delivery": ["online", "phone"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "related": ["pw-report-pothole"],
+      "emergency": false,
+      "published": true,
+      "priority": 60,
+      "providerMeta": {
+        "system": "311",
+        "note": "Opens the 311 portal home. Category deep-links are not assumed."
+      }
+    },
+    {
+      "id": "pw-request-bulky-pickup",
+      "title": "Schedule bulky item pickup",
+      "summary": "Request pickup of large household items.",
+      "action": "request",
+      "department": "public-works",
+      "provider": "311",
+      "keywords": ["bulky", "pickup", "furniture", "appliance", "trash", "junk"],
+      "audiences": ["resident"],
+      "destination": {
+        "url": "https://crmweb.riversideca.gov/",
+        "label": "Start a 311 request",
+        "verified": true
+      },
+      "delivery": ["online", "phone"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "emergency": false,
+      "published": true,
+      "priority": 50,
+      "providerMeta": {
+        "system": "311",
+        "note": "Opens the 311 portal home. Category deep-links are not assumed."
+      }
+    },
+    {
+      "id": "pw-learn-slow-down",
+      "title": "Learn about Slow Down",
+      "summary": "See the City street-safety campaign and how to drive more slowly.",
+      "action": "learn",
+      "department": "public-works",
+      "provider": "department",
+      "keywords": ["slow down", "traffic", "safety", "speed", "streets"],
+      "audiences": ["resident", "visitor"],
+      "destination": {
+        "url": "https://www.riversideca.gov/publicworks/traffic/slow-down-safe-speeds-save-lives",
+        "label": "Slow Down campaign",
+        "verified": true
+      },
+      "delivery": ["online"],
+      "languages": ["en"],
+      "emergency": false,
+      "published": true,
+      "priority": 20
+    },
+    {
+      "id": "pw-find-department",
+      "title": "Public Works",
+      "summary": "Streets, sidewalks, graffiti removal, and related services.",
+      "action": "find",
+      "department": "public-works",
+      "provider": "department",
+      "keywords": ["public works", "department", "streets", "engineering"],
+      "audiences": ["resident"],
+      "destination": {
+        "url": "https://www.riversideca.gov/publicworks/",
+        "label": "Public Works",
+        "verified": true
+      },
+      "delivery": ["online", "in-person", "phone"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "emergency": false,
+      "published": true,
+      "priority": 10
+    },
+    {
+      "id": "pw-internal-work-order-draft",
+      "title": "Internal work order (unpublished)",
+      "summary": "Draft record used to confirm unpublished services are excluded from production output.",
+      "action": "request",
+      "department": "public-works",
+      "provider": "department",
+      "keywords": ["internal", "draft"],
+      "audiences": ["employee"],
+      "destination": {
+        "url": "https://www.riversideca.gov/publicworks/",
+        "label": "Public Works",
+        "verified": true
+      },
+      "delivery": ["online"],
+      "emergency": false,
+      "published": false,
+      "priority": 0
+    }
+  ]
+}

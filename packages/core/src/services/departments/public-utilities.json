@@ -1,0 +1,104 @@
+{
+  "department": "public-utilities",
+  "services": [
+    {
+      "id": "rpu-pay-bill",
+      "title": "Pay electric bill",
+      "summary": "Pay your Riverside Public Utilities electric or water bill.",
+      "action": "pay",
+      "department": "public-utilities",
+      "provider": "external",
+      "keywords": ["pay", "bill", "electric", "water", "utility", "rpu", "account"],
+      "audiences": ["resident", "business"],
+      "destination": {
+        "url": "https://www.riversidepublicutilities.com/",
+        "label": "Pay utility bill",
+        "verified": true
+      },
+      "delivery": ["online", "phone"],
+      "languages": ["en", "es"],
+      "location": { "name": "Riverside Public Utilities", "city": "Riverside" },
+      "phone": "(951) 782-0330",
+      "related": ["rpu-start-stop"],
+      "emergency": false,
+      "published": true,
+      "priority": 90,
+      "providerMeta": {
+        "system": "utility-billing",
+        "note": "External utility billing site. Civic UI does not process payments."
+      }
+    },
+    {
+      "id": "rpu-start-stop",
+      "title": "Start or stop utility service",
+      "summary": "Start, stop, or transfer residential electric and water service.",
+      "action": "request",
+      "department": "public-utilities",
+      "provider": "external",
+      "keywords": ["start", "stop", "transfer", "move", "new service", "utility"],
+      "audiences": ["resident"],
+      "destination": {
+        "url": "https://www.riversidepublicutilities.com/",
+        "label": "Utility account services",
+        "verified": true
+      },
+      "delivery": ["online", "phone"],
+      "languages": ["en", "es"],
+      "phone": "(951) 782-0330",
+      "related": ["rpu-pay-bill"],
+      "emergency": false,
+      "published": true,
+      "priority": 70,
+      "providerMeta": {
+        "system": "utility-billing",
+        "note": "External utility account site. Deep-link paths are not assumed."
+      }
+    },
+    {
+      "id": "rpu-report-outage",
+      "title": "Report a power outage",
+      "summary": "Report an electric outage or check restoration information.",
+      "action": "report",
+      "department": "public-utilities",
+      "provider": "external",
+      "keywords": ["outage", "power", "electric", "blackout", "lights"],
+      "audiences": ["resident", "business"],
+      "destination": {
+        "url": "https://www.riversidepublicutilities.com/",
+        "label": "Public Utilities",
+        "verified": true
+      },
+      "delivery": ["online", "phone"],
+      "languages": ["en", "es"],
+      "phone": "(951) 782-0330",
+      "emergency": false,
+      "published": true,
+      "priority": 80,
+      "providerMeta": {
+        "system": "utility-billing",
+        "note": "Outage-specific URLs are not assumed. Destination is the verified Public Utilities site."
+      }
+    },
+    {
+      "id": "rpu-find-department",
+      "title": "Public Utilities",
+      "summary": "Electric and water service, billing, and account help.",
+      "action": "find",
+      "department": "public-utilities",
+      "provider": "external",
+      "keywords": ["public utilities", "rpu", "water", "electric", "department"],
+      "audiences": ["resident", "business"],
+      "destination": {
+        "url": "https://www.riversidepublicutilities.com/",
+        "label": "Public Utilities",
+        "verified": true
+      },
+      "delivery": ["online", "phone", "in-person"],
+      "languages": ["en", "es"],
+      "phone": "(951) 782-0330",
+      "emergency": false,
+      "published": true,
+      "priority": 10
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Recommended civic service action categories. Add ids here to extend the vocabulary without forking foundations.",
+  "actions": [
+    { "id": "apply", "label": "Apply" },
+    { "id": "pay", "label": "Pay" },
+    { "id": "report", "label": "Report" },
+    { "id": "request", "label": "Request" },
+    { "id": "register", "label": "Register" },
+    { "id": "find", "label": "Find" },
+    { "id": "learn", "label": "Learn" },
+    { "id": "contact", "label": "Contact" }
+  ]
+}

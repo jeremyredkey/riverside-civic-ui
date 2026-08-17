@@ -1,0 +1,145 @@
+---
+/**
+ * Pattern kit index — live demos + copy-paste HTML.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DocsTldr from '../../../components/DocsTldr.astro';
+import { patterns } from '../../../data/patterns';
+---
+
+<BaseLayout
+  title="Patterns"
+  description="Copy-paste civic patterns for Riverside Civic UI — spotlight, timelines, action lists, and more."
+>
+  <article class="riv-catalog">
+    <header class="riv-spotlight riv-mesh" data-riv-spotlight>
+      <div class="riv-spotlight__spot" aria-hidden="true"></div>
+      <div class="riv-container">
+        <p class="riv-kicker">Copy, paste, ship</p>
+        <h1 class="riv-spotlight__title">Civic pattern kit</h1>
+        <span class="riv-spotlight__rule" aria-hidden="true"></span>
+        <p class="riv-lead">
+          Production HTML for City pages. No React. No Tailwind. Same <code>riv-*</code> classes as the rest of Civic UI.
+        </p>
+        <div class="riv-hero__actions">
+          <a class="riv-btn riv-btn--primary" href="#pattern-list">Browse patterns</a>
+          <a class="riv-btn riv-btn--outline riv-btn--on-dark" href="/components/catalog/#cat-patterns">Catalog cards</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="riv-section" style="padding-block: 1.25rem; border-block-end: 1px solid var(--riv-color-border);">
+      <div class="riv-container">
+        <DocsTldr
+          bullets={[
+            'Each pattern is a <strong>complete snippet</strong> — paste into Drupal, Classic ASP, or static HTML with Civic UI CSS loaded.',
+            'JavaScript is optional enhancement (spotlight, reveal, ribbon, compare, marquee).',
+            'Gold is accent. Navy on gold for small headers. Never white-on-gold.',
+          ]}
+          nextHref="#pattern-list"
+          nextLabel="Jump to patterns"
+        />
+      </div>
+    </section>
+
+    <nav class="riv-section" aria-label="Pattern list" id="pattern-list" style="padding-block: 1rem; border-block-end: 1px solid var(--riv-color-border);">
+      <div class="riv-container riv-cluster" style="gap: 0.75rem 1.25rem;">
+        {
+          patterns.map((item) => (
+            <a class="riv-text-link" href={`#pattern-${item.id}`}>
+              {item.title}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+
+    {
+      patterns.map((item) => (
+        <section class="riv-section" id={`pattern-${item.id}`} aria-labelledby={`heading-${item.id}`} style="padding-block: 0;">
+          <div class="riv-container" style="padding-block: 1.5rem 0.75rem;">
+            <header class="riv-section-head" style="margin-block-end: 0.75rem;">
+              <p class="riv-kicker">Pattern</p>
+              <h2 id={`heading-${item.id}`}>{item.title}</h2>
+              <p class="riv-lead">{item.blurb}{item.needsJs ? ' · optional riv.min.js' : ''}</p>
+            </header>
+            <div class="riv-actions" style="margin-block-start: 0;">
+              <a class="riv-btn riv-btn--secondary riv-btn--sm" href={item.docsHref}>
+                Docs
+              </a>
+              <button type="button" class="riv-btn riv-btn--outline riv-btn--sm" data-riv-copy={`pattern-code-${item.id}`}>
+                Copy HTML
+              </button>
+            </div>
+          </div>
+          <div class="riv-pattern-live">
+            {
+              item.id === 'spotlight' ? (
+                <p class="riv-container" style="padding-block: 0 1rem;">
+                  The page header above is this pattern. Copy the HTML below.
+                </p>
+              ) : (
+                <div set:html={item.html} />
+              )
+            }
+          </div>
+          <div class="riv-container" style="padding-block: 0 2rem;">
+            <pre class="riv-pattern-code"><code id={`pattern-code-${item.id}`}>{item.html}</code></pre>
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="riv-cta-band">
+      <div class="riv-container">
+        <h2 class="riv-h2" style="margin:0 0 0.5rem;color:inherit;">Need atoms instead of bands?</h2>
+        <p style="margin:0 0 1rem;">Buttons, alerts, and forms live in the component catalog.</p>
+        <a class="riv-btn riv-btn--primary" href="/components/catalog/">Open catalog</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  document.querySelectorAll('[data-riv-copy]').forEach(function (btn) {
+    if (btn.dataset.rivCopyBound) return;
+    btn.dataset.rivCopyBound = '1';
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-riv-copy');
+      var source = document.getElementById(id);
+      if (!source) return;
+      var text = source.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          var original = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function () {
+            btn.textContent = original;
+          }, 1500);
+        });
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  .riv-pattern-live {
+    margin-block: 0.75rem 0;
+  }
+
+  .riv-pattern-code {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    background: var(--riv-color-navy);
+    color: var(--riv-color-text-inverse);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    overflow-x: auto;
+    max-height: 14rem;
+  }
+
+  .riv-pattern-code code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre;
+  }
+</style>

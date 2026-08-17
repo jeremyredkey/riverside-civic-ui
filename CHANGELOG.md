@@ -6,6 +6,10 @@ All notable changes to `@riverside/civic-ui` are documented here and via Changes
 
 ### Added
 
+- **Playlist** component: YouTube playlist player (`data-riv-playlist`), feed helpers, docs demo with API-or-fixture fetch, and catalog snippet
+- **Call components** docs rebuilt as a live Astro Riv* demo page; showcase Featured section for Call + Playlist
+- Copy-paste **pattern kit** (spotlight hero, mesh, section header, phrase mark, feature split, trace timeline, sticky how-it-works, quote band, partner strip, announcement ribbon, “I want to…” list, before/after compare) — HTML + Sass + optional `data-riv-*` enhancement
+- Civic services vertical slice: schema, department manifests, catalog build, router API, progressive service finder, Drupal and Classic ASP examples
 - Monorepo workspace scaffold: documentation site, examples, tests, CI, policy scripts
 - `@riverside/civic-ui` package scaffold with tokens, registry, and distribution build
 - Citywide design policy automation via `pnpm policy:check`

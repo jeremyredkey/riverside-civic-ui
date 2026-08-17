@@ -18,6 +18,9 @@ const componentEntries = {
   'components/sortable-table': resolve(tsRoot, 'components/sortable-table.ts'),
   'components/reveal': resolve(tsRoot, 'components/reveal.ts'),
   'components/mega-menu': resolve(tsRoot, 'components/mega-menu.ts'),
+  'components/services': resolve(tsRoot, 'components/services.ts'),
+  'components/playlist': resolve(tsRoot, 'components/playlist.ts'),
+  'components/patterns': resolve(tsRoot, 'components/patterns.ts'),
 };
 
 export default defineConfig({

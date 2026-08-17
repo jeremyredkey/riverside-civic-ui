@@ -1,3 +1,5 @@
+import { patterns } from './patterns';
+
 /**
  * Simple component catalog — copy HTML, paste into any page.
  * Keep entries short. Pair with riv.min.css (+ riv.min.js when needsJs).
@@ -9,7 +11,8 @@ export type CatalogCategory =
   | 'Navigation'
   | 'Content'
   | 'Forms'
-  | 'Civic';
+  | 'Civic'
+  | 'Patterns';
 
 export interface CatalogItem {
   id: string;
@@ -689,6 +692,89 @@ export const catalog: CatalogItem[] = [
 </article>`,
   },
   {
+    id: 'services',
+    title: 'Service finder',
+    category: 'Civic',
+    blurb: 'Searchable list of City services. Links work without JS.',
+    needsJs: true,
+    docsHref: '/components/services/',
+    html: `<section class="riv-services" data-riv-services aria-labelledby="cat-services-heading">
+  <h2 class="riv-h2" id="cat-services-heading">Find a City service</h2>
+  <form class="riv-service-search" role="search" method="get" action="" data-riv-service-search>
+    <div class="riv-field">
+      <label class="riv-label" for="cat-service-q">Search services</label>
+      <input class="riv-search" id="cat-service-q" name="q" type="search" autocomplete="off" data-riv-service-query />
+    </div>
+  </form>
+  <p class="riv-services-status" data-riv-service-status aria-live="polite"></p>
+  <ul class="riv-services-list" data-riv-service-list>
+    <li class="riv-services-item" data-riv-service-id="pw-report-graffiti" data-riv-department="public-works" data-riv-action="report" data-riv-provider="311" data-riv-keywords="graffiti vandalism">
+      <a class="riv-services-link" href="https://crmweb.riversideca.gov/">Report graffiti</a>
+      <p class="riv-services-summary">Request graffiti removal from City property.</p>
+      <p class="riv-services-meta">Public Works · report</p>
+    </li>
+    <li class="riv-services-item" data-riv-service-id="rpu-pay-bill" data-riv-department="public-utilities" data-riv-action="pay" data-riv-provider="external" data-riv-keywords="pay bill electric">
+      <a class="riv-services-link" href="https://www.riversidepublicutilities.com/">Pay electric bill</a>
+      <p class="riv-services-summary">Pay your Riverside Public Utilities electric or water bill.</p>
+      <p class="riv-services-meta">Public Utilities · pay</p>
+    </li>
+    <li class="riv-services-item" data-riv-service-id="cedd-building-permit" data-riv-department="cedd" data-riv-action="apply" data-riv-provider="department" data-riv-keywords="building permit">
+      <a class="riv-services-link" href="https://www.riversideca.gov/building/">Apply for a building permit</a>
+      <p class="riv-services-summary">Start a building permit with Community and Economic Development.</p>
+      <p class="riv-services-meta">Community and Economic Development · apply</p>
+    </li>
+  </ul>
+  <p class="riv-services-empty" data-riv-service-empty hidden>No matching services. Try a different search.</p>
+</section>`,
+  },
+  {
+    id: 'playlist',
+    title: 'YouTube playlist',
+    category: 'Civic',
+    blurb: 'Two-pane player plus a playlist list. JSON feed stays in sync with YouTube.',
+    needsJs: true,
+    docsHref: '/components/playlist/',
+    html: `<section class="riv-playlist" data-riv-playlist data-riv-playlist-id="PL4VKM9Wt5-6d7CJD2HoNLsFKdBlm-C7x9" data-riv-playlist-src="/data/playlists/day-in-the-life.json" aria-labelledby="cat-playlist-title">
+  <div class="riv-playlist__layout">
+    <div class="riv-playlist__player" role="region" aria-label="Video player">
+      <div class="riv-embed">
+        <iframe data-riv-playlist-frame title="This ONE Team Helps Keep Riverside Clean and Beautiful!" src="https://www.youtube-nocookie.com/embed/F5Pqc-dDJKQ" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="riv-visually-hidden" data-riv-playlist-status aria-live="polite"></p>
+    </div>
+    <div class="riv-playlist__sidebar">
+      <div class="riv-playlist__header">
+        <h2 class="riv-playlist__title" id="cat-playlist-title" data-riv-playlist-title>Day in the Life Playlist</h2>
+        <p class="riv-playlist__count" data-riv-playlist-count>15 videos</p>
+      </div>
+      <ol class="riv-playlist__list" data-riv-playlist-list aria-label="Playlist videos">
+        <li>
+          <a class="riv-playlist__item" href="https://www.youtube.com/watch?v=F5Pqc-dDJKQ" data-riv-playlist-video="F5Pqc-dDJKQ" rel="noopener noreferrer" aria-current="true">
+            <img class="riv-playlist__thumb" src="https://i.ytimg.com/vi/F5Pqc-dDJKQ/mqdefault.jpg" alt="" width="120" height="68" loading="lazy" />
+            <span class="riv-playlist__item-title">This ONE Team Helps Keep Riverside Clean and Beautiful!</span>
+            <span class="riv-playlist__duration">2:14</span>
+          </a>
+        </li>
+        <li>
+          <a class="riv-playlist__item" href="https://www.youtube.com/watch?v=MkpBabYeIs8" data-riv-playlist-video="MkpBabYeIs8" rel="noopener noreferrer">
+            <img class="riv-playlist__thumb" src="https://i.ytimg.com/vi/MkpBabYeIs8/mqdefault.jpg" alt="" width="120" height="68" loading="lazy" />
+            <span class="riv-playlist__item-title">Day in the Life - Waste Water Collections Lead Jose</span>
+            <span class="riv-playlist__duration">2:00</span>
+          </a>
+        </li>
+        <li>
+          <a class="riv-playlist__item" href="https://www.youtube.com/watch?v=-AEkHw8cuog" data-riv-playlist-video="-AEkHw8cuog" rel="noopener noreferrer">
+            <img class="riv-playlist__thumb" src="https://i.ytimg.com/vi/-AEkHw8cuog/mqdefault.jpg" alt="" width="120" height="68" loading="lazy" />
+            <span class="riv-playlist__item-title">Day in the Life - Waste Water Collections Lead Juan</span>
+            <span class="riv-playlist__duration">1:40</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>`,
+  },
+  {
     id: 'city-utility-bar',
     title: 'City utility bar + GTranslate',
     category: 'Navigation',
@@ -719,6 +805,15 @@ export const catalog: CatalogItem[] = [
   </div>
 </div>`,
   },
+  ...patterns.map((item) => ({
+    id: item.id,
+    title: item.title,
+    category: 'Patterns' as const,
+    blurb: item.blurb,
+    needsJs: item.needsJs,
+    docsHref: item.docsHref,
+    html: item.html,
+  })),
 ];
 
 export const categories = [
@@ -729,6 +824,7 @@ export const categories = [
   'Content',
   'Forms',
   'Civic',
+  'Patterns',
 ] as const satisfies readonly CatalogCategory[];
 
 export function itemsByCategory(category: CatalogCategory): CatalogItem[] {

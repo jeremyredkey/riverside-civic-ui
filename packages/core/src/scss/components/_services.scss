@@ -1,0 +1,68 @@
+// Progressive civic service finder — list results, not cards.
+// No hover elevation. Search is a native input (not a combobox).
+
+.riv-services {
+  display: flex;
+  flex-direction: column;
+  gap: var(--riv-space-4);
+}
+
+.riv-service-search {
+  max-width: 40rem;
+}
+
+.riv-services-status {
+  margin: 0;
+  font-size: var(--riv-font-size-sm);
+  color: var(--riv-color-text-muted);
+}
+
+.riv-services-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--riv-color-border);
+}
+
+.riv-services-item {
+  padding-block: var(--riv-space-3);
+  border-block-end: 1px solid var(--riv-color-border);
+}
+
+.riv-services-item[hidden] {
+  display: none;
+}
+
+.riv-services-link {
+  font-weight: var(--riv-font-weight-medium);
+  color: var(--riv-color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.riv-services-link:focus-visible {
+  outline: none;
+  box-shadow: var(--riv-focus-shadow);
+}
+
+.riv-services-summary {
+  margin: var(--riv-space-1) 0 0;
+  max-width: 65ch;
+}
+
+.riv-services-meta {
+  margin: var(--riv-space-1) 0 0;
+  font-size: var(--riv-font-size-sm);
+  color: var(--riv-color-text-muted);
+}
+
+.riv-services-empty {
+  margin: 0;
+  padding-block: var(--riv-space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .riv-services-link {
+    transition: none;
+  }
+}

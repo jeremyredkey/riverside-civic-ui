@@ -16,6 +16,10 @@ See `public-notice-alert.html`.
 
 See `accordion-faq.html`.
 
+## Civic services
+
+See `civic-services.html`. Department-scoped Public Works list. Attach `riverside_civic_ui` so `data-riv-services` can enhance search. Links work without JavaScript.
+
 ## Libraries
 
 Register CSS/JS in your theme or custom module:

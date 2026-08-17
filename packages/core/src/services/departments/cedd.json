@@ -1,0 +1,91 @@
+{
+  "department": "cedd",
+  "services": [
+    {
+      "id": "cedd-building-permit",
+      "title": "Apply for a building permit",
+      "summary": "Start a building permit with Community and Economic Development.",
+      "action": "apply",
+      "department": "cedd",
+      "provider": "department",
+      "keywords": ["building", "permit", "construction", "inspection", "plan check"],
+      "audiences": ["resident", "business"],
+      "destination": {
+        "url": "https://www.riversideca.gov/building/",
+        "label": "Building permits",
+        "verified": true
+      },
+      "delivery": ["online", "in-person"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "related": ["cedd-business-license"],
+      "emergency": false,
+      "published": true,
+      "priority": 80
+    },
+    {
+      "id": "cedd-business-license",
+      "title": "Apply for a business license",
+      "summary": "Apply for or renew a City business tax certificate.",
+      "action": "apply",
+      "department": "cedd",
+      "provider": "department",
+      "keywords": ["business", "license", "tax certificate", "renewal", "permit"],
+      "audiences": ["business"],
+      "destination": {
+        "url": "https://www.riversideca.gov/cedd/business-tax-certificate",
+        "label": "Business tax certificate",
+        "verified": true
+      },
+      "delivery": ["online", "in-person"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "related": ["cedd-building-permit", "cedd-find-department"],
+      "emergency": false,
+      "published": true,
+      "priority": 70
+    },
+    {
+      "id": "cedd-find-department",
+      "title": "Community and Economic Development",
+      "summary": "Building permits, business licenses, and development services.",
+      "action": "find",
+      "department": "cedd",
+      "provider": "department",
+      "keywords": ["cedd", "community development", "economic development", "planning", "department"],
+      "audiences": ["resident", "business"],
+      "destination": {
+        "url": "https://www.riversideca.gov/cedd/",
+        "label": "Community and Economic Development",
+        "verified": true
+      },
+      "delivery": ["online", "in-person", "phone"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "emergency": false,
+      "published": true,
+      "priority": 10
+    },
+    {
+      "id": "cedd-contact",
+      "title": "Contact development services",
+      "summary": "Get help with permits, licenses, and counter services.",
+      "action": "contact",
+      "department": "cedd",
+      "provider": "department",
+      "keywords": ["contact", "counter", "help", "permit desk"],
+      "audiences": ["resident", "business"],
+      "destination": {
+        "url": "https://www.riversideca.gov/cedd/",
+        "label": "Community and Economic Development",
+        "verified": true
+      },
+      "delivery": ["online", "phone", "in-person"],
+      "languages": ["en", "es"],
+      "phone": "311",
+      "emergency": false,
+      "published": true,
+      "priority": 20
+    }
+  ]
+}

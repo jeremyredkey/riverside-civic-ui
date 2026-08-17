@@ -24,3 +24,5 @@ riverside_civic_ui:
 Paste body-field HTML snippets from the repository examples. Font binaries remain in `packages/core/src/fonts/`.
 
 See [Bootstrap 3 coexistence](/integration/bootstrap-3) when the parent theme loads legacy grid classes.
+
+For the service finder, paste `examples/drupal/civic-services.html` and keep the server-rendered list. Optional: place `civic-services.json` at `/libraries/riverside-civic-ui/data/civic-services.json` if you add `data-riv-src` (only used when the list is empty). Architecture: [Civic services](/integration/civic-services/).
