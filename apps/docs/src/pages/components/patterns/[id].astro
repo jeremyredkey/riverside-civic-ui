@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DocsTldr from '../../../components/DocsTldr.astro';
+import { patterns, getPattern } from '../../../data/patterns';
+
+export function getStaticPaths() {
+  return patterns.map((item) => ({ params: { id: item.id } }));
+}
+
+const { id } = Astro.params;
+const item = getPattern(id ?? '');
+if (!item) {
+  throw new Error(`Unknown pattern: ${id}`);
+}
+---
+
+<BaseLayout title={item.title} description={item.blurb}>
+  <article class="riv-prose riv-prose--docs">
+    <header class="riv-docs-page-header">
+      <h1 class="riv-h1">{item.title}</h1>
+      <p class="riv-docs-page-header__desc">{item.blurb}</p>
+    </header>
+
+    <DocsTldr
+      bullets={[
+        `<strong>${item.title}</strong> — copy the HTML below. Load Civic UI CSS (and JS only if this pattern lists data-riv-*).`,
+        'Classes are <code>riv-*</code> — safe beside Bootstrap or Tailwind.',
+        item.needsJs
+          ? 'Works without JS; riv.min.js adds motion or dismiss only.'
+          : 'HTML + CSS only.',
+      ]}
+      nextHref="/components/patterns/"
+      nextLabel="All patterns"
+    />
+
+    <div class="riv-docs-body">
+      <h2 id="use-when">Use when</h2>
+      <ul>
+        {item.when.map((line) => <li>{line}</li>)}
+      </ul>
+
+      <h2 id="avoid-when">Avoid when</h2>
+      <ul>
+        {item.avoid.map((line) => <li>{line}</li>)}
+      </ul>
+
+      <h2 id="live-demo">Live demo</h2>
+      <div class="riv-pattern-live" set:html={item.html} />
+
+      <h2 id="markup">Markup</h2>
+      <pre><code>{item.html}</code></pre>
+
+      {
+        item.attributes && item.attributes.length > 0 && (
+          <>
+            <h2 id="data-attributes">Data attributes</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                {item.attributes.map((row) => (
+                  <tr>
+                    <td>
+                      <code>{row.name}</code>
+                    </td>
+                    <td>{row.meaning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )
+      }
+
+      {
+        item.knobs.length > 0 && (
+          <>
+            <h2 id="customize">Customization knobs</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Knob</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                {item.knobs.map((row) => (
+                  <tr>
+                    <td>
+                      <code>{row.name}</code>
+                    </td>
+                    <td>{row.meaning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )
+      }
+
+      <h2 id="motion">Reduced motion</h2>
+      <p>{item.motion}</p>
+
+      <h2 id="accessibility">Accessibility notes</h2>
+      <ul>
+        {item.a11y.map((line) => <li>{line}</li>)}
+      </ul>
+
+      <h2 id="coexistence">Bootstrap / Tailwind / Drupal</h2>
+      <p>
+        Load <code>riv.min.css</code>, or load <code>riv-components.min.css</code> after Bootstrap or Tailwind. Paste this
+        snippet into a Drupal body field or Classic ASP include. Do not mix <code>.btn</code> and <code>.riv-btn</code> on
+        the same element. Do not import React, Vue, jQuery, or Framer Motion.
+      </p>
+
+      <h2 id="status">Status</h2>
+      <p>
+        Stable — see the <a href="/components/">component status matrix</a> and the{' '}
+        <a href="/components/patterns/">pattern kit</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

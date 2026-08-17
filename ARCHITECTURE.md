@@ -35,6 +35,7 @@ scripts/                # build, size-budget, policy, release
 | `riv.js` / `riv.min.js` | IIFE-friendly browser bundle |
 | `*.map` | Source maps |
 | `*.d.ts` | TypeScript declarations |
+| `data/civic-services.json` | Published civic service catalog (unpublished records excluded) |
 | `scss/` | Published Sass entry points |
 
 ## Sass public API
@@ -67,8 +68,10 @@ Nesting depth is capped at three levels. Prefer CSS custom properties for runtim
 - Auto-init via `data-riv-*` and explicit `init()` / class constructors  
 - Idempotent initialization; `destroy()` where listeners/observers exist  
 - Custom events: `riv:open`, `riv:close`, `riv:change`, etc.  
-- Individual exports: `@riverside/civic-ui/accordion`, etc.  
+- Individual exports: `@riverside/civic-ui/accordion`, `@riverside/civic-ui/patterns`, etc.  
 - CSP-friendly: no `eval`, no inline-script requirements, no HTML injection of untrusted strings  
+
+Copy-paste **pattern kit** (spotlight, timelines, action lists, ribbons) lives in `packages/core/src/scss/components/_patterns.scss` with snippets under `packages/core/snippets/` and docs at `/components/patterns/`. Motion helpers register on `data-riv-spotlight`, `data-riv-partners`, `data-riv-ribbon`, `data-riv-compare`, and `data-riv-trace`. They skip work when `prefers-reduced-motion` or `.riv-reduce-motion` is set.
 
 ## CSS coexistence
 

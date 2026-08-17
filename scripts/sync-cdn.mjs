@@ -80,6 +80,11 @@ function copyTree(targetDir) {
   if (existsSync(fontsSrc)) {
     cpSync(fontsSrc, join(targetDir, 'fonts'), { recursive: true });
   }
+
+  const dataSrc = join(distDir, 'data');
+  if (existsSync(dataSrc)) {
+    cpSync(dataSrc, join(targetDir, 'data'), { recursive: true });
+  }
 }
 
 function collectManifest(label, dir) {
@@ -92,6 +97,16 @@ function collectManifest(label, dir) {
       path: `/cdn/riverside-civic-ui/${label}/${file}`,
       bytes: stat.byteLength,
       integrity: sha384Integrity(path),
+    };
+  }
+  const dataFile = 'data/civic-services.json';
+  const dataPath = join(dir, dataFile);
+  if (existsSync(dataPath)) {
+    const stat = readFileSync(dataPath);
+    assets[dataFile] = {
+      path: `/cdn/riverside-civic-ui/${label}/${dataFile}`,
+      bytes: stat.byteLength,
+      integrity: sha384Integrity(dataPath),
     };
   }
   return assets;

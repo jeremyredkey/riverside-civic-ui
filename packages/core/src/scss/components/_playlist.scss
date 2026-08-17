@@ -1,0 +1,159 @@
+@use '../tools/mixins' as *;
+
+/**
+ * Two-pane YouTube playlist: player + scannable list.
+ * Gold is an accent surface for navy text — never white-on-gold.
+ */
+
+.riv-playlist {
+  background: var(--riv-color-navy);
+  color: var(--riv-color-text-inverse);
+  padding: var(--riv-space-2);
+  border-block-start: 4px solid var(--riv-color-gold);
+}
+
+.riv-playlist__layout {
+  display: grid;
+  gap: 0;
+  align-items: stretch;
+
+  @include riv-media-up(md) {
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  }
+}
+
+.riv-playlist__player {
+  background: var(--riv-color-navy);
+  min-width: 0;
+}
+
+.riv-playlist__player .riv-embed {
+  border-radius: 0;
+}
+
+.riv-playlist__sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--riv-color-bg);
+  color: var(--riv-color-text);
+}
+
+.riv-playlist__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--riv-space-2) var(--riv-space-3);
+  padding: var(--riv-space-3) var(--riv-space-4);
+  background: var(--riv-color-gold);
+  color: var(--riv-color-navy);
+}
+
+.riv-playlist__title {
+  margin: 0;
+  font-family: var(--riv-font-heading);
+  font-size: var(--riv-font-size-md);
+  font-weight: var(--riv-font-weight-bold);
+  line-height: var(--riv-line-height-snug);
+  color: var(--riv-color-navy);
+}
+
+.riv-playlist__count {
+  margin: 0;
+  font-size: var(--riv-font-size-sm);
+  font-weight: var(--riv-font-weight-medium);
+  color: var(--riv-color-navy);
+  white-space: nowrap;
+}
+
+.riv-playlist__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  max-height: 22rem;
+  flex: 1 1 auto;
+  border-block-start: 1px solid var(--riv-color-border);
+
+  @include riv-media-up(md) {
+    max-height: min(70vh, 28rem);
+  }
+}
+
+.riv-playlist[aria-busy='true'] .riv-playlist__list {
+  opacity: 0.92;
+}
+
+.riv-playlist__item {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--riv-space-3);
+  padding: var(--riv-space-2) var(--riv-space-3);
+  min-height: 2.75rem;
+  border-block-end: 1px solid var(--riv-color-border);
+  border-inline-start: 4px solid transparent;
+  background: var(--riv-color-bg);
+  color: var(--riv-color-text);
+  text-decoration: none;
+}
+
+.riv-playlist__item:hover {
+  background: var(--riv-color-bg-subtle);
+  color: var(--riv-color-heading);
+}
+
+.riv-playlist__item:focus-visible {
+  @include riv-focus-ring;
+
+  background: var(--riv-color-bg-subtle);
+}
+
+.riv-playlist__item[aria-current='true'] {
+  background: var(--riv-color-bg-subtle);
+  border-inline-start-color: var(--riv-color-teal);
+  color: var(--riv-color-heading);
+}
+
+.riv-playlist__thumb {
+  display: block;
+  width: 7.5rem;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--riv-color-bg-subtle);
+}
+
+.riv-playlist__item-title {
+  min-width: 0;
+  font-size: var(--riv-font-size-sm);
+  font-weight: var(--riv-font-weight-medium);
+  line-height: var(--riv-line-height-snug);
+  color: inherit;
+}
+
+.riv-playlist__duration {
+  font-size: var(--riv-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--riv-color-text-muted);
+  white-space: nowrap;
+}
+
+.riv-playlist__fallback {
+  margin: 0;
+  padding: var(--riv-space-3) var(--riv-space-4);
+  background: var(--riv-color-bg);
+  color: var(--riv-color-text);
+}
+
+.riv-playlist__fallback a {
+  color: var(--riv-color-link);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .riv-playlist[aria-busy='true'] .riv-playlist__list {
+    opacity: 1;
+  }
+}

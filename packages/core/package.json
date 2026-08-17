@@ -74,6 +74,20 @@
     "./scss/utilities": "./src/scss/utilities/_index.scss",
     "./fonts/*": "./src/fonts/*",
     "./component-registry.json": "./component-registry.json",
+    "./services": {
+      "types": "./dist/components/services.d.ts",
+      "import": "./dist/components/services.js"
+    },
+    "./playlist": {
+      "types": "./dist/components/playlist.d.ts",
+      "import": "./dist/components/playlist.js"
+    },
+    "./patterns": {
+      "types": "./dist/components/patterns.d.ts",
+      "import": "./dist/components/patterns.js"
+    },
+    "./data/civic-services.json": "./dist/data/civic-services.json",
+    "./schema/civic-service.json": "./src/services/schema/civic-service.schema.json",
     "./snippets/*": "./snippets/*",
     "./dist/fonts/*": "./dist/fonts/*"
   },
@@ -81,13 +95,15 @@
     "dist",
     "src/scss",
     "src/fonts",
+    "src/services",
     "snippets",
     "component-registry.json"
   ],
   "scripts": {
+    "build:data": "node scripts/build-civic-services.mjs",
     "build:css": "node scripts/build-css.mjs",
     "build:js": "vite build && vite build --config vite.iife.config.ts",
-    "build": "npm run build:css && npm run build:js && node ../../scripts/sync-cdn.mjs",
+    "build": "npm run build:data && npm run build:css && npm run build:js && node ../../scripts/sync-cdn.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"

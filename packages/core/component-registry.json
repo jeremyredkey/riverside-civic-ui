@@ -2,7 +2,7 @@
   "package": "@riverside/civic-ui",
   "version": "0.1.0",
   "prefix": "riv-",
-  "generatedAt": "2026-08-11T18:26:53.815Z",
+  "generatedAt": "2026-08-17T17:12:28.251Z",
   "components": [
     {
       "id": "foundations",
@@ -641,6 +641,125 @@
       "interactive": false
     },
     {
+      "id": "services",
+      "status": "stable",
+      "civicPurpose": "Progressive civic service finder and router",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "services"
+    },
+    {
+      "id": "playlist",
+      "status": "stable",
+      "civicPurpose": "Dynamic YouTube playlist player for City video series",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "playlist"
+    },
+    {
+      "id": "spotlight",
+      "status": "stable",
+      "civicPurpose": "Ambient navy campaign hero with optional pointer spotlight",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "patterns"
+    },
+    {
+      "id": "mesh",
+      "status": "stable",
+      "civicPurpose": "CSS-only grid or dotted field behind civic sections",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "section-head",
+      "status": "stable",
+      "civicPurpose": "Reusable kicker, title, and lede for page bands",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "mark",
+      "status": "stable",
+      "civicPurpose": "Gold underline highlight for a short phrase",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "feature-split",
+      "status": "stable",
+      "civicPurpose": "Editorial media and prose split for department stories",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "trace",
+      "status": "stable",
+      "civicPurpose": "Project timeline with optional scroll-traced gold beam",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "patterns"
+    },
+    {
+      "id": "sticky-steps",
+      "status": "stable",
+      "civicPurpose": "How-it-works steps with optional sticky intro",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "quote-band",
+      "status": "stable",
+      "civicPurpose": "Full-width featured resident or staff quote",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "partners",
+      "status": "stable",
+      "civicPurpose": "City program and partner wordmark strip",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "patterns"
+    },
+    {
+      "id": "ribbon",
+      "status": "stable",
+      "civicPurpose": "High-contrast dismissible announcement ribbon",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "patterns"
+    },
+    {
+      "id": "want",
+      "status": "stable",
+      "civicPurpose": "I want to… resident action list",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": false
+    },
+    {
+      "id": "compare",
+      "status": "stable",
+      "civicPurpose": "Before and after project photo comparison",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "patterns"
+    },
+    {
       "id": "combobox",
       "status": "not-shipping",
       "civicPurpose": "Autocomplete service search (APG combobox deferred)",
@@ -758,11 +877,74 @@
       "drupalExample": true,
       "interactive": true,
       "ts": "reveal"
+    },
+    {
+      "id": "services",
+      "status": "stable",
+      "civicPurpose": "Progressive civic service finder and router",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "services"
+    },
+    {
+      "id": "playlist",
+      "status": "stable",
+      "civicPurpose": "Dynamic YouTube playlist player for City video series",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "playlist"
+    },
+    {
+      "id": "spotlight",
+      "status": "stable",
+      "civicPurpose": "Ambient navy campaign hero with optional pointer spotlight",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "patterns"
+    },
+    {
+      "id": "trace",
+      "status": "stable",
+      "civicPurpose": "Project timeline with optional scroll-traced gold beam",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "patterns"
+    },
+    {
+      "id": "partners",
+      "status": "stable",
+      "civicPurpose": "City program and partner wordmark strip",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "patterns"
+    },
+    {
+      "id": "ribbon",
+      "status": "stable",
+      "civicPurpose": "High-contrast dismissible announcement ribbon",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "patterns"
+    },
+    {
+      "id": "compare",
+      "status": "stable",
+      "civicPurpose": "Before and after project photo comparison",
+      "a11yDoc": true,
+      "drupalExample": true,
+      "interactive": true,
+      "ts": "patterns"
     }
   ],
   "totals": {
-    "all": 79,
-    "stable": 78,
+    "all": 93,
+    "stable": 92,
     "notShipping": 1
   }
 }

@@ -1,0 +1,177 @@
+---
+/**
+ * Call components docs — live Riv* Astro demos + HTML snippet guidance.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocsTldr from '../../components/DocsTldr.astro';
+import {
+  RivActions,
+  RivAlert,
+  RivBadge,
+  RivBreadcrumb,
+  RivButton,
+  RivCallout,
+  RivCols,
+  RivListGroup,
+  RivPanel,
+  RivSection,
+} from '../../components/riv';
+---
+
+<BaseLayout
+  title="Call components"
+  description="Easy reuse API for Riverside Civic UI — Astro calls and HTML snippets."
+>
+  <article class="riv-prose riv-prose--docs">
+    <header class="riv-docs-page-header">
+      <h1 class="riv-h1">Call components</h1>
+      <p class="riv-docs-page-header__desc">
+        Easy reuse API for Riverside Civic UI — Astro calls and HTML snippets.
+      </p>
+    </header>
+
+    <DocsTldr
+      bullets={[
+        'Astro/docs sites can import named <strong>Riv</strong> components.',
+        'Drupal/static sites: paste HTML from the <a href="/components/catalog/">catalog</a> instead.',
+        'Same CSS either way — one brand system.',
+      ]}
+      nextHref="/components/catalog/"
+      nextLabel="Prefer catalog HTML"
+    />
+
+    <div class="riv-docs-body">
+      <p>
+        Reuse city-branded patterns without inventing new classes. Fastest path:
+        <a href="/getting-started/">Getting started</a> ·
+        <a href="/components/catalog/">Component catalog</a> ·
+        <a href="/components/playlist/">Playlist</a>.
+      </p>
+
+      <h2 id="two-styles">Two call styles</h2>
+      <ol>
+        <li><strong>HTML snippets</strong> — paste into Drupal, Twig, or any static page</li>
+        <li><strong>Astro</strong> — import and call with props (docs &amp; Astro apps)</li>
+      </ol>
+
+      <h2 id="live-demo">Live Astro call demo</h2>
+      <p>
+        The block below is rendered with the named Astro call API — not hand-authored utility classes.
+      </p>
+
+      <RivSection>
+        <RivBreadcrumb
+          items={[
+            { href: '/', label: 'City of Riverside' },
+            { href: '/services/', label: 'Services' },
+            { label: 'Pay a bill' },
+          ]}
+        />
+        <RivCols cols={3}>
+          <RivPanel title="Pay a utility bill">
+            <p>Water, sewer, and electric billing for Riverside Public Utilities.</p>
+            <RivActions>
+              <RivButton href="/pay/" variant="primary">Pay now</RivButton>
+              <RivBadge variant="success">Online</RivBadge>
+            </RivActions>
+          </RivPanel>
+          <RivPanel title="Start a permit">
+            <p>Building and special event applications with accessible forms.</p>
+            <RivButton href="/permits/" variant="secondary">Start application</RivButton>
+          </RivPanel>
+          <RivPanel title="Find a park">
+            <p>Hours, maps, and shelter reservations.</p>
+            <RivButton href="/parks/" variant="outline">Browse parks</RivButton>
+          </RivPanel>
+        </RivCols>
+        <RivCallout title="Need help?">
+          <p>Visit the Permit Center at City Hall or call Planning during business hours.</p>
+        </RivCallout>
+        <RivAlert variant="info">
+          <strong>Street sweeping:</strong> Alternate-side parking enforced Tuesday in Ward 1.
+        </RivAlert>
+        <RivListGroup
+          items={[
+            { href: '/utilities/', label: 'Utilities billing' },
+            { href: '/trash/', label: 'Trash and recycling' },
+            { href: '/311/', label: 'Report an issue' },
+          ]}
+        />
+      </RivSection>
+
+      <h2 id="html-first">HTML first (recommended for most City sites)</h2>
+      <ol>
+        <li>Load <code>riv.min.css</code> once.</li>
+        <li>Copy a snippet from the <a href="/components/catalog/">catalog</a> or <code>packages/core/snippets/</code>.</li>
+        <li>Add <code>riv.min.js</code> only for interactive patterns (<code>data-riv-*</code>).</li>
+      </ol>
+      <pre><code>{`<link rel="stylesheet" href="/path/to/riv.min.css" />
+
+<a class="riv-btn riv-btn--primary" href="/pay/">Pay utility bill</a>`}</code></pre>
+      <p>Snippets live in <code>packages/core/snippets/</code> (see <code>manifest.json</code>).</p>
+
+      <h2 id="astro-api">Astro call API</h2>
+      <p>Components live in the docs app at <code>apps/docs/src/components/riv/</code>.</p>
+      <pre><code>{`---
+import {
+  RivButton,
+  RivPanel,
+  RivCols,
+  RivCallout,
+  RivAlert,
+  RivActions,
+  RivBadge,
+  RivBreadcrumb,
+  RivListGroup,
+  RivSection,
+} from '../components/riv';
+---
+
+<RivSection>
+  <RivBreadcrumb items={[
+    { href: '/', label: 'City of Riverside' },
+    { label: 'Pay a bill' },
+  ]} />
+  <RivCols cols={3}>
+    <RivPanel title="Pay a bill">
+      <p>Utilities and parking.</p>
+      <RivButton href="/pay" variant="primary">Pay now</RivButton>
+    </RivPanel>
+  </RivCols>
+</RivSection>`}</code></pre>
+
+      <h3 id="available-calls">Available calls</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Call</th>
+            <th scope="col">Props</th>
+            <th scope="col">Renders</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>RivButton</code></td><td><code>href</code>, <code>variant</code></td><td><code>.riv-btn</code></td></tr>
+          <tr><td><code>RivPanel</code></td><td><code>title</code>, <code>variant</code></td><td><code>.riv-panel</code></td></tr>
+          <tr><td><code>RivCols</code></td><td><code>cols</code></td><td><code>.riv-cols</code></td></tr>
+          <tr><td><code>RivCallout</code></td><td><code>title</code>, <code>variant</code></td><td><code>.riv-callout</code></td></tr>
+          <tr><td><code>RivAlert</code></td><td><code>variant</code></td><td><code>.riv-alert</code></td></tr>
+          <tr><td><code>RivBadge</code></td><td><code>variant</code></td><td><code>.riv-badge</code></td></tr>
+          <tr><td><code>RivBreadcrumb</code></td><td><code>items[]</code></td><td><code>.riv-breadcrumb</code></td></tr>
+          <tr><td><code>RivListGroup</code></td><td><code>items[]</code></td><td><code>.riv-list-group</code></td></tr>
+          <tr><td><code>RivSection</code></td><td><code>tone</code>, <code>narrow</code>, <code>id</code></td><td><code>.riv-section</code></td></tr>
+          <tr><td><code>RivActions</code></td><td>—</td><td><code>.riv-actions</code></td></tr>
+          <tr><td><code>RivCarousel</code></td><td><code>slides[]</code>, <code>autoplay</code></td><td>Accessible carousel</td></tr>
+          <tr><td>Playlist HTML</td><td><code>data-riv-playlist</code></td><td><a href="/components/playlist/">YouTube playlist player</a></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="dont">Don’t</h2>
+      <ul>
+        <li>Invent department-specific button or panel classes</li>
+        <li>Put glass on primary navigation</li>
+        <li>Require motion for meaning</li>
+        <li>Fork components instead of proposing shared improvements</li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>

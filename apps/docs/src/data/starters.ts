@@ -241,6 +241,49 @@ export const starters: StarterItem[] = [
 </main>`,
   },
   {
+    id: 'civic-services',
+    title: 'Civic service finder page',
+    blurb: 'Server-rendered service list plus progressive search. No combobox.',
+    stack: 'Riverside Civic UI',
+    html: `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find a City service · City of Riverside</title>
+    <link rel="stylesheet" href="${CDN}/riv.min.css" />
+  </head>
+  <body>
+    <a class="riv-skip-link" href="#main">Skip to main content</a>
+    <main id="main" class="riv-container riv-section">
+      <h1>Find a City service</h1>
+      <section class="riv-services" data-riv-services aria-labelledby="starter-services-heading">
+        <h2 class="riv-h2" id="starter-services-heading">Services</h2>
+        <form class="riv-service-search" role="search" method="get" action="" data-riv-service-search>
+          <div class="riv-field">
+            <label class="riv-label" for="starter-service-q">Search services</label>
+            <input class="riv-search" id="starter-service-q" name="q" type="search" autocomplete="off" data-riv-service-query />
+          </div>
+        </form>
+        <p class="riv-services-status" data-riv-service-status aria-live="polite"></p>
+        <ul class="riv-services-list" data-riv-service-list>
+          <li class="riv-services-item" data-riv-service-id="pw-report-graffiti" data-riv-department="public-works" data-riv-action="report" data-riv-provider="311" data-riv-keywords="graffiti">
+            <a class="riv-services-link" href="https://crmweb.riversideca.gov/">Report graffiti</a>
+            <p class="riv-services-summary">Request graffiti removal from City property.</p>
+          </li>
+          <li class="riv-services-item" data-riv-service-id="rpu-pay-bill" data-riv-department="public-utilities" data-riv-action="pay" data-riv-provider="external" data-riv-keywords="pay bill">
+            <a class="riv-services-link" href="https://www.riversidepublicutilities.com/">Pay electric bill</a>
+            <p class="riv-services-summary">Pay your Riverside Public Utilities electric or water bill.</p>
+          </li>
+        </ul>
+        <p class="riv-services-empty" data-riv-service-empty hidden>No matching services. Try a different search.</p>
+      </section>
+    </main>
+    <script src="${CDN}/riv.min.js" defer></script>
+  </body>
+</html>`,
+  },
+  {
     id: 'head-snippets',
     title: 'Head snippets (CSS/JS)',
     blurb: 'Copy the right &lt;head&gt; links for your stack (docs CDN paths).',

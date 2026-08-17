@@ -1,0 +1,144 @@
+{
+  "playlistId": "PL4VKM9Wt5-6d7CJD2HoNLsFKdBlm-C7x9",
+  "title": "Day in the Life Playlist",
+  "itemCount": 15,
+  "fetchedAt": "2026-08-14T00:00:00.000Z",
+  "source": "demo-fixture",
+  "items": [
+    {
+      "position": 0,
+      "videoId": "F5Pqc-dDJKQ",
+      "title": "This ONE Team Helps Keep Riverside Clean and Beautiful!",
+      "thumbnail": "https://i.ytimg.com/vi/F5Pqc-dDJKQ/mqdefault.jpg",
+      "duration": "2:14",
+      "durationIso": "PT2M14S",
+      "url": "https://www.youtube.com/watch?v=F5Pqc-dDJKQ"
+    },
+    {
+      "position": 1,
+      "videoId": "MkpBabYeIs8",
+      "title": "Day in the Life - Waste Water Collections Lead Jose",
+      "thumbnail": "https://i.ytimg.com/vi/MkpBabYeIs8/mqdefault.jpg",
+      "duration": "2:00",
+      "durationIso": "PT2M",
+      "url": "https://www.youtube.com/watch?v=MkpBabYeIs8"
+    },
+    {
+      "position": 2,
+      "videoId": "-AEkHw8cuog",
+      "title": "Day in the Life - Waste Water Collections Lead Juan",
+      "thumbnail": "https://i.ytimg.com/vi/-AEkHw8cuog/mqdefault.jpg",
+      "duration": "1:40",
+      "durationIso": "PT1M40S",
+      "url": "https://www.youtube.com/watch?v=-AEkHw8cuog"
+    },
+    {
+      "position": 3,
+      "videoId": "w8EPLtI88fs",
+      "title": "Day in the Life - CCTV Operator #shorts",
+      "thumbnail": "https://i.ytimg.com/vi/w8EPLtI88fs/mqdefault.jpg",
+      "duration": "1:00",
+      "durationIso": "PT1M",
+      "url": "https://www.youtube.com/watch?v=w8EPLtI88fs"
+    },
+    {
+      "position": 4,
+      "videoId": "205lgdH13Fs",
+      "title": "Day in the Life - CCTV Operator",
+      "thumbnail": "https://i.ytimg.com/vi/205lgdH13Fs/mqdefault.jpg",
+      "duration": "2:07",
+      "durationIso": "PT2M7S",
+      "url": "https://www.youtube.com/watch?v=205lgdH13Fs"
+    },
+    {
+      "position": 5,
+      "videoId": "NWgYjafK_UQ",
+      "title": "Day in the Life - Solid Waste Operator",
+      "thumbnail": "https://i.ytimg.com/vi/NWgYjafK_UQ/mqdefault.jpg",
+      "duration": "2:55",
+      "durationIso": "PT2M55S",
+      "url": "https://www.youtube.com/watch?v=NWgYjafK_UQ"
+    },
+    {
+      "position": 6,
+      "videoId": "063BmGWmyCc",
+      "title": "Day in the Life - Solid Waste Truck Driver",
+      "thumbnail": "https://i.ytimg.com/vi/063BmGWmyCc/mqdefault.jpg",
+      "duration": "1:00",
+      "durationIso": "PT1M",
+      "url": "https://www.youtube.com/watch?v=063BmGWmyCc"
+    },
+    {
+      "position": 7,
+      "videoId": "CvvHC0SeXIA",
+      "title": "Day in the Life - Solid Waste Operator",
+      "thumbnail": "https://i.ytimg.com/vi/CvvHC0SeXIA/mqdefault.jpg",
+      "duration": "1:00",
+      "durationIso": "PT1M",
+      "url": "https://www.youtube.com/watch?v=CvvHC0SeXIA"
+    },
+    {
+      "position": 8,
+      "videoId": "XA5rjv0XMYE",
+      "title": "Day in the Life - Water System Operations Manager",
+      "thumbnail": "https://i.ytimg.com/vi/XA5rjv0XMYE/mqdefault.jpg",
+      "duration": "0:53",
+      "durationIso": "PT53S",
+      "url": "https://www.youtube.com/watch?v=XA5rjv0XMYE"
+    },
+    {
+      "position": 9,
+      "videoId": "v1CqeIr6TRI",
+      "title": "Day in the Life - Utilities Generation Test Technician",
+      "thumbnail": "https://i.ytimg.com/vi/v1CqeIr6TRI/mqdefault.jpg",
+      "duration": "0:58",
+      "durationIso": "PT58S",
+      "url": "https://www.youtube.com/watch?v=v1CqeIr6TRI"
+    },
+    {
+      "position": 10,
+      "videoId": "J66kBBVP3AA",
+      "title": "Day in the Life - Lead Water Pipefitter",
+      "thumbnail": "https://i.ytimg.com/vi/J66kBBVP3AA/mqdefault.jpg",
+      "duration": "1:00",
+      "durationIso": "PT1M",
+      "url": "https://www.youtube.com/watch?v=J66kBBVP3AA"
+    },
+    {
+      "position": 11,
+      "videoId": "qDi7B4jkY90",
+      "title": "Day in the Life - Aaron Magat #shorts",
+      "thumbnail": "https://i.ytimg.com/vi/qDi7B4jkY90/mqdefault.jpg",
+      "duration": "0:53",
+      "durationIso": "PT53S",
+      "url": "https://www.youtube.com/watch?v=qDi7B4jkY90"
+    },
+    {
+      "position": 12,
+      "videoId": "n3JWnPTZ3zI",
+      "title": "Join us for a day in the life with Riverside Police Department Forensic Specialist Rebecca Meyer",
+      "thumbnail": "https://i.ytimg.com/vi/n3JWnPTZ3zI/mqdefault.jpg",
+      "duration": "2:12",
+      "durationIso": "PT2M12S",
+      "url": "https://www.youtube.com/watch?v=n3JWnPTZ3zI"
+    },
+    {
+      "position": 13,
+      "videoId": "kgHks8YAlRE",
+      "title": "A Day in the Life of Riverside Connect Driver Eric Bush",
+      "thumbnail": "https://i.ytimg.com/vi/kgHks8YAlRE/mqdefault.jpg",
+      "duration": "2:15",
+      "durationIso": "PT2M15S",
+      "url": "https://www.youtube.com/watch?v=kgHks8YAlRE"
+    },
+    {
+      "position": 14,
+      "videoId": "k-9aFZjOIh0",
+      "title": "Day in the Life - Jason Rollins",
+      "thumbnail": "https://i.ytimg.com/vi/k-9aFZjOIh0/mqdefault.jpg",
+      "duration": "2:01",
+      "durationIso": "PT2M1S",
+      "url": "https://www.youtube.com/watch?v=k-9aFZjOIh0"
+    }
+  ]
+}

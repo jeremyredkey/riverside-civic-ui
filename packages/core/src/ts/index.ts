@@ -12,6 +12,15 @@ import { createTagDismiss } from './components/tag-dismiss.js';
 import { createSortableTable } from './components/sortable-table.js';
 import { createReveal } from './components/reveal.js';
 import { createMegaMenu } from './components/mega-menu.js';
+import { createServicesFinder } from './components/services.js';
+import { createPlaylist } from './components/playlist.js';
+import {
+  createSpotlight,
+  createPartners,
+  createRibbon,
+  createCompare,
+  createTrace,
+} from './components/patterns.js';
 
 export { createAccordion, Accordion } from './components/accordion.js';
 export { createCarousel, Carousel } from './components/carousel.js';
@@ -26,6 +35,42 @@ export { createTagDismiss, TagDismiss } from './components/tag-dismiss.js';
 export { createSortableTable, SortableTable } from './components/sortable-table.js';
 export { createReveal, Reveal } from './components/reveal.js';
 export { createMegaMenu, MegaMenu } from './components/mega-menu.js';
+export {
+  createServicesFinder,
+  ServicesFinder,
+  CivicServices,
+  createCivicServices,
+} from './components/services.js';
+export { createPlaylist, Playlist } from './components/playlist.js';
+export {
+  createSpotlight,
+  Spotlight,
+  createPartners,
+  Partners,
+  createRibbon,
+  Ribbon,
+  createCompare,
+  Compare,
+  createTrace,
+  Trace,
+  civicMotionOff,
+  finePointer,
+  readRibbonDismissed,
+  writeRibbonDismissed,
+} from './components/patterns.js';
+export {
+  fetchYouTubePlaylist,
+  fetchPlaylistItemPages,
+  fetchVideoDurations,
+  normalizePlaylistFeed,
+  mergePlaylistPages,
+  formatIsoDuration,
+  formatVideoCount,
+  embedUrl,
+  watchUrl,
+  thumbnailUrl,
+} from './playlist-feed.js';
+export type { PlaylistFeed, PlaylistItem } from './playlist-feed.js';
 export { createFocusTrap, getFocusableElements } from './utils/focus-trap-lite.js';
 export { prefersReducedMotion, onReducedMotionChange, motionSafeDuration } from './utils/prefers-reduced-motion.js';
 export { initAll, destroyAll, registerComponent, dispatchRivEvent } from './utils/auto-init.js';
@@ -43,6 +88,13 @@ registerComponent('data-riv-tags', createTagDismiss);
 registerComponent('data-riv-sortable-table', createSortableTable);
 registerComponent('data-riv-reveal', createReveal);
 registerComponent('data-riv-mega-menu', createMegaMenu);
+registerComponent('data-riv-services', createServicesFinder);
+registerComponent('data-riv-playlist', createPlaylist);
+registerComponent('data-riv-spotlight', createSpotlight);
+registerComponent('data-riv-partners', createPartners);
+registerComponent('data-riv-ribbon', createRibbon);
+registerComponent('data-riv-compare', createCompare);
+registerComponent('data-riv-trace', createTrace);
 
 export function init(options: { root?: ParentNode } = {}): void {
   initAll(options.root ?? document);

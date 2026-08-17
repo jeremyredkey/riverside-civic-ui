@@ -1,0 +1,370 @@
+---
+/**
+ * Playlist docs — DocLayout structure with a build-time YouTube (or fixture) fetch.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocsTldr from '../../components/DocsTldr.astro';
+import {
+  DAY_IN_THE_LIFE_PLAYLIST_ID,
+  embedUrl,
+  fetchPlaylistFeed,
+  formatVideoCount,
+  youtubeApiKey,
+} from '../../lib/fetch-youtube-playlist';
+
+const feed = await fetchPlaylistFeed(DAY_IN_THE_LIFE_PLAYLIST_ID);
+const first = feed.items[0];
+const liveFromApi = Boolean(youtubeApiKey()) && feed.source === 'youtube-data-api-v3';
+---
+
+<BaseLayout
+  title="Playlist"
+  description="Dynamic YouTube playlist player for Riverside Civic UI — two-pane player plus a scannable video list."
+>
+  <article class="riv-prose riv-prose--docs">
+    <header class="riv-docs-page-header">
+      <h1 class="riv-h1">Playlist</h1>
+      <p class="riv-docs-page-header__desc">
+        Dynamic YouTube playlist player for Riverside Civic UI — two-pane player plus a scannable video list.
+      </p>
+    </header>
+
+    <DocsTldr
+      bullets={[
+        '<strong>Playlist</strong> needs a playlist ID and a JSON feed (or a City YouTube proxy). Copy the catalog HTML.',
+        'Without JS, residents still get a YouTube embed and a list of watch links.',
+        'Gold header uses <strong>navy text on gold</strong> — never white-on-gold.',
+      ]}
+      nextHref="/components/catalog/#cat-civic"
+      nextLabel="Copy from catalog"
+    />
+
+    <div class="riv-docs-body">
+      <h2 id="use-when">Use when</h2>
+      <ul>
+        <li>
+          A City page should play a <strong>public YouTube playlist</strong> (campaigns, Day in the Life, council
+          highlights) and stay in sync when Communications updates the playlist on YouTube.
+        </li>
+        <li>Residents need a two-pane player: large video on the left, scannable list on the right.</li>
+      </ul>
+
+      <h2 id="avoid-when">Avoid when</h2>
+      <ul>
+        <li>You only have one video — use a captioned embed or media object.</li>
+        <li>You would scrape YouTube HTML or put a secret API key in public JavaScript.</li>
+        <li>You need a combobox or card grid of videos (not this pattern).</li>
+      </ul>
+
+      <h2 id="live-demo">Live demo</h2>
+      {
+        liveFromApi ? (
+          <p>
+            This build fetched the live playlist from YouTube Data API v3 (<code>{feed.playlistId}</code>).
+          </p>
+        ) : (
+          <p>
+            No <code>YOUTUBE_API_KEY</code> in this environment — showing the committed demo fixture for playlist
+            <code>{DAY_IN_THE_LIFE_PLAYLIST_ID}</code>. Add the key to <code>.env</code> and rebuild to pull live items.
+          </p>
+        )
+      }
+
+      {
+        first && (
+          <section
+            class="riv-playlist"
+            data-riv-playlist
+            data-riv-playlist-id={feed.playlistId}
+            data-riv-playlist-src={liveFromApi ? undefined : '/data/playlists/day-in-the-life.json'}
+            aria-labelledby="docs-playlist-title"
+          >
+            <div class="riv-playlist__layout">
+              <div class="riv-playlist__player" role="region" aria-label="Video player">
+                <div class="riv-embed">
+                  <iframe
+                    data-riv-playlist-frame
+                    title={first.title}
+                    src={embedUrl(first.videoId)}
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                  />
+                </div>
+                <p class="riv-visually-hidden" data-riv-playlist-status aria-live="polite"></p>
+                <noscript>
+                  <p class="riv-playlist__fallback">
+                    JavaScript is off.{' '}
+                    <a href={first.url} rel="noopener noreferrer">
+                      Watch on YouTube
+                    </a>{' '}
+                    or choose a video from the list.
+                  </p>
+                </noscript>
+              </div>
+              <div class="riv-playlist__sidebar">
+                <div class="riv-playlist__header">
+                  <h2 class="riv-playlist__title" id="docs-playlist-title" data-riv-playlist-title>
+                    {feed.title}
+                  </h2>
+                  <p class="riv-playlist__count" data-riv-playlist-count>
+                    {formatVideoCount(feed.itemCount)}
+                  </p>
+                </div>
+                <ol class="riv-playlist__list" data-riv-playlist-list aria-label="Playlist videos">
+                  {feed.items.map((item, index) => (
+                    <li>
+                      <a
+                        class="riv-playlist__item"
+                        href={item.url}
+                        data-riv-playlist-video={item.videoId}
+                        rel="noopener noreferrer"
+                        aria-current={index === 0 ? 'true' : undefined}
+                      >
+                        <img
+                          class="riv-playlist__thumb"
+                          src={item.thumbnail}
+                          alt=""
+                          width="120"
+                          height="68"
+                          loading="lazy"
+                        />
+                        <span class="riv-playlist__item-title">{item.title}</span>
+                        {item.duration && <span class="riv-playlist__duration">{item.duration}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <h2 id="keyboard">Keyboard interaction</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tab</td>
+            <td>Move between playlist links (and out of the player)</td>
+          </tr>
+          <tr>
+            <td>Shift+Tab</td>
+            <td>Move to the previous focusable control</td>
+          </tr>
+          <tr>
+            <td>Enter / Space</td>
+            <td>Play the focused video in the player (with JS)</td>
+          </tr>
+          <tr>
+            <td>Arrow keys</td>
+            <td>Move focus between playlist items</td>
+          </tr>
+          <tr>
+            <td>Home / End</td>
+            <td>First / last playlist item</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Focus is <strong>not</strong> trapped in the iframe. Without JavaScript, Enter follows the YouTube watch link.
+      </p>
+
+      <h2 id="accessibility">Accessibility notes</h2>
+      <ul>
+        <li>
+          Playlist header is <strong>navy (<code>#002856</code>) on gold (<code>#ECAA00</code>)</strong> — WCAG 2.2 AA.
+          White-on-gold and gold-on-white are prohibited.
+        </li>
+        <li>Active item uses a light background <strong>and</strong> a teal start border (not color alone).</li>
+        <li>No hover lift, scale, or card elevation on rows.</li>
+        <li>Thumbnails are decorative (<code>alt=""</code>) because the title is adjacent text.</li>
+        <li>Iframe <code>title</code> is the current video title.</li>
+        <li><code>aria-current="true"</code> marks the playing item.</li>
+        <li><code>prefers-reduced-motion</code> removes the busy-state opacity change.</li>
+      </ul>
+
+      <h2 id="markup">Markup</h2>
+      <p>
+        Server-render the <strong>first embed</strong> and the <strong>full list of watch links</strong>. JavaScript then
+        refreshes the list from JSON and swaps the embed without a page reload.
+      </p>
+      <pre><code>{`<section
+  class="riv-playlist"
+  data-riv-playlist
+  data-riv-playlist-id="PL4VKM9Wt5-6d7CJD2HoNLsFKdBlm-C7x9"
+  data-riv-playlist-src="/data/playlists/day-in-the-life.json"
+  aria-labelledby="riv-playlist-title">
+  <div class="riv-playlist__layout">
+    <div class="riv-playlist__player" role="region" aria-label="Video player">
+      <div class="riv-embed">
+        <iframe data-riv-playlist-frame title="Video title" src="https://www.youtube-nocookie.com/embed/VIDEO_ID" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="riv-playlist__sidebar">
+      <div class="riv-playlist__header">
+        <h2 class="riv-playlist__title" id="riv-playlist-title">Day in the Life Playlist</h2>
+        <p class="riv-playlist__count">15 videos</p>
+      </div>
+      <ol class="riv-playlist__list" data-riv-playlist-list aria-label="Playlist videos">
+        <li>
+          <a class="riv-playlist__item" href="https://www.youtube.com/watch?v=VIDEO_ID" data-riv-playlist-video="VIDEO_ID" aria-current="true">
+            <img class="riv-playlist__thumb" src="https://i.ytimg.com/vi/VIDEO_ID/mqdefault.jpg" alt="" width="120" height="68" />
+            <span class="riv-playlist__item-title">Video title</span>
+            <span class="riv-playlist__duration">2:14</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>`}</code></pre>
+
+      <h2 id="youtube-api">YouTube Playlist API (required)</h2>
+      <p>The component is configured with a <strong>playlist ID</strong>, not a hard-coded production video array.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>data-riv-playlist</code></td>
+            <td>Auto-init hook (<code>riv.min.js</code>)</td>
+          </tr>
+          <tr>
+            <td><code>data-riv-playlist-id</code></td>
+            <td>Public playlist ID (<code>PLxxxxxxxx</code>)</td>
+          </tr>
+          <tr>
+            <td><code>data-riv-playlist-src</code></td>
+            <td>Same-origin JSON feed (preferred)</td>
+          </tr>
+          <tr>
+            <td><code>data-riv-youtube-key</code></td>
+            <td>
+              <strong>Host-injected</strong> Data API key only. Never commit a real key.
+            </td>
+          </tr>
+          <tr>
+            <td><code>data-riv-playlist-autoplay</code></td>
+            <td><code>false</code> to disable autoplay after a user selects an item</td>
+          </tr>
+          <tr>
+            <td><code>data-riv-playlist-privacy</code></td>
+            <td><code>nocookie</code> (default) or <code>youtube</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="how-fetching-works">How fetching works</h3>
+      <ol>
+        <li>
+          <strong>Preferred — JSON feed.</strong> A City endpoint or build job calls YouTube Data API v3, caches the
+          result, and serves <code>/data/playlists/{'{name}'}.json</code>. The browser fetches that same-origin file. No
+          API key in public JS.
+        </li>
+        <li>
+          <strong>Docs / CI build.</strong> <code>YOUTUBE_API_KEY</code> in the environment.{' '}
+          <code>apps/docs/src/lib/fetch-youtube-playlist.ts</code> calls <code>playlistItems.list</code> (paginated with{' '}
+          <code>nextPageToken</code>) and <code>videos.list</code> for durations. If the key is missing or the API fails,
+          the committed demo fixture is used.
+        </li>
+        <li>
+          <strong>Last resort — client YouTube call.</strong> Only if the host injects{' '}
+          <code>data-riv-youtube-key</code>. Still uses the Data API, never HTML scraping.
+        </li>
+      </ol>
+      <p>
+        Rebuild or reload the JSON when Communications updates the playlist on YouTube. Pagination retrieves the{' '}
+        <strong>whole</strong> playlist (50 items per page), not the first 5–10.
+      </p>
+
+      <h3 id="api-access">Required API access</h3>
+      <ul>
+        <li>YouTube Data API v3 enabled on the Google Cloud project</li>
+        <li>
+          API methods: <code>playlistItems.list</code> and <code>videos.list</code> (durations)
+        </li>
+        <li>Playlist must be <strong>public</strong></li>
+        <li>No OAuth scopes — a server API key is enough for public playlists</li>
+        <li>
+          Restrict the key by IP / referrer on the City project; do not ship it in <code>riv.min.js</code>
+        </li>
+      </ul>
+
+      <p>
+        Example playlist (City of Riverside, public): <code>{DAY_IN_THE_LIFE_PLAYLIST_ID}</code>. Demo JSON:{' '}
+        <a href="/data/playlists/day-in-the-life.json">/data/playlists/day-in-the-life.json</a>.
+      </p>
+      <p>
+        Set <code>YOUTUBE_API_KEY</code> in <code>.env</code> (see <code>.env.example</code>) for live docs builds.
+        Without a key, docs use the fixture and still demonstrate the player.
+      </p>
+
+      <h2 id="js-api">JavaScript API</h2>
+      <pre><code>{`import { createPlaylist, fetchYouTubePlaylist, normalizePlaylistFeed } from '@riverside/civic-ui';
+
+const root = document.querySelector('[data-riv-playlist]');
+const playlist = createPlaylist(root);
+playlist.init();
+playlist.select(2, { play: true });
+playlist.destroy();`}</code></pre>
+      <p>Events (bubble as <code>riv:*</code>):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>riv:change</code></td>
+            <td><code>{'{ index, videoId, title }'}</code></td>
+          </tr>
+          <tr>
+            <td><code>riv:loaded</code></td>
+            <td><code>{'{ itemCount, playlistId }'}</code></td>
+          </tr>
+          <tr>
+            <td><code>riv:error</code></td>
+            <td><code>{'{ message }'}</code> — last-known / server-rendered markup is kept</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="responsive">Responsive behavior</h2>
+      <ul>
+        <li>
+          <strong>md and up (768px):</strong> player ~2/3, sidebar ~1/3, list scrolls beside the player.
+        </li>
+        <li>
+          <strong>Small screens:</strong> player on top, playlist below.
+        </li>
+        <li>Surround is City navy; the list stays a readable light surface.</li>
+      </ul>
+
+      <h2 id="drupal">Drupal / ASP / CDN</h2>
+      <p>
+        Paste the snippet into a body field after Civic UI CSS/JS are attached. Point{' '}
+        <code>data-riv-playlist-src</code> at a City-hosted JSON file. Generate that file at build time, from a
+        Drupal/ASP proxy of <code>playlistItems.list</code>, or from a scheduled job. Do not import Bootstrap, jQuery,
+        or YouTube’s player chrome.
+      </p>
+
+      <h2 id="status">Status</h2>
+      <p>
+        Stable — see the <a href="/components/">component status matrix</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

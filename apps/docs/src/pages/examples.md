@@ -31,5 +31,7 @@ nextLabel: CDN usage
 | `examples/drupal/service-callout.html` | Utilities customer service actions |
 | `examples/drupal/public-notice-alert.html` | Planning hearing notice |
 | `examples/drupal/accordion-faq.html` | Parks reservation FAQ |
+| `examples/drupal/civic-services.html` | Public Works service finder (no-JS list) |
+| `examples/civic-services-asp/` | Classic ASP + CDN + SSI service finder |
 
-Copy markup into CMS source fields and register libraries per [Drupal integration](/integration/drupal/). Guides: [Bootstrap](/integration/bootstrap-3/) · [Tailwind](/integration/tailwind/).
+Copy markup into CMS source fields and register libraries per [Drupal integration](/integration/drupal/). Civic services architecture: [Civic services](/integration/civic-services/). Pattern kit: [Patterns](/components/patterns/). Guides: [Bootstrap](/integration/bootstrap-3/) · [Tailwind](/integration/tailwind/).

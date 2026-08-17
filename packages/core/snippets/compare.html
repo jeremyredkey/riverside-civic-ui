@@ -1,0 +1,36 @@
+<figure class="riv-compare riv-compare--demo" data-riv-compare>
+  <div class="riv-compare__frame">
+    <!-- Demo: one City Hall photo. Replace both `src` values with before/after project photos, then remove riv-compare--demo. -->
+    <img
+      class="riv-compare__after"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Riverside_City_Hall.jpg/960px-Riverside_City_Hall.jpg"
+      width="960"
+      height="640"
+      alt="Riverside City Hall in color"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+    />
+    <img
+      class="riv-compare__before"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Riverside_City_Hall.jpg/960px-Riverside_City_Hall.jpg"
+      width="960"
+      height="640"
+      alt="Riverside City Hall in grayscale, standing in for an archival photo"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+    />
+    <span class="riv-compare__rule" aria-hidden="true"></span>
+  </div>
+  <div class="riv-compare__control">
+    <label class="riv-label" for="riv-compare-range">Compare before and after</label>
+    <input
+      id="riv-compare-range"
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      data-riv-compare-range
+    />
+  </div>
+  <figcaption>Demo comparison — replace both images with your project photos.</figcaption>
+</figure>
